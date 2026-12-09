@@ -1475,11 +1475,48 @@ input {
 .landing-page {
   position: relative;
   min-height: 100vh;
-  background: radial-gradient(circle at 50% 20%, #7a0c11 0%, #2a0407 42%, #08080a 78%);
+  background: #08080a;
   color: #f6f1ea;
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
+}
+
+.landing-bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.landing-bg-image {
+  position: absolute;
+  inset: -4% 0 -14%;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  filter: grayscale(100%) contrast(1.12);
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+.landing-bg-glow {
+  position: absolute;
+  inset: -15% 0;
+  background: radial-gradient(circle at 50% 22%, rgba(122, 12, 17, 0.72) 0%, rgba(42, 4, 7, 0.42) 45%, transparent 78%);
+  will-change: transform;
+}
+
+.landing-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 8, 10, 0.25) 0%,
+    rgba(8, 8, 10, 0.55) 48%,
+    rgba(8, 8, 10, 0.92) 100%
+  );
 }
 
 .landing-scroll-progress {

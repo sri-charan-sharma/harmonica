@@ -14,6 +14,7 @@ import { isBlackKey, midiToNoteName } from '../engine/musicTheory';
 import StaffNotation from './StaffNotation';
 import PianoKeyboard from './PianoKeyboard';
 import { useInView } from '../hooks/useInView';
+import pianistHeroBg from '../assets/pianist-hero-bg.jpg';
 
 const DEMO_CHORDS = [
   { label: 'Warm & Happy', notes: [60, 64, 67, 71], mood: 'Open, bright, and peaceful' },
@@ -90,6 +91,10 @@ export default function LandingPage({ onOpenAuth }) {
   const wordmarkOpacity = useTransform(heroScroll, [0, 0.85], [1, 0.3]);
   const portalY = useTransform(heroScroll, [0, 1], [0, -18]);
 
+  const bgY = useTransform(smoothProgress, [0, 1], ['0%', '-10%']);
+  const bgOpacity = useTransform(smoothProgress, [0, 0.55, 1], [0.28, 0.16, 0.08]);
+  const glowY = useTransform(smoothProgress, [0, 1], ['0%', '14%']);
+
   const startMidi = 53; // F3
   const endMidi = 76;   // E5
 
@@ -122,6 +127,19 @@ export default function LandingPage({ onOpenAuth }) {
 
   return (
     <div className="landing-page">
+        <div className="landing-bg-stage" aria-hidden="true">
+          <motion.div
+            className="landing-bg-image"
+            style={{
+              y: bgY,
+              opacity: bgOpacity,
+              backgroundImage: `url(${pianistHeroBg})`,
+            }}
+          />
+          <motion.div className="landing-bg-glow" style={{ y: glowY }} />
+          <div className="landing-bg-scrim" />
+        </div>
+
         <motion.div
           className="landing-scroll-progress"
           style={{ scaleX: smoothProgress }}
