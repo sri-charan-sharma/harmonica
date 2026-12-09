@@ -1,0 +1,294 @@
+import React, { useState, useEffect, Suspense, lazy } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { AudioLines, BookOpen, CircleUserRound, Headphones, ListMusic, Lock, LogOut, Menu, Moon, Sliders, Sun } from 'lucide-react';
+import { PANEL_TRANSITION } from './utils/motionSystem';
+import LandingPage from './components/LandingPage';
+import AuthModal from './components/AuthModal';
+import WorkspaceLoader from './components/WorkspaceLoader';
+import CurriculumDrawer from './components/CurriculumDrawer';
+import { ALL_SUBMODULES, SUBMODULE_TITLE_MAP } from './data/curriculum';
+
+const ProfilePage = lazy(() => import('./components/ProfilePage'));
+const TheoryLibraryModule = lazy(() => import('./modules/theoryLibrary/TheoryLibraryModule'));
+const ChordLabModule = lazy(() => import('./modules/chordLab/ChordLabModule'));
+const ProgressionStudioModule = lazy(() => import('./modules/progressionStudio/ProgressionStudioModule'));
+const PracticeRoomModule = lazy(() => import('./modules/practiceRoom/PracticeRoomModule'));
+import { audioEngine } from './engine/audioEngine';
+import { getSessionUser, logoutUser } from './utils/auth';
+import {
+  DEFAULT_KEY_COLORS,
+  loadAppState,
+  isSubmoduleUnlocked,
+  markSubmoduleDemoInteracted,
+  recordExerciseAttempt,
+  finalizeSubmoduleAssessment,
+  saveCurrentPosition,
+  savePreferences,
+} from './utils/storage';
+
+const MODULES = [
+  { id: 'theory-library', label: 'Theory Library', Icon: BookOpen, ready: true },
+  { id: 'chord-lab', label: 'Chord Lab', Icon: Sliders, ready: true },
+  { id: 'progression-studio', label: 'Progression Studio', Icon: ListMusic, ready: true },
+  { id: 'practice-room', label: 'Practice Room', Icon: Headphones, ready: true },
+];
+
+function AuthenticatedWorkspace({ user, onLogout }) {
+  const [activeModule, setActiveModule] = useState('theory-library');
+  const [lastModule, setLastModule] = useState('theory-library');
+  const [moduleSwitchingMsg, setModuleSwitchingMsg] = useState(null);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+
+  const [submodulesProgress, setSubmodulesProgress] = useState(() => loadAppState().submodules);
+  const [rootPc, setRootPc] = useState(() => loadAppState().preferences.rootPc);
+  const [keyColors, setKeyColors] = useState(() => loadAppState().preferences.keyColors);
+  const [theme, setTheme] = useState(() => loadAppState().preferences.theme || 'dark');
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
+
+  const handleToggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    savePreferences({ theme: next });
+  };
+  const [activeSubmoduleId, setActiveSubmoduleId] = useState(() => {
+    const state = loadAppState();
+    const savedSubId = state.currentPosition?.submoduleId || ALL_SUBMODULES[0].id;
+    const found = ALL_SUBMODULES.find((s) => s.id === savedSubId) || ALL_SUBMODULES[0];
+    const check = isSubmoduleUnlocked(state.submodules, found, SUBMODULE_TITLE_MAP);
+    return check.unlocked ? found.id : ALL_SUBMODULES[0].id;
+  });
+
+  const handleSwitchModule = (mod) => {
+    if (!mod.ready || mod.id === activeModule) return;
+    audioEngine.stop();
+    setIsDrawerOpen(false);
+    setLastModule(mod.id);
+    setModuleSwitchingMsg(`Loading ${mod.label}...`);
+    setTimeout(() => {
+      setActiveModule(mod.id);
+      setModuleSwitchingMsg(null);
+    }, 450);
+  };
+
+  const handleOpenProfile = () => {
+    if (activeModule === 'profile') return;
+    audioEngine.stop();
+    setIsDrawerOpen(false);
+    setLastModule(activeModule);
+    setModuleSwitchingMsg('Loading your Profile & Badges...');
+    setTimeout(() => {
+      setActiveModule('profile');
+      setModuleSwitchingMsg(null);
+    }, 380);
+  };
+
+  const handleSelectSubmodule = (sub) => {
+    audioEngine.stop();
+    setActiveSubmoduleId(sub.id);
+    saveCurrentPosition({ lessonId: sub.lessonId, submoduleId: sub.id, step: 'concept' });
+    if (activeModule !== 'theory-library') {
+      setActiveModule('theory-library');
+      setLastModule('theory-library');
+    }
+  };
+
+  const handleColorChange = (role, hex) => {
+    const next = { ...keyColors, [role]: hex };
+    setKeyColors(next);
+    savePreferences({ keyColors: next });
+  };
+
+  const handleResetColors = () => {
+    setKeyColors(DEFAULT_KEY_COLORS);
+    savePreferences({ keyColors: DEFAULT_KEY_COLORS });
+  };
+
+  return (
+    <div className="app-shell">
+      <header className="top-bar">
+        <div className="brand">
+          <button
+            type="button"
+            className="menu-toggle-btn"
+            onClick={() => setIsDrawerOpen((v) => !v)}
+            aria-label="Toggle curriculum and color key"
+            aria-expanded={isDrawerOpen}
+            title="Curriculum & Piano Color Key"
+          >
+            <Menu size={18} />
+          </button>
+          <div className="brand-icon">
+            <AudioLines size={20} />
+          </div>
+          <div>
+            <h1>HARMONICA</h1>
+            <span className="brand-tagline">Learn → Manipulate → Use</span>
+          </div>
+        </div>
+
+        <nav className="module-hud" aria-label="Harmonica Studio Modules">
+          {MODULES.map((mod) => {
+            const { Icon } = mod;
+            return (
+              <button
+                key={mod.id}
+                type="button"
+                disabled={!mod.ready}
+                className={`hud-item ${activeModule === mod.id ? 'is-active' : ''} ${
+                  !mod.ready ? 'is-locked' : ''
+                }`}
+                onClick={() => handleSwitchModule(mod)}
+                title={mod.ready ? mod.label : 'Coming in next milestone'}
+              >
+                {!mod.ready ? <Lock size={13} /> : <Icon size={14} />}
+                <span>{mod.label}</span>
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="user-bar">
+          <button
+            type="button"
+            className="theme-toggle-btn"
+            onClick={handleToggleTheme}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          >
+            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
+          <button
+            type="button"
+            className={`profile-icon-btn ${activeModule === 'profile' ? 'is-active' : ''}`}
+            onClick={handleOpenProfile}
+            aria-label="Open profile and progress"
+            title={`${user.name} — Progress & Badges`}
+          >
+            <CircleUserRound size={24} strokeWidth={1.8} />
+          </button>
+          <button type="button" className="btn btn-secondary" onClick={onLogout}>
+            <LogOut size={14} /> Logout
+          </button>
+        </div>
+      </header>
+
+      <CurriculumDrawer
+        isOpen={isDrawerOpen}
+        onClose={() => setIsDrawerOpen(false)}
+        submodulesProgress={submodulesProgress}
+        activeSubmoduleId={activeSubmoduleId}
+        onSelectSubmodule={handleSelectSubmodule}
+        keyColors={keyColors}
+        onChangeKeyColor={handleColorChange}
+        onResetKeyColors={handleResetColors}
+      />
+
+      <main className="main-content">
+        {moduleSwitchingMsg ? (
+          <div className="module-inline-loader">
+            <WorkspaceLoader message={moduleSwitchingMsg} />
+          </div>
+        ) : null}
+        <Suspense
+          fallback={
+            <div className="module-inline-loader">
+              <WorkspaceLoader message="Loading module..." />
+            </div>
+          }
+        >
+          <div className={activeModule === 'theory-library' && !moduleSwitchingMsg ? 'module-pane is-active' : 'module-pane is-hidden'}>
+            <TheoryLibraryModule
+              submodulesProgress={submodulesProgress}
+              activeSubmoduleId={activeSubmoduleId}
+              onSelectSubmodule={handleSelectSubmodule}
+              rootPc={rootPc}
+              onChangeRootPc={setRootPc}
+              onDemoInteract={(subId) => setSubmodulesProgress(markSubmoduleDemoInteracted(subId))}
+              onExerciseAttempt={(subId, exId, payload) =>
+                setSubmodulesProgress(recordExerciseAttempt(subId, exId, payload))
+              }
+              onCompleteAssessment={(subId, payload) =>
+                setSubmodulesProgress(finalizeSubmoduleAssessment(subId, payload))
+              }
+            />
+          </div>
+          <div className={activeModule === 'chord-lab' && !moduleSwitchingMsg ? 'module-pane is-active' : 'module-pane is-hidden'}>
+            <ChordLabModule />
+          </div>
+          <div className={activeModule === 'progression-studio' && !moduleSwitchingMsg ? 'module-pane is-active' : 'module-pane is-hidden'}>
+            <ProgressionStudioModule isActive={activeModule === 'progression-studio' && !moduleSwitchingMsg} />
+          </div>
+          <div className={activeModule === 'practice-room' && !moduleSwitchingMsg ? 'module-pane is-active' : 'module-pane is-hidden'}>
+            <PracticeRoomModule />
+          </div>
+          {activeModule === 'profile' && !moduleSwitchingMsg && (
+            <motion.div {...PANEL_TRANSITION}>
+              <ProfilePage
+                user={user}
+                onBackToModule={() => setActiveModule(lastModule || 'theory-library')}
+              />
+            </motion.div>
+          )}
+        </Suspense>
+      </main>
+    </div>
+  );
+}
+
+export default function App() {
+  const [user, setUser] = useState(() => getSessionUser());
+  const [authModalMode, setAuthModalMode] = useState(null);
+  const [transitionMessage, setTransitionMessage] = useState(null);
+
+  const handleAuthSuccess = (loggedInUser) => {
+    setAuthModalMode(null);
+    setTransitionMessage(`Welcome, ${loggedInUser.name} — loading your Theory Lab...`);
+    setTimeout(() => {
+      setUser(loggedInUser);
+      setTransitionMessage(null);
+    }, 850);
+  };
+
+  const handleLogout = () => {
+    setTransitionMessage('Signing out...');
+    setTimeout(() => {
+      logoutUser();
+      setUser(null);
+      setTransitionMessage(null);
+    }, 450);
+  };
+
+  if (transitionMessage) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <WorkspaceLoader message={transitionMessage} />
+      </MotionConfig>
+    );
+  }
+
+  if (!user) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <LandingPage onOpenAuth={(mode) => setAuthModalMode(mode)} />
+        <AnimatePresence>
+          {authModalMode && (
+            <AuthModal
+              initialMode={authModalMode}
+              onClose={() => setAuthModalMode(null)}
+              onSuccess={handleAuthSuccess}
+            />
+          )}
+        </AnimatePresence>
+      </MotionConfig>
+    );
+  }
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <AuthenticatedWorkspace key={user.id} user={user} onLogout={handleLogout} />
+    </MotionConfig>
+  );
+}

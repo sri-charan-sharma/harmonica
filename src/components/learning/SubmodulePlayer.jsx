@@ -1,0 +1,244 @@
+import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { BookOpen, Sliders, Dumbbell, Award, Play, ArrowRight } from 'lucide-react';
+import { PANEL_TRANSITION } from '../../utils/motionSystem';
+import PianoKeyboard from '../PianoKeyboard';
+import StaffNotation from '../StaffNotation';
+import MasteryBadge from './MasteryBadge';
+import ExerciseRunner from './ExerciseRunner';
+import { audioEngine } from '../../engine/audioEngine';
+import { midiToPitchClass } from '../../engine/musicTheory';
+
+const STEPS = [
+  { id: 'concept', label: '1. Concept', Icon: BookOpen },
+  { id: 'demo', label: '2. Interactive Demo', Icon: Sliders },
+  { id: 'practice', label: '3. Practice & Check', Icon: Dumbbell },
+];
+
+export default function SubmodulePlayer({
+  submodule,
+  submoduleState,
+  rootPc = 0,
+  preferFlat = false,
+  onDemoInteract,
+  onExerciseAttempt,
+  onCompleteAssessment,
+  onStepChange,
+  onGoNextSubmodule,
+  nextSubmoduleTitle,
+}) {
+  const [step, setStep] = useState('concept');
+  const [activePresetIdx, setActivePresetIdx] = useState(0);
+  const [assessmentSummary, setAssessmentSummary] = useState(null);
+
+  const presets = submodule.demo?.presets || [];
+  const activePreset = presets[activePresetIdx] || presets[0];
+
+  const demoNotes = (activePreset?.notes || []).map((m) => m + rootPc);
+  const highlightedDemo = demoNotes.map((m, idx) => ({
+    midi: m,
+    role: idx === 0 ? 'root' : activePreset?.roles?.[idx] || 'guide',
+    label: midiToPitchClass(m, preferFlat),
+  }));
+
+  const handleStep = (nextStep) => {
+    setStep(nextStep);
+    onStepChange?.(nextStep);
+  };
+
+  const playPreset = (preset) => {
+    onDemoInteract?.(submodule.id);
+    const shifted = (preset.notes || []).map((m) => m + rootPc);
+    if (submodule.demo?.mode === 'sequence') {
+      audioEngine.playSequence(shifted, { stepMs: 320 });
+    } else if (submodule.demo?.mode === 'progression' && preset.chords) {
+      const shiftedChords = preset.chords.map((ch) => ch.map((m) => m + rootPc));
+      audioEngine.playProgression(shiftedChords, { stepMs: 850 });
+    } else {
+      audioEngine.playChord(shifted, { arpeggiate: true, strumMs: 70, duration: '2n' });
+    }
+  };
+
+  const handleAssessmentDone = ({ scorePercent, hintsUsedInSession }) => {
+    onDemoInteract?.(submodule.id);
+    const criteria = submodule.completionCriteria || { minPassPercent: 70, masteryPercent: 100 };
+    onCompleteAssessment?.(submodule.id, {
+      scorePercent,
+      hintsUsedInSession,
+      minPassPercent: criteria.minPassPercent,
+      masteryPercent: criteria.masteryPercent,
+    });
+    setAssessmentSummary({
+      scorePercent,
+      passed: scorePercent >= criteria.minPassPercent,
+      mastered: scorePercent >= criteria.masteryPercent && hintsUsedInSession <= 1,
+    });
+  };
+
+  return (
+    <div className="submodule-player">
+      <div className="submodule-top-meta">
+        <div>
+          <span className="badge badge-primary">Objective</span>
+          <p className="submodule-objective">{submodule.objective}</p>
+        </div>
+        <div className="submodule-status-col">
+          <MasteryBadge status={submoduleState.status} />
+          {submoduleState.bestScore > 0 && (
+            <span className="score-pill">Best: {submoduleState.bestScore}%</span>
+          )}
+        </div>
+      </div>
+
+      <div className="activity-tabs" role="tablist" aria-label="Submodule Steps">
+        {STEPS.map(({ id, label, Icon }) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={step === id}
+            className={`activity-tab ${step === id ? 'is-active' : ''}`}
+            onClick={() => handleStep(id)}
+          >
+            <Icon size={16} className="activity-tab-icon" />
+            <span className="activity-tab-title">{label}</span>
+          </button>
+        ))}
+      </div>
+
+      <AnimatePresence mode="wait">
+        {step === 'concept' && activePreset && (
+          <motion.div key="concept" className="concept-live-grid" {...PANEL_TRANSITION}>
+          <div className="concept-editorial-col">
+            <h3>{submodule.title}</h3>
+            <p className="lead-text">{submodule.concept.summary}</p>
+            <div className="concept-why-box">
+              <span className="group-label">Why It Matters</span>
+              <p>{submodule.concept.whyItMatters}</p>
+            </div>
+            {submodule.concept.keyPoints?.length > 0 && (
+              <ul className="concept-points">
+                {submodule.concept.keyPoints.map((pt, i) => (
+                  <li key={i}>{pt}</li>
+                ))}
+              </ul>
+            )}
+            <div className="btn-row">
+              <button type="button" className="btn btn-secondary" onClick={() => playPreset(activePreset)}>
+                <Play size={15} /> Hear Concept
+              </button>
+              <button type="button" className="btn btn-primary" onClick={() => handleStep('demo')}>
+                Try Interactive Demo <ArrowRight size={15} />
+              </button>
+            </div>
+          </div>
+
+          <div className="concept-preview-col">
+            <PianoKeyboard
+              startMidi={48}
+              endMidi={76}
+              highlightedNotes={highlightedDemo}
+              preferFlat={preferFlat}
+              onKeyClick={() => onDemoInteract?.(submodule.id)}
+            />
+            <StaffNotation
+              mode={submodule.demo?.mode === 'sequence' ? 'sequence' : 'chord'}
+              notes={demoNotes}
+              preferFlat={preferFlat}
+              caption={`${activePreset.label} — ${activePreset.explanation}`}
+            />
+          </div>
+        </motion.div>
+        )}
+
+        {step === 'demo' && activePreset && (
+          <motion.div key="demo" className="submodule-demo-stage" {...PANEL_TRANSITION}>
+          <div className="now-playing-bar">
+            <div>
+              <span className="badge badge-primary">Interactive Demo</span>
+              <h3>{activePreset.label}</h3>
+            </div>
+            <div className="btn-row">
+              <button type="button" className="btn btn-primary" onClick={() => playPreset(activePreset)}>
+                <Play size={15} /> Play Example
+              </button>
+              <button type="button" className="btn btn-secondary" onClick={() => handleStep('practice')}>
+                Start Exercises <ArrowRight size={15} />
+              </button>
+            </div>
+          </div>
+
+          <PianoKeyboard
+            startMidi={48}
+            endMidi={76}
+            highlightedNotes={highlightedDemo}
+            preferFlat={preferFlat}
+            onKeyClick={() => onDemoInteract?.(submodule.id)}
+          />
+
+          <div className="lab-lower-grid">
+            <StaffNotation
+              mode={submodule.demo?.mode === 'sequence' ? 'sequence' : 'chord'}
+              notes={demoNotes}
+              preferFlat={preferFlat}
+              caption={activePreset.explanation}
+            />
+            <div className="panel-card">
+              <span className="group-label">Explore Examples</span>
+              <div className="stack-list">
+                {presets.map((p, idx) => (
+                  <button
+                    key={p.label}
+                    type="button"
+                    className={`action-card ${activePresetIdx === idx ? 'is-selected' : ''}`}
+                    onClick={() => {
+                      setActivePresetIdx(idx);
+                      playPreset(p);
+                    }}
+                  >
+                    <div>
+                      <strong>{p.label}</strong>
+                      <span>{p.explanation}</span>
+                    </div>
+                    <Play size={15} />
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </motion.div>
+        )}
+
+        {step === 'practice' && (
+          <motion.div key="practice" className="panel-card submodule-card" {...PANEL_TRANSITION}>
+          {assessmentSummary && (
+            <div className={`unlock-banner ${assessmentSummary.mastered ? 'is-mastered-banner' : ''}`}>
+              <span>
+                <Award size={16} /> Score: <strong>{assessmentSummary.scorePercent}%</strong> —{' '}
+                {assessmentSummary.mastered
+                  ? 'Mastered! Perfect score with minimal hints.'
+                  : assessmentSummary.passed
+                  ? 'Completed! Next unit unlocked.'
+                  : 'Keep practicing — score 70%+ to complete this unit.'}
+              </span>
+              {assessmentSummary.passed && nextSubmoduleTitle && (
+                <button type="button" className="btn btn-primary" onClick={onGoNextSubmodule}>
+                  Next: {nextSubmoduleTitle} <ArrowRight size={14} />
+                </button>
+              )}
+            </div>
+          )}
+
+          <ExerciseRunner
+            key={submodule.id}
+            exercises={submodule.exercises}
+            onAttempt={(exId, payload) => onExerciseAttempt?.(submodule.id, exId, payload)}
+            onCompleteAll={handleAssessmentDone}
+          />
+        </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
