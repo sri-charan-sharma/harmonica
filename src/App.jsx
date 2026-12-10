@@ -14,10 +14,12 @@ const ChordLabModule = lazy(() => import('./modules/chordLab/ChordLabModule'));
 const ProgressionStudioModule = lazy(() => import('./modules/progressionStudio/ProgressionStudioModule'));
 const PracticeRoomModule = lazy(() => import('./modules/practiceRoom/PracticeRoomModule'));
 import { audioEngine } from './engine/audioEngine';
-import { getSessionUser, logoutUser } from './utils/auth';
+import { getSessionUser, initAuthSession, logoutUser } from './utils/auth';
+import { hydrateUserFromSupabase } from './services/supabaseSync';
 import {
   DEFAULT_KEY_COLORS,
   loadAppState,
+  saveAppState,
   isSubmoduleUnlocked,
   markSubmoduleDemoInteracted,
   recordExerciseAttempt,
@@ -47,6 +49,22 @@ function AuthenticatedWorkspace({ user, onLogout }) {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    let active = true;
+    const local = loadAppState();
+    hydrateUserFromSupabase(user, local).then((merged) => {
+      if (!active || !merged) return;
+      saveAppState(merged, { skipCloudSync: true });
+      setSubmodulesProgress(merged.submodules || {});
+      if (merged.preferences?.keyColors) setKeyColors(merged.preferences.keyColors);
+      if (merged.preferences?.theme) setTheme(merged.preferences.theme);
+      if (typeof merged.preferences?.rootPc === 'number') setRootPc(merged.preferences.rootPc);
+    });
+    return () => {
+      active = false;
+    };
+  }, [user]);
 
   const handleToggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
@@ -242,6 +260,18 @@ export default function App() {
   const [user, setUser] = useState(() => getSessionUser());
   const [authModalMode, setAuthModalMode] = useState(null);
   const [transitionMessage, setTransitionMessage] = useState(null);
+
+  useEffect(() => {
+    let unsubscribe = null;
+    initAuthSession((nextUser) => {
+      setUser(nextUser);
+    }).then((unsub) => {
+      if (typeof unsub === 'function') unsubscribe = unsub;
+    });
+    return () => {
+      if (typeof unsubscribe === 'function') unsubscribe();
+    };
+  }, []);
 
   const handleAuthSuccess = (loggedInUser) => {
     setAuthModalMode(null);

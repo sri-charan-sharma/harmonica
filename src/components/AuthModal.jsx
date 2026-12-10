@@ -12,17 +12,17 @@ export default function AuthModal({ initialMode = 'signup', onClose, onSuccess }
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (isSubmitting) return;
     setError('');
     setIsSubmitting(true);
 
-    setTimeout(() => {
+    try {
       const result =
         mode === 'signup'
-          ? registerUser({ name, email, password })
-          : loginUser({ email, password });
+          ? await registerUser({ name, email, password })
+          : await loginUser({ email, password });
 
       if (!result.ok) {
         setError(result.error);
@@ -30,7 +30,10 @@ export default function AuthModal({ initialMode = 'signup', onClose, onSuccess }
         return;
       }
       onSuccess(result.user);
-    }, 650);
+    } catch {
+      setError('Unable to connect. Please try again.');
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -106,7 +109,7 @@ export default function AuthModal({ initialMode = 'signup', onClose, onSuccess }
             <span>Password</span>
             <input
               type="password"
-              placeholder="4+ characters"
+              placeholder="6+ characters"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required

@@ -1,6 +1,7 @@
 // Per-user LocalStorage persistence for Harmonica mastery, exercises, and saved music.
 import { getSessionUser } from './auth';
 import { reconcileAchievements } from '../services/achievementService';
+import { ensureUuid, scheduleCloudSync } from '../services/supabaseSync';
 
 const LEGACY_KEY = 'harmonia_progress_v2';
 const STORAGE_PREFIX = 'harmonia_progress_v3_';
@@ -125,11 +126,17 @@ export function loadAppState() {
   }
 }
 
-export function saveAppState(nextState) {
+export function saveAppState(nextState, { skipCloudSync = false } = {}) {
   try {
     const { earnedAchievements } = reconcileAchievements(nextState);
     const finalState = { ...nextState, earnedAchievements };
     window.localStorage.setItem(getStorageKey(), JSON.stringify(finalState));
+    if (!skipCloudSync) {
+      const user = getSessionUser();
+      if (user?.id) {
+        scheduleCloudSync(user.id, finalState);
+      }
+    }
   } catch {
     // Ignore storage quota or private browsing errors
   }
@@ -289,7 +296,8 @@ export function savePreferences(partialPrefs) {
 
 export function saveCustomProgression(item) {
   const state = loadAppState();
-  const next = [item, ...state.savedProgressions].slice(0, 20);
+  const itemWithUuid = { ...item, id: ensureUuid(item.id) };
+  const next = [itemWithUuid, ...state.savedProgressions].slice(0, 20);
   state.savedProgressions = next;
   saveAppState(state);
   return next;
@@ -304,7 +312,8 @@ export function deleteCustomProgression(id) {
 
 export function saveLabChord(item) {
   const state = loadAppState();
-  const next = [item, ...(state.savedChords || [])].slice(0, 16);
+  const itemWithUuid = { ...item, id: ensureUuid(item.id) };
+  const next = [itemWithUuid, ...(state.savedChords || [])].slice(0, 16);
   state.savedChords = next;
   saveAppState(state);
   return next;
