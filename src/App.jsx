@@ -5,6 +5,7 @@ import { PANEL_TRANSITION } from './utils/motionSystem';
 import LandingPage from './components/LandingPage';
 import AuthModal from './components/AuthModal';
 import WorkspaceLoader from './components/WorkspaceLoader';
+import { FarewellScreen, LogoutConfirmModal } from './components/LogoutFlow';
 import CurriculumDrawer from './components/CurriculumDrawer';
 import { ALL_SUBMODULES, SUBMODULE_TITLE_MAP } from './data/curriculum';
 
@@ -84,7 +85,7 @@ function AuthenticatedWorkspace({ user, onLogout }) {
     audioEngine.stop();
     setIsDrawerOpen(false);
     setLastModule(mod.id);
-    setModuleSwitchingMsg(`Loading ${mod.label}...`);
+    setModuleSwitchingMsg({ operation: 'module', targetLabel: mod.label });
     setTimeout(() => {
       setActiveModule(mod.id);
       setModuleSwitchingMsg(null);
@@ -96,7 +97,7 @@ function AuthenticatedWorkspace({ user, onLogout }) {
     audioEngine.stop();
     setIsDrawerOpen(false);
     setLastModule(activeModule);
-    setModuleSwitchingMsg('Loading your Profile & Badges...');
+    setModuleSwitchingMsg({ operation: 'progress', targetLabel: 'Profile & Badges' });
     setTimeout(() => {
       setActiveModule('profile');
       setModuleSwitchingMsg(null);
@@ -207,13 +208,17 @@ function AuthenticatedWorkspace({ user, onLogout }) {
       <main className="main-content">
         {moduleSwitchingMsg ? (
           <div className="module-inline-loader">
-            <WorkspaceLoader message={moduleSwitchingMsg} />
+            <WorkspaceLoader
+              operation={moduleSwitchingMsg.operation}
+              targetLabel={moduleSwitchingMsg.targetLabel}
+              userName={user?.name}
+            />
           </div>
         ) : null}
         <Suspense
           fallback={
             <div className="module-inline-loader">
-              <WorkspaceLoader message="Loading module..." />
+              <WorkspaceLoader operation="module" userName={user?.name} />
             </div>
           }
         >
@@ -260,6 +265,11 @@ export default function App() {
   const [user, setUser] = useState(() => getSessionUser());
   const [authModalMode, setAuthModalMode] = useState(null);
   const [transitionMessage, setTransitionMessage] = useState(null);
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [logoutError, setLogoutError] = useState('');
+  const [showFarewell, setShowFarewell] = useState(false);
+  const [farewellUserName, setFarewellUserName] = useState('');
 
   useEffect(() => {
     let unsubscribe = null;
@@ -275,26 +285,70 @@ export default function App() {
 
   const handleAuthSuccess = (loggedInUser) => {
     setAuthModalMode(null);
-    setTransitionMessage(`Welcome, ${loggedInUser.name} — loading your Theory Lab...`);
+    setShowFarewell(false);
+    setTransitionMessage({ operation: 'login', userName: loggedInUser?.name || '' });
     setTimeout(() => {
       setUser(loggedInUser);
       setTransitionMessage(null);
     }, 850);
   };
 
-  const handleLogout = () => {
-    setTransitionMessage('Signing out...');
-    setTimeout(() => {
-      logoutUser();
-      setUser(null);
-      setTransitionMessage(null);
-    }, 450);
+  const handleRequestLogout = () => {
+    audioEngine.stop();
+    setLogoutError('');
+    setShowLogoutConfirm(true);
+  };
+
+  const handleCancelLogout = () => {
+    if (isLoggingOut) return;
+    setShowLogoutConfirm(false);
+    setLogoutError('');
+  };
+
+  const handleConfirmLogout = async () => {
+    if (isLoggingOut) return;
+    setIsLoggingOut(true);
+    setLogoutError('');
+
+    const closingName = user?.name || '';
+    const result = await logoutUser();
+
+    if (!result?.ok) {
+      setLogoutError(result?.error || 'Unable to sign out. Please try again.');
+      setIsLoggingOut(false);
+      return;
+    }
+
+    audioEngine.stop();
+    setShowLogoutConfirm(false);
+    setIsLoggingOut(false);
+    setUser(null);
+    setFarewellUserName(closingName);
+    setShowFarewell(true);
+  };
+
+  const handleFinishFarewell = () => {
+    document.documentElement.removeAttribute('data-theme');
+    setShowFarewell(false);
+    setFarewellUserName('');
+    setAuthModalMode('login');
   };
 
   if (transitionMessage) {
     return (
       <MotionConfig reducedMotion="user">
-        <WorkspaceLoader message={transitionMessage} />
+        <WorkspaceLoader
+          operation={transitionMessage.operation}
+          userName={transitionMessage.userName}
+        />
+      </MotionConfig>
+    );
+  }
+
+  if (showFarewell) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <FarewellScreen userName={farewellUserName} onContinue={handleFinishFarewell} />
       </MotionConfig>
     );
   }
@@ -318,7 +372,17 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <AuthenticatedWorkspace key={user.id} user={user} onLogout={handleLogout} />
+      <AuthenticatedWorkspace key={user.id} user={user} onLogout={handleRequestLogout} />
+      <AnimatePresence>
+        {showLogoutConfirm && (
+          <LogoutConfirmModal
+            isSubmitting={isLoggingOut}
+            error={logoutError}
+            onConfirm={handleConfirmLogout}
+            onCancel={handleCancelLogout}
+          />
+        )}
+      </AnimatePresence>
     </MotionConfig>
   );
 }

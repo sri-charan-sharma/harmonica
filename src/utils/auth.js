@@ -177,12 +177,16 @@ export async function loginUser({ email, password }) {
 }
 
 export async function logoutUser() {
-  cacheSession(null);
   if (isSupabaseConfigured && supabase) {
     try {
-      await supabase.auth.signOut();
+      const { error } = await supabase.auth.signOut();
+      if (error) {
+        return { ok: false, error: error.message || 'Unable to sign out. Please try again.' };
+      }
     } catch {
-      // Ignore network errors on sign out
+      return { ok: false, error: 'Network error while signing out. Please try again.' };
     }
   }
+  cacheSession(null);
+  return { ok: true };
 }

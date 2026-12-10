@@ -118,7 +118,7 @@ export default function AuthModal({ initialMode = 'signup', onClose, onSuccess }
 
           {error && <div className="auth-error">{error}</div>}
 
-          <button type="submit" className="landing-cta-primary auth-submit" disabled={isSubmitting}>
+          <button type="submit" className="btn btn-primary auth-submit" disabled={isSubmitting}>
             {isSubmitting ? (
               <>
                 <Loader2 size={18} className="spin-icon" />
