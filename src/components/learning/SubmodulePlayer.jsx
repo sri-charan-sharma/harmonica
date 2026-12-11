@@ -1,19 +1,21 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { BookOpen, Sliders, Dumbbell, Award, Play, ArrowRight } from 'lucide-react';
+import { BookOpen, Sliders, Dumbbell, Award, Play, ArrowRight, Music2, Lock } from 'lucide-react';
 import { PANEL_TRANSITION } from '../../utils/motionSystem';
 import PianoKeyboard from '../PianoKeyboard';
 import StaffNotation from '../StaffNotation';
 import MasteryBadge from './MasteryBadge';
 import ExerciseRunner from './ExerciseRunner';
+import RealSongsPanel from './RealSongsPanel';
+import { SONG_REFERENCES_BY_LESSON } from '../../data/curriculum/songReferences';
 import { audioEngine } from '../../engine/audioEngine';
 import { midiToPitchClass } from '../../engine/musicTheory';
+import { getSongsCompletion } from '../../utils/storage';
 
-const STEPS = [
-  { id: 'concept', label: '1. Concept', Icon: BookOpen },
-  { id: 'demo', label: '2. Interactive Demo', Icon: Sliders },
-  { id: 'practice', label: '3. Practice & Check', Icon: Dumbbell },
-];
+const CONCEPT_STEP = { id: 'concept', label: 'Concept', Icon: BookOpen };
+const DEMO_STEP = { id: 'demo', label: 'Interactive Demo', Icon: Sliders };
+const SONGS_STEP = { id: 'songs', label: 'In Real Songs', Icon: Music2 };
+const PRACTICE_STEP = { id: 'practice', label: 'Practice & Check', Icon: Dumbbell };
 
 export default function SubmodulePlayer({
   submodule,
@@ -21,6 +23,7 @@ export default function SubmodulePlayer({
   rootPc = 0,
   preferFlat = false,
   onDemoInteract,
+  onSongInteract,
   onExerciseAttempt,
   onCompleteAssessment,
   onStepChange,
@@ -30,9 +33,16 @@ export default function SubmodulePlayer({
   const [step, setStep] = useState('concept');
   const [activePresetIdx, setActivePresetIdx] = useState(0);
   const [assessmentSummary, setAssessmentSummary] = useState(null);
+  const [practiceLockMsg, setPracticeLockMsg] = useState('');
 
   const presets = submodule.demo?.presets || [];
   const activePreset = presets[activePresetIdx] || presets[0];
+  const lessonSongs = SONG_REFERENCES_BY_LESSON[submodule.lessonId] || [];
+  const songsStatus = getSongsCompletion(submoduleState.songInteractions, lessonSongs);
+  const isPracticeLocked = lessonSongs.length > 0 && !songsStatus.allCompleted;
+  const steps = lessonSongs.length
+    ? [CONCEPT_STEP, DEMO_STEP, SONGS_STEP, PRACTICE_STEP]
+    : [CONCEPT_STEP, DEMO_STEP, PRACTICE_STEP];
 
   const demoNotes = (activePreset?.notes || []).map((m) => m + rootPc);
   const highlightedDemo = demoNotes.map((m, idx) => ({
@@ -42,8 +52,21 @@ export default function SubmodulePlayer({
   }));
 
   const handleStep = (nextStep) => {
+    if (nextStep === 'practice' && isPracticeLocked) {
+      setPracticeLockMsg(
+        `Explore all ${songsStatus.totalCount} songs and their chord progressions (${songsStatus.completedCount}/${songsStatus.totalCount} done) to unlock Practice & Check.`
+      );
+      setStep('songs');
+      onStepChange?.('songs');
+      return;
+    }
+    setPracticeLockMsg('');
+    audioEngine.stop();
     setStep(nextStep);
     onStepChange?.(nextStep);
+    if (nextStep === 'demo') {
+      onDemoInteract?.(submodule.id);
+    }
   };
 
   const playPreset = (preset) => {
@@ -91,20 +114,34 @@ export default function SubmodulePlayer({
       </div>
 
       <div className="activity-tabs" role="tablist" aria-label="Submodule Steps">
-        {STEPS.map(({ id, label, Icon }) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={step === id}
-            className={`activity-tab ${step === id ? 'is-active' : ''}`}
-            onClick={() => handleStep(id)}
-          >
-            <Icon size={16} className="activity-tab-icon" />
-            <span className="activity-tab-title">{label}</span>
-          </button>
-        ))}
+        {steps.map(({ id, label, Icon }) => {
+          const locked = id === 'practice' && isPracticeLocked;
+          return (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={step === id}
+              className={`activity-tab ${step === id ? 'is-active' : ''} ${locked ? 'is-locked' : ''}`}
+              onClick={() => handleStep(id)}
+              title={
+                locked
+                  ? `Complete all ${songsStatus.totalCount} songs in In Real Songs to unlock`
+                  : label
+              }
+            >
+              {locked ? <Lock size={14} className="activity-tab-icon" /> : <Icon size={16} className="activity-tab-icon" />}
+              <span className="activity-tab-title">{label}</span>
+            </button>
+          );
+        })}
       </div>
+
+      {practiceLockMsg && (
+        <div className="unlock-banner" role="status">
+          <span><Lock size={14} /> {practiceLockMsg}</span>
+        </div>
+      )}
 
       <AnimatePresence mode="wait">
         {step === 'concept' && activePreset && (
@@ -162,8 +199,12 @@ export default function SubmodulePlayer({
               <button type="button" className="btn btn-primary" onClick={() => playPreset(activePreset)}>
                 <Play size={15} /> Play Example
               </button>
-              <button type="button" className="btn btn-secondary" onClick={() => handleStep('practice')}>
-                Start Exercises <ArrowRight size={15} />
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => handleStep(lessonSongs.length ? 'songs' : 'practice')}
+              >
+                {lessonSongs.length ? 'In Real Songs' : 'Start Exercises'} <ArrowRight size={15} />
               </button>
             </div>
           </div>
@@ -236,6 +277,20 @@ export default function SubmodulePlayer({
             onCompleteAll={handleAssessmentDone}
           />
         </motion.div>
+        )}
+
+        {step === 'songs' && lessonSongs.length > 0 && (
+          <motion.div key="songs" {...PANEL_TRANSITION}>
+            <RealSongsPanel
+              key={submodule.id}
+              lessonId={submodule.lessonId}
+              songs={lessonSongs}
+              preferFlat={preferFlat}
+              songsStatus={songsStatus}
+              onSongInteract={(songId, kind) => onSongInteract?.(submodule.id, songId, kind)}
+              onProceedToPractice={() => handleStep('practice')}
+            />
+          </motion.div>
         )}
       </AnimatePresence>
     </div>

@@ -20,6 +20,7 @@ export default function TheoryLibraryModule({
   rootPc,
   onChangeRootPc,
   onDemoInteract,
+  onSongInteract,
   onExerciseAttempt,
   onCompleteAssessment,
 }) {
@@ -80,6 +81,7 @@ export default function TheoryLibraryModule({
           rootPc={selectedRoot.pc}
           preferFlat={selectedRoot.preferFlat}
           onDemoInteract={onDemoInteract}
+          onSongInteract={onSongInteract}
           onExerciseAttempt={onExerciseAttempt}
           onCompleteAssessment={onCompleteAssessment}
           onStepChange={(nextStep) => saveCurrentPosition({ step: nextStep })}

@@ -23,6 +23,7 @@ export const DEFAULT_SUBMODULE_STATE = {
   lastScore: 0,
   hintsUsed: 0,
   exerciseResults: {},
+  songInteractions: {},
   completedAt: null,
   masteredAt: null,
 };
@@ -147,6 +148,7 @@ export function getSubmoduleState(submodulesMap, submoduleId) {
     ...DEFAULT_SUBMODULE_STATE,
     ...(submodulesMap?.[submoduleId] || {}),
     exerciseResults: submodulesMap?.[submoduleId]?.exerciseResults || {},
+    songInteractions: submodulesMap?.[submoduleId]?.songInteractions || {},
   };
 }
 
@@ -192,6 +194,61 @@ export function markSubmoduleDemoInteracted(submoduleId) {
   };
   saveAppState({ ...state, submodules: nextSubmodules });
   return nextSubmodules;
+}
+
+export function recordSongInteraction(submoduleId, songId, kind) {
+  const state = loadAppState();
+  const prev = getSubmoduleState(state.submodules, submoduleId);
+  const prevInteractions = prev.songInteractions || {};
+  const prevSong = prevInteractions[songId] || { songPlayed: false, chordsExplored: false };
+  const field = kind === 'song' ? 'songPlayed' : 'chordsExplored';
+
+  if (prevSong[field]) {
+    return state.submodules;
+  }
+
+  const nextStatus = prev.status === 'not_started' ? 'in_progress' : prev.status;
+  const nextSubmodules = {
+    ...state.submodules,
+    [submoduleId]: {
+      ...prev,
+      status: nextStatus,
+      songInteractions: {
+        ...prevInteractions,
+        [songId]: {
+          ...prevSong,
+          [field]: true,
+        },
+      },
+    },
+  };
+  saveAppState({ ...state, submodules: nextSubmodules });
+  return nextSubmodules;
+}
+
+export function getSongsCompletion(songInteractions = {}, songs = []) {
+  const totalCount = songs.length;
+  let completedCount = 0;
+  const bySongId = {};
+
+  songs.forEach((s) => {
+    const key = s.songId || s.id;
+    const entry = songInteractions?.[key] || { songPlayed: false, chordsExplored: false };
+    const done = Boolean(entry.songPlayed && entry.chordsExplored);
+    if (done) completedCount += 1;
+    bySongId[key] = {
+      songPlayed: Boolean(entry.songPlayed),
+      chordsExplored: Boolean(entry.chordsExplored),
+      done,
+    };
+  });
+
+  return {
+    completedCount,
+    totalCount,
+    allCompleted: totalCount === 0 || completedCount >= totalCount,
+    bySongId,
+  };
 }
 
 export function recordExerciseAttempt(submoduleId, exerciseId, { passed, answer, usedHint = false }) {

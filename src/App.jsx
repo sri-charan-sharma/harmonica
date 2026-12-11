@@ -24,6 +24,7 @@ import {
   saveAppState,
   isSubmoduleUnlocked,
   markSubmoduleDemoInteracted,
+  recordSongInteraction,
   recordExerciseAttempt,
   finalizeSubmoduleAssessment,
   saveCurrentPosition,
@@ -237,6 +238,9 @@ function AuthenticatedWorkspace({ user, onLogout }) {
               rootPc={rootPc}
               onChangeRootPc={setRootPc}
               onDemoInteract={(subId) => setSubmodulesProgress(markSubmoduleDemoInteracted(subId))}
+              onSongInteract={(subId, songId, kind) =>
+                setSubmodulesProgress(recordSongInteraction(subId, songId, kind))
+              }
               onExerciseAttempt={(subId, exId, payload) =>
                 setSubmodulesProgress(recordExerciseAttempt(subId, exId, payload))
               }
