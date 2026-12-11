@@ -162,7 +162,7 @@ export function FarewellScreen({ userName = '', onContinue }) {
           animate={{ opacity: 1 }}
           transition={{ duration: MOTION_DURATION.base, delay: 0.2, ease: MOTION_EASE }}
         >
-          <span>Return to Login</span>
+          <span>Back to Home</span>
           <ArrowRight size={15} />
         </motion.button>
       </motion.div>

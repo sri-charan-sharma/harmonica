@@ -4582,3 +4582,1061 @@ input {
     gap: 0.9rem;
   }
 }
+
+/* =========================================================
+   Brutalist Editorial Landing Page (Strict Monochrome)
+   ========================================================= */
+.brut-landing {
+  position: relative;
+  min-height: 100vh;
+  background: #ffffff;
+  color: #000000;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+.brut-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.15rem 2.5rem;
+  border-bottom: 1px solid #d4d4d4;
+  gap: 1rem;
+  will-change: transform;
+  transition: border-color 0.2s ease;
+}
+
+.brut-topbar.is-scrolled {
+  border-bottom-color: #000000;
+}
+
+.brut-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #525252;
+}
+
+.brut-meta-divider {
+  color: #a3a3a3;
+}
+
+.brut-anchor-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.brut-anchor-nav a {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #525252;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+
+.brut-anchor-nav a:hover {
+  color: #000000;
+  border-bottom-color: #000000;
+}
+
+.brut-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brut-nav-btn {
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #000000;
+  border-radius: 0;
+  padding: 0.46rem 1.05rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.brut-nav-btn:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+.brut-nav-btn.is-inverted {
+  background: #000000;
+  color: #ffffff;
+}
+
+.brut-nav-btn.is-inverted:hover {
+  background: #262626;
+}
+
+.brut-vertical-rail {
+  position: fixed;
+  left: 1.15rem;
+  top: 52%;
+  transform: translateY(-50%) rotate(-90deg);
+  transform-origin: left center;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #737373;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.brut-hero {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 2rem 3.25rem 3rem;
+}
+
+.brut-hero-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+  flex-wrap: wrap;
+}
+
+.brut-hero-marks {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brut-kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #525252;
+}
+
+.brut-inline-audition {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #000000;
+  padding: 0.28rem 0.65rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.brut-inline-audition:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+.brut-composition {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.brut-wordmark {
+  position: relative;
+  z-index: 6;
+  pointer-events: none;
+  user-select: none;
+  margin: 0 0 -0.26em -0.03em;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: clamp(3.1rem, 11.8vw, 10.4rem);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  color: #ffffff;
+  mix-blend-mode: difference;
+  text-align: left;
+}
+
+.brut-piano {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: clamp(270px, 44vh, 410px);
+  border-top: 2px solid #000000;
+  border-bottom: 2px solid #000000;
+}
+
+.brut-reg-mark {
+  position: absolute;
+  top: -0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1;
+  color: #737373;
+  pointer-events: none;
+}
+
+.brut-reg-mark.top-left {
+  left: -0.55rem;
+}
+
+.brut-reg-mark.top-right {
+  right: -0.55rem;
+}
+
+.brut-white-keys {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.brut-key-white {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  background: #ffffff;
+  border: none;
+  border-right: 1px solid #171717;
+  cursor: pointer;
+  padding: 0 0 0.85rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.2rem;
+  transition: background-color 0.12s ease;
+}
+
+.brut-key-white:last-child {
+  border-right: none;
+}
+
+.brut-key-white.is-depressed {
+  background: #e5e5e5;
+}
+
+.brut-key-hint {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.6rem;
+  color: #a3a3a3;
+  pointer-events: none;
+}
+
+.brut-key-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #525252;
+  pointer-events: none;
+}
+
+.brut-key-black {
+  position: absolute;
+  top: 0;
+  height: 59%;
+  z-index: 3;
+  background: #171717;
+  border: 1px solid #000000;
+  cursor: pointer;
+  padding: 0 0 0.65rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  box-shadow: -6px 10px 0 rgba(0, 0, 0, 0.14);
+  transition: background-color 0.12s ease, box-shadow 0.14s ease;
+}
+
+.brut-key-black.is-depressed {
+  background: #404040;
+  box-shadow: -2px 4px 0 rgba(0, 0, 0, 0.18);
+}
+
+.brut-key-label-black {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #a3a3a3;
+  pointer-events: none;
+}
+
+.brut-hero-bottom {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.brut-hero-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.brut-hero-intro p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #404040;
+  max-width: 360px;
+}
+
+.brut-hero-enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1.05rem;
+  background: #000000;
+  color: #ffffff;
+  border: 1px solid #000000;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.brut-hero-enter:hover {
+  background: #262626;
+}
+
+.brut-readout-strip {
+  border: none;
+  background: #f5f5f5;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.brut-readout-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brut-readout-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.brut-readout-note {
+  background: #000000;
+  color: #ffffff;
+  padding: 0.18rem 0.48rem;
+}
+
+.brut-readout-hz {
+  color: #525252;
+}
+
+.brut-readout-role {
+  color: #000000;
+}
+
+.brut-wave-svg {
+  flex-shrink: 0;
+}
+
+.brut-readout-copy {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #171717;
+  min-height: 1.45em;
+}
+
+/* SECTION 02: PHILOSOPHY */
+.brut-manifesto {
+  position: relative;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0.5rem auto 0;
+  padding: 3rem 3.25rem;
+  border-top: 2px solid #000000;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 2.75rem;
+  align-items: center;
+}
+
+.brut-stave-backdrop {
+  position: absolute;
+  left: 3.25rem;
+  right: 3.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.brut-stave-backdrop span {
+  display: block;
+  height: 1px;
+  background: #e5e5e5;
+}
+
+.brut-manifesto-left,
+.brut-manifesto-right {
+  position: relative;
+  z-index: 1;
+}
+
+.brut-manifesto-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.brut-section-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #525252;
+  background: #ffffff;
+  padding-right: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.brut-manifesto-headline {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2.1rem, 4.4vw, 3.8rem);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: #000000;
+}
+
+.brut-manifesto-right {
+  background: #000000;
+  color: #ffffff;
+  padding: 1.85rem 2rem;
+  margin-top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.brut-manifesto-body {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #e5e5e5;
+}
+
+.brut-manifesto-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-top: 1px solid #404040;
+  padding-top: 1.15rem;
+}
+
+.brut-manifesto-pillars div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.brut-manifesto-pillars strong {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+}
+
+.brut-manifesto-pillars span {
+  font-size: 0.84rem;
+  color: #a3a3a3;
+}
+
+/* SECTION 03: FOUR DISTINCT COMPOSITIONS */
+.brut-lab-index {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 2.5rem 3.25rem 4.5rem;
+  border-top: 1px solid #d4d4d4;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.brut-index-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brut-index-sub {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #737373;
+}
+
+/* 01 — Full-Width Horizontal Ledger Strip */
+.brut-comp-ledger {
+  border: none;
+  background: transparent;
+  padding: 1.85rem;
+  display: grid;
+  grid-template-columns: 220px 1fr 220px;
+  gap: 2rem;
+  align-items: center;
+}
+
+.brut-comp-ledger-id {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.brut-comp-ledger-copy h3 {
+  margin: 0 0 0.45rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.brut-comp-ledger-copy p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #404040;
+}
+
+.brut-comp-ledger-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.85rem;
+}
+
+.brut-ledger-steps {
+  display: flex;
+  gap: 0.4rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.brut-ledger-steps span {
+  border: 1px solid #a3a3a3;
+  padding: 0.2rem 0.42rem;
+  color: #525252;
+}
+
+/* 02 & 03 — Aligned Monolith + Piano Roll */
+.brut-comp-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.brut-comp-monolith {
+  background: #f5f5f5;
+  color: #000000;
+  padding: 1.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.brut-morph-piano {
+  margin-top: auto;
+  border: none;
+  background: #ffffff;
+  padding: 0.35rem;
+}
+
+.brut-morph-piano .piano-wrapper {
+  padding: 0;
+  overflow: hidden;
+}
+
+.brut-morph-piano .piano-keys {
+  height: 74px;
+  min-width: 0;
+  width: 100%;
+}
+
+.brut-morph-piano .white-key {
+  background: #f5f5f5;
+  border-right: 1px solid #a3a3a3;
+}
+
+.brut-morph-piano .black-key {
+  background: #171717;
+  border: 1px solid #404040;
+}
+
+.brut-morph-piano .white-key.key-active {
+  background: #525252;
+  color: #ffffff;
+}
+
+.brut-morph-piano .black-key.key-active {
+  background: #d4d4d4;
+  color: #000000;
+}
+
+.brut-morph-piano .key-note-label {
+  font-size: 0.56rem;
+  color: #525252;
+}
+
+.brut-morph-piano .white-key.key-active .key-note-label {
+  color: #ffffff;
+}
+
+.brut-morph-piano .key-role-badge {
+  display: none;
+}
+
+.brut-comp-monolith h3,
+.brut-comp-roll h3,
+.brut-comp-practice h3 {
+  margin: 0.25rem 0 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.brut-comp-monolith p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #404040;
+}
+
+.brut-morph-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.brut-morph-toggle button {
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #d4d4d4;
+  background: #ffffff;
+  color: #404040;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.brut-morph-toggle button.is-active {
+  background: #000000;
+  color: #ffffff;
+  border-color: #000000;
+}
+
+.brut-morph-caption {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.74rem;
+  color: #525252;
+}
+
+.brut-comp-roll {
+  margin-top: 0;
+  background: transparent;
+  border: none;
+  padding: 1.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  justify-content: space-between;
+}
+
+.brut-comp-roll p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #404040;
+}
+
+.brut-mini-roll {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: none;
+  background: #f5f5f5;
+  margin: 0.25rem 0;
+}
+
+.brut-mini-bar {
+  border-right: 1px solid #d4d4d4;
+  padding: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: background-color 0.15s ease;
+}
+
+.brut-mini-bar:last-child {
+  border-right: none;
+}
+
+.brut-mini-bar.is-playing {
+  background: #e5e5e5;
+}
+
+.brut-mini-bar-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #171717;
+}
+
+.brut-mini-lanes {
+  position: relative;
+  height: 54px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.brut-mini-note {
+  position: absolute;
+  left: 6%;
+  right: 8%;
+  height: 7px;
+  background: #000000;
+}
+
+/* 04 — Ear-Test Split (aligned cleanly with 02/03 columns) */
+.brut-comp-practice {
+  border: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.brut-comp-practice-left {
+  min-width: 0;
+  padding: 1.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.brut-comp-practice-left p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #404040;
+}
+
+.brut-comp-practice-right {
+  min-width: 0;
+  border-left: none;
+  background: #f5f5f5;
+  padding: 1.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.brut-practice-staff {
+  width: 100%;
+  background: #ffffff;
+  border: none;
+  padding: 0.25rem 0.5rem;
+}
+
+.brut-practice-staff .staff-card {
+  min-height: 92px;
+  padding: 0.15rem 0;
+}
+
+.brut-practice-staff .staff-svg-host svg {
+  max-height: 86px;
+  width: auto;
+  filter: grayscale(100%) invert(1) brightness(0.45) contrast(2.2);
+}
+
+.brut-practice-staff .staff-caption {
+  color: #525252;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+}
+
+.brut-ear-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #525252;
+}
+
+.brut-ear-prompt {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #000000;
+}
+
+.brut-specimen-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 0.55rem;
+}
+
+.brut-specimen-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.15rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.brut-specimen-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.brut-specimen-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.brut-specimen-btn:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+/* SECTION 04: FOOTER */
+.brut-footer-band {
+  position: relative;
+  background: #000000;
+  color: #ffffff;
+  border-top: 2px solid #000000;
+  padding: 4rem 3.25rem;
+  overflow: hidden;
+}
+
+.brut-footer-stave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  pointer-events: none;
+}
+
+.brut-footer-stave span {
+  display: block;
+  height: 1px;
+  background: #1f1f1f;
+}
+
+.brut-footer-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.brut-footer-tag {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #a3a3a3;
+  margin-bottom: 0.6rem;
+}
+
+.brut-footer-headline {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2rem, 4.6vw, 4rem);
+  font-weight: 900;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+}
+
+.brut-footer-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.brut-footer-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.95rem 1.65rem;
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.brut-footer-cta:hover {
+  background: #e5e5e5;
+}
+
+.brut-footer-link {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #a3a3a3;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.brut-footer-link:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 1024px) {
+  .brut-vertical-rail,
+  .brut-anchor-nav {
+    display: none;
+  }
+  .brut-hero-bottom,
+  .brut-manifesto,
+  .brut-comp-ledger,
+  .brut-comp-pair,
+  .brut-comp-practice {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .brut-manifesto-right,
+  .brut-comp-roll {
+    margin-top: 0;
+  }
+  .brut-comp-ledger-action {
+    align-items: flex-start;
+  }
+  .brut-comp-practice-right {
+    border-left: none;
+    border-top: none;
+  }
+  .brut-comp-practice::after {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .brut-topbar {
+    padding: 1rem 1.25rem;
+  }
+  .brut-meta-left span:not(:first-child) {
+    display: none;
+  }
+  .brut-hero,
+  .brut-manifesto,
+  .brut-lab-index,
+  .brut-footer-band {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  .brut-stave-backdrop {
+    left: 1.25rem;
+    right: 1.25rem;
+  }
+  .brut-key-hint {
+    display: none;
+  }
+  .brut-morph-toggle {
+    grid-template-columns: 1fr;
+  }
+}

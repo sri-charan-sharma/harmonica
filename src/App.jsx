@@ -331,7 +331,7 @@ export default function App() {
     document.documentElement.removeAttribute('data-theme');
     setShowFarewell(false);
     setFarewellUserName('');
-    setAuthModalMode('login');
+    setAuthModalMode(null);
   };
 
   if (transitionMessage) {
