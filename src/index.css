@@ -2240,6 +2240,55 @@ input {
   letter-spacing: 0.04em;
 }
 
+.auth-oauth-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.72rem 1rem;
+  margin-bottom: 0.85rem;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.auth-oauth-btn:hover:not(:disabled) {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.auth-oauth-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
 .user-bar {
   display: flex;
   align-items: center;
@@ -5360,7 +5409,8 @@ input {
   z-index: 6;
   pointer-events: none;
   user-select: none;
-  margin: 0 0 -0.26em -0.03em;
+  width: 100%;
+  margin: 0 auto -0.26em;
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
   font-size: clamp(3.1rem, 11.8vw, 10.4rem);
@@ -5368,7 +5418,7 @@ input {
   letter-spacing: -0.045em;
   color: #ffffff;
   mix-blend-mode: difference;
-  text-align: left;
+  text-align: center;
 }
 
 .brut-piano {

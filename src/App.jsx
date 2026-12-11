@@ -17,7 +17,7 @@ const ProgressionStudioModule = lazy(() => import('./modules/progressionStudio/P
 const PracticeRoomModule = lazy(() => import('./modules/practiceRoom/PracticeRoomModule'));
 import { audioEngine } from './engine/audioEngine';
 import { getSessionUser, initAuthSession, logoutUser } from './utils/auth';
-import { hydrateUserFromSupabase } from './services/supabaseSync';
+import { cancelCloudSync, flushCloudSync, hydrateUserFromSupabase } from './services/supabaseSync';
 import {
   DEFAULT_KEY_COLORS,
   loadAppState,
@@ -46,6 +46,9 @@ function AuthenticatedWorkspace({ user, onLogout }) {
   const { isHidden: isNavHidden, isScrolled } = useScrollDirection();
 
   const [submodulesProgress, setSubmodulesProgress] = useState(() => loadAppState().submodules);
+  const [hydratedUserId, setHydratedUserId] = useState(null);
+  const currentUserKey = user?.id || 'guest';
+  const isHydratingProgress = hydratedUserId !== currentUserKey;
   const [rootPc, setRootPc] = useState(() => loadAppState().preferences.rootPc);
   const [keyColors, setKeyColors] = useState(() => loadAppState().preferences.keyColors);
   const [theme, setTheme] = useState(() => loadAppState().preferences.theme || 'dark');
@@ -57,18 +60,22 @@ function AuthenticatedWorkspace({ user, onLogout }) {
   useEffect(() => {
     let active = true;
     const local = loadAppState();
-    hydrateUserFromSupabase(user, local).then((merged) => {
-      if (!active || !merged) return;
-      saveAppState(merged, { skipCloudSync: true });
-      setSubmodulesProgress(merged.submodules || {});
-      if (merged.preferences?.keyColors) setKeyColors(merged.preferences.keyColors);
-      if (merged.preferences?.theme) setTheme(merged.preferences.theme);
-      if (typeof merged.preferences?.rootPc === 'number') setRootPc(merged.preferences.rootPc);
-    });
+    hydrateUserFromSupabase(user, local)
+      .then((merged) => {
+        if (!active || !merged) return;
+        saveAppState(merged, { skipCloudSync: true });
+        setSubmodulesProgress(merged.submodules || {});
+        if (merged.preferences?.keyColors) setKeyColors(merged.preferences.keyColors);
+        if (merged.preferences?.theme) setTheme(merged.preferences.theme);
+        if (typeof merged.preferences?.rootPc === 'number') setRootPc(merged.preferences.rootPc);
+      })
+      .finally(() => {
+        if (active) setHydratedUserId(currentUserKey);
+      });
     return () => {
       active = false;
     };
-  }, [user]);
+  }, [user, currentUserKey]);
 
   const handleToggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
@@ -233,6 +240,7 @@ function AuthenticatedWorkspace({ user, onLogout }) {
           <div className={activeModule === 'theory-library' && !moduleSwitchingMsg ? 'module-pane is-active' : 'module-pane is-hidden'}>
             <TheoryLibraryModule
               submodulesProgress={submodulesProgress}
+              isHydratingProgress={isHydratingProgress}
               activeSubmoduleId={activeSubmoduleId}
               onSelectSubmodule={handleSelectSubmodule}
               rootPc={rootPc}
@@ -296,6 +304,7 @@ export default function App() {
   }, []);
 
   const handleAuthSuccess = (loggedInUser) => {
+    cancelCloudSync();
     setAuthModalMode(null);
     setShowFarewell(false);
     setTransitionMessage({ operation: 'login', userName: loggedInUser?.name || '' });
@@ -323,6 +332,7 @@ export default function App() {
     setLogoutError('');
 
     const closingName = user?.name || '';
+    await flushCloudSync(user?.id);
     const result = await logoutUser();
 
     if (!result?.ok) {
@@ -331,6 +341,7 @@ export default function App() {
       return;
     }
 
+    cancelCloudSync();
     audioEngine.stop();
     setShowLogoutConfirm(false);
     setIsLoggingOut(false);

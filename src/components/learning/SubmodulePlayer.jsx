@@ -20,6 +20,7 @@ const PRACTICE_STEP = { id: 'practice', label: 'Practice & Check', Icon: Dumbbel
 export default function SubmodulePlayer({
   submodule,
   submoduleState,
+  isHydratingProgress = false,
   rootPc = 0,
   preferFlat = false,
   onDemoInteract,
@@ -287,6 +288,7 @@ export default function SubmodulePlayer({
               songs={lessonSongs}
               preferFlat={preferFlat}
               songsStatus={songsStatus}
+              isHydratingProgress={isHydratingProgress}
               onSongInteract={(songId, kind) => onSongInteract?.(submodule.id, songId, kind)}
               onProceedToPractice={() => handleStep('practice')}
             />

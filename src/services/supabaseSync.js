@@ -15,17 +15,51 @@ export function ensureUuid(id) {
 }
 
 let syncTimer = null;
+let pendingSync = null;
+let activeSyncEpoch = 0;
+
+export function cancelCloudSync() {
+  activeSyncEpoch += 1;
+  if (syncTimer) {
+    clearTimeout(syncTimer);
+    syncTimer = null;
+  }
+  pendingSync = null;
+}
+
+export async function flushCloudSync(expectedUserId) {
+  if (syncTimer) {
+    clearTimeout(syncTimer);
+    syncTimer = null;
+  }
+  if (!pendingSync) return;
+  const { userId, state, epoch } = pendingSync;
+  pendingSync = null;
+  if (expectedUserId && userId !== expectedUserId) return;
+  if (epoch !== activeSyncEpoch) return;
+  try {
+    await pushStateToSupabase(userId, state);
+  } catch {
+    // Ignore transient network errors on flush
+  }
+}
 
 export function scheduleCloudSync(userId, state) {
   if (!isSupabaseConfigured || !supabase || !UUID_REGEX.test(userId || '')) return;
   if (syncTimer) clearTimeout(syncTimer);
 
+  const epoch = activeSyncEpoch;
+  pendingSync = { userId, state, epoch };
+
   syncTimer = setTimeout(() => {
     syncTimer = null;
-    pushStateToSupabase(userId, state).catch(() => {
+    if (!pendingSync || pendingSync.epoch !== activeSyncEpoch) return;
+    const payload = pendingSync;
+    pendingSync = null;
+    pushStateToSupabase(payload.userId, payload.state).catch(() => {
       // Keep local cache intact if offline or transient network error
     });
-  }, 500);
+  }, 350);
 }
 
 async function pushStateToSupabase(userId, state) {
@@ -43,20 +77,52 @@ async function pushStateToSupabase(userId, state) {
     );
   }
 
-  // 2. Submodule progress
+  // 2. Submodule progress (embed __songInteractions mirror inside exercise_attempts for backwards compatibility)
   const subEntries = Object.entries(state.submodules || {});
   if (subEntries.length > 0) {
-    const rows = subEntries.map(([submoduleId, sub]) => ({
-      user_id: userId,
-      submodule_id: submoduleId,
-      status: sub.status || 'not_started',
-      best_score: sub.bestScore || 0,
-      attempts: sub.attempts || 0,
-      demo_interacted: Boolean(sub.demoInteracted),
-      exercise_attempts: sub.exerciseResults || {},
-      updated_at: new Date().toISOString(),
-    }));
+    const rows = subEntries.map(([submoduleId, sub]) => {
+      const cleanResults = { ...(sub.exerciseResults || {}) };
+      if (sub.songInteractions && Object.keys(sub.songInteractions).length > 0) {
+        cleanResults.__songInteractions = sub.songInteractions;
+      }
+      return {
+        user_id: userId,
+        submodule_id: submoduleId,
+        status: sub.status || 'not_started',
+        best_score: sub.bestScore || 0,
+        attempts: sub.attempts || 0,
+        demo_interacted: Boolean(sub.demoInteracted),
+        exercise_attempts: cleanResults,
+        updated_at: new Date().toISOString(),
+      };
+    });
     ops.push(supabase.from('submodule_progress').upsert(rows, { onConflict: 'user_id,submodule_id' }));
+  }
+
+  // 2b. Dedicated song_progress table (unique per user_id, submodule_id, song_id)
+  const songRows = [];
+  subEntries.forEach(([submoduleId, sub]) => {
+    Object.entries(sub.songInteractions || {}).forEach(([songId, entry]) => {
+      if (entry?.songPlayed || entry?.chordsExplored) {
+        songRows.push({
+          user_id: userId,
+          submodule_id: submoduleId,
+          song_id: songId,
+          song_played: Boolean(entry.songPlayed),
+          chords_explored: Boolean(entry.chordsExplored),
+          updated_at: new Date().toISOString(),
+        });
+      }
+    });
+  });
+  if (songRows.length > 0) {
+    ops.push(
+      supabase
+        .from('song_progress')
+        .upsert(songRows, { onConflict: 'user_id,submodule_id,song_id' })
+        .then(() => null)
+        .catch(() => null)
+    );
   }
 
   // 3. Idempotent achievements
@@ -146,15 +212,23 @@ export async function hydrateUserFromSupabase(user, localState) {
     return null;
   }
 
+  const startEpoch = activeSyncEpoch;
+
   try {
-    const [profileRes, progRes, achRes, chordsRes, progsRes, statsRes] = await Promise.all([
+    const [profileRes, progRes, achRes, chordsRes, progsRes, statsRes, songProgRes] = await Promise.all([
       supabase.from('profiles').select('*').eq('id', user.id).maybeSingle(),
       supabase.from('submodule_progress').select('*').eq('user_id', user.id),
       supabase.from('user_achievements').select('*').eq('user_id', user.id),
       supabase.from('saved_chords').select('*').eq('user_id', user.id).order('created_at', { ascending: false }),
       supabase.from('saved_progressions').select('*').eq('user_id', user.id).order('created_at', { ascending: false }),
       supabase.from('practice_stats').select('*').eq('user_id', user.id).maybeSingle(),
+      supabase.from('song_progress').select('*').eq('user_id', user.id).then((r) => r).catch(() => ({ data: null })),
     ]);
+
+    // Guard against account switch / logout while request was in flight
+    if (startEpoch !== activeSyncEpoch) {
+      return null;
+    }
 
     // Ensure profile row exists
     if (!profileRes.data) {
@@ -166,18 +240,71 @@ export async function hydrateUserFromSupabase(user, localState) {
       });
     }
 
+    // Build songInteractions map from dedicated song_progress rows (if table exists)
+    const remoteSongsBySub = {};
+    (songProgRes?.data || []).forEach((row) => {
+      if (!remoteSongsBySub[row.submodule_id]) {
+        remoteSongsBySub[row.submodule_id] = {};
+      }
+      remoteSongsBySub[row.submodule_id][row.song_id] = {
+        songPlayed: Boolean(row.song_played),
+        chordsExplored: Boolean(row.chords_explored),
+      };
+    });
+
     const nextSubmodules = { ...(localState.submodules || {}) };
     (progRes.data || []).forEach((row) => {
+      const rawResults = { ...(row.exercise_attempts || {}) };
+      const mirroredSongs = rawResults.__songInteractions || {};
+      delete rawResults.__songInteractions;
+
+      const localSongs = nextSubmodules[row.submodule_id]?.songInteractions || {};
+      const tableSongs = remoteSongsBySub[row.submodule_id] || {};
+      const mergedSongs = {};
+      const allSongIds = new Set([
+        ...Object.keys(localSongs),
+        ...Object.keys(mirroredSongs),
+        ...Object.keys(tableSongs),
+      ]);
+      allSongIds.forEach((sid) => {
+        mergedSongs[sid] = {
+          songPlayed: Boolean(
+            localSongs[sid]?.songPlayed || mirroredSongs[sid]?.songPlayed || tableSongs[sid]?.songPlayed
+          ),
+          chordsExplored: Boolean(
+            localSongs[sid]?.chordsExplored || mirroredSongs[sid]?.chordsExplored || tableSongs[sid]?.chordsExplored
+          ),
+        };
+      });
+
       nextSubmodules[row.submodule_id] = {
         status: row.status,
         bestScore: row.best_score,
         lastScore: row.best_score,
         attempts: row.attempts,
         demoInteracted: row.demo_interacted,
-        exerciseResults: row.exercise_attempts || {},
+        exerciseResults: rawResults,
+        songInteractions: mergedSongs,
         hintsUsed: 0,
         completedAt: row.status === 'completed' || row.status === 'mastered' ? row.updated_at : null,
         masteredAt: row.status === 'mastered' ? row.updated_at : null,
+      };
+    });
+
+    // Also merge any song_progress rows for submodules that didn't have a submodule_progress row yet
+    Object.entries(remoteSongsBySub).forEach(([subId, tableSongs]) => {
+      if (nextSubmodules[subId]) return;
+      nextSubmodules[subId] = {
+        status: 'in_progress',
+        bestScore: 0,
+        lastScore: 0,
+        attempts: 0,
+        demoInteracted: false,
+        exerciseResults: {},
+        songInteractions: tableSongs,
+        hintsUsed: 0,
+        completedAt: null,
+        masteredAt: null,
       };
     });
 

@@ -15,6 +15,7 @@ import { SUBMODULE_TITLE_MAP } from '../../data/curriculum';
 
 export default function TheoryLibraryModule({
   submodulesProgress,
+  isHydratingProgress = false,
   activeSubmoduleId,
   onSelectSubmodule,
   rootPc,
@@ -78,6 +79,7 @@ export default function TheoryLibraryModule({
           key={activeSubmodule.id}
           submodule={activeSubmodule}
           submoduleState={activeSubState}
+          isHydratingProgress={isHydratingProgress}
           rootPc={selectedRoot.pc}
           preferFlat={selectedRoot.preferFlat}
           onDemoInteract={onDemoInteract}

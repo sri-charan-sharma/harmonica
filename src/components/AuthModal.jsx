@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { X, Loader2 } from 'lucide-react';
-import { registerUser, loginUser } from '../utils/auth';
+import { registerUser, loginUser, loginWithProvider } from '../utils/auth';
 import { MOTION_DURATION, MOTION_EASE } from '../utils/motionSystem';
 
 export default function AuthModal({ initialMode = 'signup', onClose, onSuccess }) {
@@ -11,10 +11,24 @@ export default function AuthModal({ initialMode = 'signup', onClose, onSuccess }
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [oauthLoading, setOauthLoading] = useState('');
+
+  const isBusy = isSubmitting || Boolean(oauthLoading);
+
+  const handleOAuth = async (provider) => {
+    if (isBusy) return;
+    setError('');
+    setOauthLoading(provider);
+    const result = await loginWithProvider(provider);
+    if (!result.ok) {
+      setError(result.error);
+      setOauthLoading('');
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (isSubmitting) return;
+    if (isBusy) return;
     setError('');
     setIsSubmitting(true);
 
@@ -68,6 +82,7 @@ export default function AuthModal({ initialMode = 'signup', onClose, onSuccess }
             type="button"
             className={`auth-tab ${mode === 'signup' ? 'is-active' : ''}`}
             onClick={() => { setMode('signup'); setError(''); }}
+            disabled={isBusy}
           >
             SIGN UP
           </button>
@@ -75,9 +90,38 @@ export default function AuthModal({ initialMode = 'signup', onClose, onSuccess }
             type="button"
             className={`auth-tab ${mode === 'login' ? 'is-active' : ''}`}
             onClick={() => { setMode('login'); setError(''); }}
+            disabled={isBusy}
           >
             LOGIN
           </button>
+        </div>
+
+        <button
+          type="button"
+          className="auth-oauth-btn"
+          onClick={() => handleOAuth('google')}
+          disabled={isBusy}
+        >
+          {oauthLoading === 'google' ? (
+            <>
+              <Loader2 size={16} className="spin-icon" />
+              <span>REDIRECTING TO GOOGLE...</span>
+            </>
+          ) : (
+            <>
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M21.35 11.1h-9.17v2.92h5.27c-.45 2.38-2.48 3.98-5.27 3.98a6 6 0 1 1 0-12c1.54 0 2.93.58 4 1.53l2.18-2.18A9 9 0 1 0 12.18 21c4.96 0 9.17-3.58 9.17-9 0-.62-.06-1.28-.17-1.9z"
+                />
+              </svg>
+              <span>CONTINUE WITH GOOGLE</span>
+            </>
+          )}
+        </button>
+
+        <div className="auth-divider" aria-hidden="true">
+          <span>OR</span>
         </div>
 
         <form className="auth-form" onSubmit={handleSubmit}>
@@ -118,7 +162,7 @@ export default function AuthModal({ initialMode = 'signup', onClose, onSuccess }
 
           {error && <div className="auth-error">{error}</div>}
 
-          <button type="submit" className="btn btn-primary auth-submit" disabled={isSubmitting}>
+          <button type="submit" className="btn btn-primary auth-submit" disabled={isBusy}>
             {isSubmitting ? (
               <>
                 <Loader2 size={18} className="spin-icon" />

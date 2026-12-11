@@ -36,9 +36,10 @@ function cacheSession(session) {
 function mapSupabaseUser(sbUser, profileName) {
   if (!sbUser) return null;
   const fallbackName = sbUser.email ? sbUser.email.split('@')[0] : 'Musician';
+  const metaName = sbUser.user_metadata?.full_name || sbUser.user_metadata?.name;
   return {
     id: sbUser.id,
-    name: profileName || sbUser.user_metadata?.name || fallbackName,
+    name: profileName || metaName || fallbackName,
     email: sbUser.email || '',
   };
 }
@@ -174,6 +175,30 @@ export async function loginUser({ email, password }) {
   const session = { id: found.id, name: found.name, email: found.email };
   cacheSession(session);
   return { ok: true, user: session };
+}
+
+export async function loginWithProvider(provider) {
+  if (!isSupabaseConfigured || !supabase) {
+    return {
+      ok: false,
+      error: 'Social login requires Supabase configuration.',
+    };
+  }
+
+  try {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider,
+      options: {
+        redirectTo: window.location.origin,
+      },
+    });
+    if (error) {
+      return { ok: false, error: error.message };
+    }
+    return { ok: true };
+  } catch {
+    return { ok: false, error: 'Unable to start social login. Please try again.' };
+  }
 }
 
 export async function logoutUser() {

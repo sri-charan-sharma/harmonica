@@ -31,6 +31,7 @@ export default function RealSongsPanel({
   songs = [],
   preferFlat = false,
   songsStatus = { completedCount: 0, totalCount: 0, allCompleted: true, bySongId: {} },
+  isHydratingProgress = false,
   onSongInteract,
   onProceedToPractice,
 }) {
@@ -201,15 +202,19 @@ export default function RealSongsPanel({
       <div className="songs-progress-banner">
         <div className="songs-progress-meta">
           <span className="badge badge-primary">
-            {songsStatus.completedCount} / {songsStatus.totalCount} Songs Completed
+            {isHydratingProgress
+              ? 'Syncing Progress...'
+              : `${songsStatus.completedCount} / ${songsStatus.totalCount} Songs Completed`}
           </span>
           <span className="songs-progress-note">
-            {songsStatus.allCompleted
+            {isHydratingProgress
+              ? 'Loading your saved song and chord progress from your account.'
+              : songsStatus.allCompleted
               ? 'All songs & chord progressions explored — Practice & Check is unlocked.'
               : 'Listen to every song and explore its chord progression to unlock Practice & Check.'}
           </span>
         </div>
-        {songsStatus.allCompleted && onProceedToPractice && (
+        {!isHydratingProgress && songsStatus.allCompleted && onProceedToPractice && (
           <button type="button" className="btn btn-primary" onClick={onProceedToPractice}>
             Practice &amp; Check <ArrowRight size={14} />
           </button>

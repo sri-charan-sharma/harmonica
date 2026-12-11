@@ -326,8 +326,8 @@ export default function LandingPage({ onOpenAuth }) {
         <div className="brut-composition">
           <motion.h1
             className="brut-wordmark"
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: MOTION_DURATION.reveal, ease: MOTION_EASE }}
           >
             HARMONICA
