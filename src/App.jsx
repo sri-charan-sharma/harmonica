@@ -1,7 +1,8 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import { AudioLines, BookOpen, CircleUserRound, Headphones, ListMusic, Lock, LogOut, Menu, Moon, Sliders, Sun } from 'lucide-react';
-import { PANEL_TRANSITION } from './utils/motionSystem';
+import { AudioLines, BookOpen, CircleUserRound, Headphones, ListMusic, Lock, Menu, Moon, Sliders, Sun } from 'lucide-react';
+import { MOTION_DURATION, MOTION_EASE, PANEL_TRANSITION } from './utils/motionSystem';
+import { useScrollDirection } from './hooks/useScrollDirection';
 import LandingPage from './components/LandingPage';
 import AuthModal from './components/AuthModal';
 import WorkspaceLoader from './components/WorkspaceLoader';
@@ -41,6 +42,7 @@ function AuthenticatedWorkspace({ user, onLogout }) {
   const [lastModule, setLastModule] = useState('theory-library');
   const [moduleSwitchingMsg, setModuleSwitchingMsg] = useState(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const { isHidden: isNavHidden, isScrolled } = useScrollDirection();
 
   const [submodulesProgress, setSubmodulesProgress] = useState(() => loadAppState().submodules);
   const [rootPc, setRootPc] = useState(() => loadAppState().preferences.rootPc);
@@ -127,7 +129,15 @@ function AuthenticatedWorkspace({ user, onLogout }) {
 
   return (
     <div className="app-shell">
-      <header className="top-bar">
+      <motion.header
+        className={`top-bar ${isScrolled ? 'is-scrolled' : ''}`}
+        initial={{ opacity: 0, y: -14 }}
+        animate={{
+          y: isNavHidden ? '-100%' : '0%',
+          opacity: isNavHidden ? 0 : 1,
+        }}
+        transition={{ duration: MOTION_DURATION.reveal, ease: MOTION_EASE }}
+      >
         <div className="brand">
           <button
             type="button"
@@ -184,15 +194,12 @@ function AuthenticatedWorkspace({ user, onLogout }) {
             className={`profile-icon-btn ${activeModule === 'profile' ? 'is-active' : ''}`}
             onClick={handleOpenProfile}
             aria-label="Open profile and progress"
-            title={`${user.name} — Progress & Badges`}
+            title={`${user.name} — Progress, Badges & Logout`}
           >
             <CircleUserRound size={24} strokeWidth={1.8} />
           </button>
-          <button type="button" className="btn btn-secondary" onClick={onLogout}>
-            <LogOut size={14} /> Logout
-          </button>
         </div>
-      </header>
+      </motion.header>
 
       <CurriculumDrawer
         isOpen={isDrawerOpen}
@@ -252,6 +259,7 @@ function AuthenticatedWorkspace({ user, onLogout }) {
               <ProfilePage
                 user={user}
                 onBackToModule={() => setActiveModule(lastModule || 'theory-library')}
+                onLogout={onLogout}
               />
             </motion.div>
           )}

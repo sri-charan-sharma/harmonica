@@ -24,16 +24,16 @@ export default function StaffNotation({
   const containerRef = useRef(null);
 
   const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-  const noteColor = isLight ? '#18181b' : '#ffffff';
-  const activeColor = isLight ? '#dc2626' : '#38bdf8';
-  const staveStroke = isLight ? '#9ca3af' : '#7fa3c7';
-  const clefFill = isLight ? '#52525b' : '#b8cde0';
+  const noteColor = isLight ? '#000000' : '#ffffff';
+  const activeColor = isLight ? '#525252' : '#d4d4d4';
+  const staveStroke = isLight ? '#a3a3a3' : '#525252';
+  const clefFill = isLight ? '#404040' : '#a3a3a3';
 
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
 
-    const cacheKey = `${mode}|${preferFlat}|${activeIndex}|${JSON.stringify(notes)}`;
+    const cacheKey = `${isLight ? 'L' : 'D'}|${mode}|${preferFlat}|${activeIndex}|${JSON.stringify(notes)}`;
     const cachedSvg = SVG_CACHE.get(cacheKey);
     if (cachedSvg) {
       el.innerHTML = cachedSvg;
@@ -135,7 +135,7 @@ export default function StaffNotation({
     } catch {
       // Fallback if an unusual chord cannot be formatted
     }
-  }, [mode, notes, preferFlat, activeIndex, noteColor, activeColor, staveStroke, clefFill]);
+  }, [isLight, mode, notes, preferFlat, activeIndex, noteColor, activeColor, staveStroke, clefFill]);
 
   return (
     <div className="staff-card">

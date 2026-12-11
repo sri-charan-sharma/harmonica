@@ -17,6 +17,7 @@ import {
   Flame,
   Layers,
   Lock,
+  LogOut,
   Music2,
   Sparkles,
   Target,
@@ -48,7 +49,7 @@ const RANK_LADDER = [
   { tier: 'maestro', name: 'Maestro', req: 'All 9 units mastered' },
 ];
 
-export default function ProfilePage({ user, onBackToModule }) {
+export default function ProfilePage({ user, onBackToModule, onLogout }) {
   const [selectedBadgeId, setSelectedBadgeId] = useState(null);
   const appState = loadAppState();
   const submodules = appState.submodules || {};
@@ -312,6 +313,18 @@ export default function ProfilePage({ user, onBackToModule }) {
           ))}
         </div>
       </section>
+
+      {onLogout && (
+        <section className="profile-logout-row" aria-label="Session Controls">
+          <div>
+            <strong>Session</strong>
+            <p className="muted">Signed in as {user?.email || user?.name}. Your progress is synced.</p>
+          </div>
+          <button type="button" className="btn btn-secondary" onClick={onLogout}>
+            <LogOut size={14} /> Log out
+          </button>
+        </section>
+      )}
     </div>
   );
 }
