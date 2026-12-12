@@ -2,7 +2,12 @@ import React from 'react';
 import SubmodulePlayer from '../../components/learning/SubmodulePlayer';
 import LessonBlueprintView from '../../components/learning/LessonBlueprintView';
 import { RankBadge } from '../../components/learning/MasteryBadge';
-import { CURRICULUM_LESSONS, ALL_SUBMODULES, SUBMODULE_TITLE_MAP } from '../../data/curriculum';
+import {
+  CURRICULUM_LESSONS,
+  ALL_SUBMODULES,
+  SUBMODULE_BY_ID,
+  SUBMODULE_TITLE_MAP,
+} from '../../data/curriculum';
 import {
   FALLBACK_CURRICULUM,
   getDifficultyMatch,
@@ -45,10 +50,10 @@ export default function TheoryLibraryModule({
   const isBlueprintLesson = Boolean(dynamicLesson && !dynamicLesson.existing_submodule_id);
 
   const activeIdx = ALL_SUBMODULES.findIndex((s) => s.id === targetSubmoduleId);
-  const activeSubmodule = ALL_SUBMODULES[activeIdx] || ALL_SUBMODULES[0];
+  const activeSubmodule = SUBMODULE_BY_ID[targetSubmoduleId] || ALL_SUBMODULES[activeIdx] || ALL_SUBMODULES[0];
   const activeLesson =
     CURRICULUM_LESSONS.find((l) => l.id === activeSubmodule.lessonId) || CURRICULUM_LESSONS[0];
-  const nextSubmodule = ALL_SUBMODULES[activeIdx + 1] || null;
+  const nextSubmodule = activeIdx >= 0 ? ALL_SUBMODULES[activeIdx + 1] || null : null;
 
   const activeSubState = getSubmoduleState(submodulesProgress, activeSubmodule.id);
   const rankInfo = getMusicianRank(submodulesProgress, ALL_SUBMODULES.length);
@@ -82,12 +87,12 @@ export default function TheoryLibraryModule({
         <header className="stage-header">
           <div>
             <div className="stage-breadcrumb">
-              <span>{isBlueprintLesson ? dynamicDomain?.title : activeLesson.title}</span>
+              <span>{dynamicDomain?.title || activeLesson.title}</span>
               <span>•</span>
               <RankBadge rankInfo={rankInfo} />
             </div>
-            <h2>{isBlueprintLesson ? dynamicLesson.title : activeSubmodule.title}</h2>
-            <p>{isBlueprintLesson ? dynamicModule?.title : activeLesson.subtitle}</p>
+            <h2>{dynamicLesson?.title || activeSubmodule.title}</h2>
+            <p>{dynamicModule?.title || activeLesson.subtitle}</p>
           </div>
           <label className="root-selector">
             <span>Key / Root</span>
@@ -124,6 +129,7 @@ export default function TheoryLibraryModule({
             key={activeSubmodule.id}
             submodule={activeSubmodule}
             submoduleState={activeSubState}
+            learnerProfile={learnerProfile}
             isHydratingProgress={isHydratingProgress}
             rootPc={selectedRoot.pc}
             preferFlat={selectedRoot.preferFlat}

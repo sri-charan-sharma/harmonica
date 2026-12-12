@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, CheckCircle2, Compass, Layers, Lock, Target, Wrench } from 'lucide-react';
+import { CheckCircle2, Compass, Layers, Lock, Target, Wrench } from 'lucide-react';
 import MasteryBadge from './MasteryBadge';
 
 export default function LessonBlueprintView({
@@ -10,10 +10,8 @@ export default function LessonBlueprintView({
   lockCheck = { unlocked: true, reason: '' },
   difficultyMatch,
   prerequisiteTitles = [],
-  onCompleteLesson,
 }) {
   if (!lesson) return null;
-  const isDone = lessonState?.status === 'completed' || lessonState?.status === 'mastered';
   const isLocked = lockCheck && !lockCheck.unlocked;
 
   return (
@@ -89,30 +87,19 @@ export default function LessonBlueprintView({
       </div>
 
       <div className="blueprint-footer-actions">
-        <button
-          type="button"
-          className={`btn ${isDone ? 'btn-secondary' : 'btn-primary'}`}
-          disabled={isLocked}
-          title={isLocked ? lockCheck.reason : ''}
-          onClick={() => {
-            if (isLocked) return;
-            onCompleteLesson?.(lesson.id);
-          }}
-        >
+        <div className="blueprint-prereq-bar">
           {isLocked ? (
             <>
-              <Lock size={15} /> {lockCheck.reason || 'Complete prerequisites to unlock'}
-            </>
-          ) : isDone ? (
-            <>
-              <Check size={15} /> Lesson Completed
+              <Lock size={14} />
+              <span>{lockCheck.reason || 'Complete prerequisites to unlock.'}</span>
             </>
           ) : (
-            <>
-              <CheckCircle2 size={15} /> Mark Lesson Completed
-            </>
+            <span>
+              Interactive lab &amp; assessment for this module are being built next. Completion is
+              awarded only after passing its interactive check.
+            </span>
           )}
-        </button>
+        </div>
       </div>
     </div>
   );

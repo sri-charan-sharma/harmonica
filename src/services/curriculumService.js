@@ -55,6 +55,10 @@ export function buildCurriculumGraph(raw = approvedSeed) {
     prereqsByConcept[p.concept_id].push(p.prerequisite_concept_id);
   });
 
+  const seedLessonById = Object.fromEntries(
+    (approvedSeed.lessons || []).map((sl) => [sl.id, sl])
+  );
+
   const lessons = lessonsRaw.map((l) => {
     const lessonConcepts = conceptsByLesson[l.id] || [];
     const reqLessonSet = new Set();
@@ -67,9 +71,13 @@ export function buildCurriculumGraph(raw = approvedSeed) {
       });
     });
 
+    const mappedSubId =
+      l.existing_submodule_id || seedLessonById[l.id]?.existing_submodule_id || null;
+
     return {
       ...l,
-      existing_submodule_id: l.existing_submodule_id || null,
+      implementation_status: mappedSubId ? 'implemented' : l.implementation_status,
+      existing_submodule_id: mappedSubId,
       concepts: lessonConcepts,
       objectives: objectivesByLesson[l.id] || [],
       exercises: exercisesByLesson[l.id] || [],

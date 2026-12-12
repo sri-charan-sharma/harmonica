@@ -8,10 +8,10 @@ import AuthModal from './components/AuthModal';
 import OnboardingFlow from './components/OnboardingFlow';
 import WorkspaceLoader from './components/WorkspaceLoader';
 import { FarewellScreen, LogoutConfirmModal } from './components/LogoutFlow';
-import CurriculumDrawer from './components/CurriculumDrawer';
 import { ALL_SUBMODULES, SUBMODULE_TITLE_MAP } from './data/curriculum';
 import { normalizeLearnerProfile } from './services/learnerProfileService';
 
+const CurriculumPage = lazy(() => import('./components/CurriculumPage'));
 const ProfilePage = lazy(() => import('./components/ProfilePage'));
 const TheoryLibraryModule = lazy(() => import('./modules/theoryLibrary/TheoryLibraryModule'));
 const ChordLabModule = lazy(() => import('./modules/chordLab/ChordLabModule'));
@@ -51,7 +51,6 @@ function AuthenticatedWorkspace({ user, onLogout }) {
   const [activeModule, setActiveModule] = useState('theory-library');
   const [lastModule, setLastModule] = useState('theory-library');
   const [moduleSwitchingMsg, setModuleSwitchingMsg] = useState(null);
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const { isHidden: isNavHidden, isScrolled } = useScrollDirection();
 
   const [curriculum, setCurriculum] = useState(FALLBACK_CURRICULUM);
@@ -128,7 +127,6 @@ function AuthenticatedWorkspace({ user, onLogout }) {
   const handleSwitchModule = (mod) => {
     if (!mod.ready || mod.id === activeModule) return;
     audioEngine.stop();
-    setIsDrawerOpen(false);
     setLastModule(mod.id);
     setModuleSwitchingMsg({ operation: 'module', targetLabel: mod.label });
     setTimeout(() => {
@@ -140,13 +138,22 @@ function AuthenticatedWorkspace({ user, onLogout }) {
   const handleOpenProfile = () => {
     if (activeModule === 'profile') return;
     audioEngine.stop();
-    setIsDrawerOpen(false);
     setLastModule(activeModule);
     setModuleSwitchingMsg({ operation: 'progress', targetLabel: 'Profile & Badges' });
     setTimeout(() => {
       setActiveModule('profile');
       setModuleSwitchingMsg(null);
     }, 380);
+  };
+
+  const handleOpenCurriculum = () => {
+    audioEngine.stop();
+    if (activeModule === 'curriculum') {
+      setActiveModule(lastModule && lastModule !== 'curriculum' ? lastModule : 'theory-library');
+      return;
+    }
+    setLastModule(activeModule);
+    setActiveModule('curriculum');
   };
 
   const handleSelectSubmodule = (sub) => {
@@ -245,11 +252,11 @@ function AuthenticatedWorkspace({ user, onLogout }) {
         <div className="brand">
           <button
             type="button"
-            className="menu-toggle-btn"
-            onClick={() => setIsDrawerOpen((v) => !v)}
-            aria-label="Toggle curriculum and color key"
-            aria-expanded={isDrawerOpen}
-            title="Curriculum & Piano Color Key"
+            className={`menu-toggle-btn ${activeModule === 'curriculum' ? 'is-active' : ''}`}
+            onClick={handleOpenCurriculum}
+            aria-label="Open full curriculum page"
+            aria-pressed={activeModule === 'curriculum'}
+            title="Full Curriculum (8 Domains / 40 Lessons)"
           >
             <Menu size={18} />
           </button>
@@ -305,21 +312,6 @@ function AuthenticatedWorkspace({ user, onLogout }) {
         </div>
       </motion.header>
 
-      <CurriculumDrawer
-        isOpen={isDrawerOpen}
-        onClose={() => setIsDrawerOpen(false)}
-        curriculum={curriculum}
-        lessonProgress={lessonProgress}
-        submodulesProgress={submodulesProgress}
-        activeLessonId={activeLessonId}
-        activeSubmoduleId={activeSubmoduleId}
-        learnerProfile={learnerProfile}
-        onSelectLesson={handleSelectCurriculumLesson}
-        keyColors={keyColors}
-        onChangeKeyColor={handleColorChange}
-        onResetKeyColors={handleResetColors}
-      />
-
       <main className="main-content">
         {moduleSwitchingMsg ? (
           <div className="module-inline-loader">
@@ -369,6 +361,9 @@ function AuthenticatedWorkspace({ user, onLogout }) {
                     attempts: subState.attempts,
                   });
                   setLessonProgress(nextLp);
+                  if (user?.id && nextLp[mappedLesson.id]) {
+                    saveLessonProgressToSupabase(user.id, mappedLesson.id, nextLp[mappedLesson.id]);
+                  }
                 }
               }}
             />
@@ -382,6 +377,25 @@ function AuthenticatedWorkspace({ user, onLogout }) {
           <div className={activeModule === 'practice-room' && !moduleSwitchingMsg ? 'module-pane is-active' : 'module-pane is-hidden'}>
             <PracticeRoomModule />
           </div>
+          {activeModule === 'curriculum' && !moduleSwitchingMsg && (
+            <motion.div {...PANEL_TRANSITION}>
+              <CurriculumPage
+                curriculum={curriculum}
+                lessonProgress={lessonProgress}
+                submodulesProgress={submodulesProgress}
+                activeLessonId={activeLessonId}
+                activeSubmoduleId={activeSubmoduleId}
+                learnerProfile={learnerProfile}
+                onSelectLesson={handleSelectCurriculumLesson}
+                onBackToWorkspace={() =>
+                  setActiveModule(lastModule && lastModule !== 'curriculum' ? lastModule : 'theory-library')
+                }
+                keyColors={keyColors}
+                onChangeKeyColor={handleColorChange}
+                onResetKeyColors={handleResetColors}
+              />
+            </motion.div>
+          )}
           {activeModule === 'profile' && !moduleSwitchingMsg && (
             <motion.div {...PANEL_TRANSITION}>
               <ProfilePage

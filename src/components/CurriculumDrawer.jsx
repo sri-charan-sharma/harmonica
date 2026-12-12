@@ -48,6 +48,13 @@ export default function CurriculumDrawer({
   const [selectedDomainId, setSelectedDomainId] = useState(
     () => activeModule?.domain_id || domains[0]?.id || 'dom-01-foundations'
   );
+  const [pathFilter, setPathFilter] = useState('all');
+
+  const skillLevel = learnerProfile?.skillLevel || 'beginner';
+  const skillLabel =
+    skillLevel === 'expert' ? 'Expert' : skillLevel === 'intermediate' ? 'Intermediate' : 'Beginner';
+  const targetDiff =
+    skillLevel === 'expert' ? 'Advanced' : skillLevel === 'intermediate' ? 'Intermediate' : 'Beginner';
 
   const visibleDomain =
     domains.find((d) => d.id === selectedDomainId) ||
@@ -107,6 +114,24 @@ export default function CurriculumDrawer({
           <span>{rankInfo.masteredCount}/{ALL_SUBMODULES.length} core mastered</span>
         </div>
 
+        <div className="drawer-path-toggle" role="group" aria-label="Learning path filter">
+          <button
+            type="button"
+            className={`drawer-path-btn ${pathFilter === 'all' ? 'is-active' : ''}`}
+            onClick={() => setPathFilter('all')}
+          >
+            All Topics ({totalLessons})
+          </button>
+          <button
+            type="button"
+            className={`drawer-path-btn ${pathFilter === 'preferred' ? 'is-active' : ''}`}
+            onClick={() => setPathFilter('preferred')}
+            title={`Highlight ${targetDiff} lessons suited to your ${skillLabel} preference`}
+          >
+            {skillLabel} Path
+          </button>
+        </div>
+
         <div className="drawer-domain-pills" role="tablist" aria-label="Curriculum Domains">
           {domains.map((dom, idx) => (
             <button
@@ -125,13 +150,18 @@ export default function CurriculumDrawer({
         </div>
 
         <nav className="curriculum-drawer-list" aria-label="Dynamic Music Curriculum">
-          {(visibleDomain?.modules || []).map((mod, modIdx) => (
-            <div key={mod.id} className="drawer-lesson-group">
-              <div className="drawer-lesson-heading">
-                <span>{modIdx + 1}. {mod.title}</span>
-              </div>
-              <div className="drawer-submodules">
-                {(mod.lessons || []).map((les) => {
+          {(visibleDomain?.modules || []).map((mod, modIdx) => {
+            const moduleLessons = (mod.lessons || []).filter(
+              (les) => pathFilter === 'all' || les.difficulty === targetDiff
+            );
+            if (!moduleLessons.length) return null;
+            return (
+              <div key={mod.id} className="drawer-lesson-group">
+                <div className="drawer-lesson-heading">
+                  <span>{modIdx + 1}. {mod.title}</span>
+                </div>
+                <div className="drawer-submodules">
+                  {moduleLessons.map((les) => {
                   const lesState = getEffectiveLessonState(les, lessonProgress, submodulesProgress);
                   const lockCheck = isCurriculumLessonUnlocked(
                     les,
@@ -176,9 +206,10 @@ export default function CurriculumDrawer({
                     </button>
                   );
                 })}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </nav>
 
         <div className="legend-card">

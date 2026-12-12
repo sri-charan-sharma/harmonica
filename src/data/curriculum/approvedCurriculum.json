@@ -55,49 +55,49 @@
       "domain_id": "dom-01-foundations",
       "sort_order": 1,
       "title": "Pitch, Keyboard & Acoustic Space",
-      "implementation_status": "partial"
+      "implementation_status": "implemented"
     },
     {
       "id": "mod-foundations-expression",
       "domain_id": "dom-01-foundations",
       "sort_order": 2,
       "title": "Dynamics, Articulation & Timbre",
-      "implementation_status": "proposed"
+      "implementation_status": "implemented"
     },
     {
       "id": "mod-rhythm-pulse",
       "domain_id": "dom-02-rhythm",
       "sort_order": 1,
       "title": "Pulse, Meter & Subdivisions",
-      "implementation_status": "proposed"
+      "implementation_status": "implemented"
     },
     {
       "id": "mod-rhythm-advanced",
       "domain_id": "dom-02-rhythm",
       "sort_order": 2,
       "title": "Groove, Syncopation & Complex Time",
-      "implementation_status": "proposed"
+      "implementation_status": "implemented"
     },
     {
       "id": "mod-scales-diatonic",
       "domain_id": "dom-03-scales",
       "sort_order": 1,
       "title": "Diatonic Scales & Key Centers",
-      "implementation_status": "partial"
+      "implementation_status": "implemented"
     },
     {
       "id": "mod-scales-modes",
       "domain_id": "dom-03-scales",
       "sort_order": 2,
       "title": "Modes & Non-Diatonic Scales",
-      "implementation_status": "partial"
+      "implementation_status": "implemented"
     },
     {
       "id": "mod-scales-melody",
       "domain_id": "dom-03-scales",
       "sort_order": 3,
       "title": "Melodic Craft & Counterpoint",
-      "implementation_status": "proposed"
+      "implementation_status": "implemented"
     },
     {
       "id": "mod-harmony-foundations",
@@ -111,49 +111,49 @@
       "domain_id": "dom-04-harmony",
       "sort_order": 2,
       "title": "Extensions, Alterations & Modern Voicings",
-      "implementation_status": "partial"
+      "implementation_status": "implemented"
     },
     {
       "id": "mod-harmony-progressions",
       "domain_id": "dom-04-harmony",
       "sort_order": 3,
       "title": "Functional Harmony, Substitution & Modulation",
-      "implementation_status": "partial"
+      "implementation_status": "implemented"
     },
     {
       "id": "mod-ear-intervals",
       "domain_id": "dom-05-ear",
       "sort_order": 1,
       "title": "Relative Pitch & Interval Hearing",
-      "implementation_status": "proposed"
+      "implementation_status": "implemented"
     },
     {
       "id": "mod-ear-dictation",
       "domain_id": "dom-05-ear",
       "sort_order": 2,
       "title": "Melodic, Rhythmic & Harmonic Dictation",
-      "implementation_status": "proposed"
+      "implementation_status": "implemented"
     },
     {
       "id": "mod-notation-reading",
       "domain_id": "dom-06-notation",
       "sort_order": 1,
       "title": "Staff, Clefs & Rhythmic Reading",
-      "implementation_status": "proposed"
+      "implementation_status": "implemented"
     },
     {
       "id": "mod-structure-form",
       "domain_id": "dom-07-structure",
       "sort_order": 1,
       "title": "Form, Phrasing & Harmonic Rhythm",
-      "implementation_status": "proposed"
+      "implementation_status": "implemented"
     },
     {
       "id": "mod-composition-application",
       "domain_id": "dom-08-composition",
       "sort_order": 1,
       "title": "Arranging, Reharmonisation & Production",
-      "implementation_status": "proposed"
+      "implementation_status": "implemented"
     }
   ],
   "lessons": [
@@ -163,8 +163,8 @@
       "sort_order": 1,
       "title": "Pitch, Frequency & the 12-Tone Chromatic Map",
       "difficulty": "Beginner",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "intervals-0-pitch-map",
       "interactive_demo": "Interactive 2-octave PianoKeyboard showing live frequency (Hz) and MIDI number on key press.",
       "assessment_criteria": "85%+ accuracy identifying pitch classes and octave registers across 10 prompts."
     },
@@ -196,8 +196,8 @@
       "sort_order": 4,
       "title": "Compound Intervals & Interval Inversion",
       "difficulty": "Intermediate",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "foundations-interval-inversion",
       "interactive_demo": "Octave-folding keyboard showing 2nd <-> 9th, 4th <-> 11th, 6th <-> 13th and Rule-of-9 inversions.",
       "assessment_criteria": "80%+ accuracy inverting intervals (M<->m, P<->P, A<->d) and mapping compound intervals."
     },
@@ -207,8 +207,8 @@
       "sort_order": 1,
       "title": "Dynamics, Articulation & Musical Phrasing",
       "difficulty": "Beginner",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "foundations-expression",
       "interactive_demo": "Side-by-side phrase playback toggling flat velocity vs dynamic/articulated phrasing.",
       "assessment_criteria": "Correctly distinguish articulated vs legato/accented examples in 4/5 listening trials."
     },
@@ -218,8 +218,8 @@
       "sort_order": 1,
       "title": "Beat, Time Signatures & Simple vs Compound Meter",
       "difficulty": "Beginner",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "rhythm-meter",
       "interactive_demo": "Visual pendulum/metronome accenting strong vs weak beats in 4/4, 3/4, 3/8, and 6/8 with numerator/denominator readout.",
       "assessment_criteria": "85%+ meter classification and steady beat-tap within +/-45ms tolerance."
     },
@@ -229,8 +229,8 @@
       "sort_order": 2,
       "title": "Subdivisions, Rests, Ties & Anacrusis",
       "difficulty": "Beginner",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "rhythm-subdivisions",
       "interactive_demo": "Interactive step-grid (linked to Progression Studio grid subdivisions) playing back subdivisions and pickup bars against a click.",
       "assessment_criteria": "80%+ rhythmic transcription accuracy across 6 1-bar patterns."
     },
@@ -240,8 +240,8 @@
       "sort_order": 1,
       "title": "Syncopation, Backbeat & Swing",
       "difficulty": "Intermediate",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "rhythm-syncopation",
       "interactive_demo": "Swing-ratio slider (50% -> 67%) over a live 2-bar hi-hat and chord stab groove.",
       "assessment_criteria": "Distinguish straight vs swung vs syncopated patterns in 5/6 listening checks."
     },
@@ -251,8 +251,8 @@
       "sort_order": 2,
       "title": "Odd Meters, Polyrhythms & Polymeter",
       "difficulty": "Advanced",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "rhythm-polyrhythm",
       "interactive_demo": "Dual-track circular/grid polyrhythm visualizer (3 vs 4 pulses) with solo/mute toggles.",
       "assessment_criteria": "80%+ accuracy identifying 5/8 and 7/8 groupings and constructing 3:2 / 4:3 ratios."
     },
@@ -273,8 +273,8 @@
       "sort_order": 2,
       "title": "The Circle of Fifths & Key Relationships",
       "difficulty": "Beginner",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "scales-circle-of-fifths",
       "interactive_demo": "Interactive Circle of Fifths wheel highlighting sharp/flat accumulation, relative minors, and adjacent key distance.",
       "assessment_criteria": "85%+ accuracy ordering keys around the circle and predicting closely related keys."
     },
@@ -284,8 +284,8 @@
       "sort_order": 3,
       "title": "Harmonic & Melodic Minor",
       "difficulty": "Intermediate",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "scales-minor-variants",
       "interactive_demo": "Toggle b7 -> natural 7 and b6 -> natural 6 on A minor while hearing a V -> i cadence.",
       "assessment_criteria": "80%+ ear and keyboard accuracy across all three minor forms."
     },
@@ -306,8 +306,8 @@
       "sort_order": 2,
       "title": "Pentatonic & Blues Scales",
       "difficulty": "Beginner",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "scales-pentatonic-blues",
       "interactive_demo": "Keyboard highlight showing tritone-free major/minor pentatonics and the b5 blue note over a I-IV-V loop.",
       "assessment_criteria": "Build major/minor pentatonic and blues scales from any root (80%+)."
     },
@@ -317,8 +317,8 @@
       "sort_order": 3,
       "title": "Symmetric & Synthetic Scales (Whole-Tone & Diminished)",
       "difficulty": "Advanced",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "scales-symmetric",
       "interactive_demo": "Symmetry visualizer showing whole-tone (W-W-W-W-W-W) and octatonic (H-W / W-H) root transposition.",
       "assessment_criteria": "Identify whole-tone vs octatonic scales by ear and map them to V7alt / dim7 chords (80%+)."
     },
@@ -328,8 +328,8 @@
       "sort_order": 1,
       "title": "Melodic Contour, Motifs & Non-Chord Tones",
       "difficulty": "Intermediate",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "scales-melodic-craft",
       "interactive_demo": "Melody overlay highlighting chord tones (solid) vs passing/neighbor/suspension tones (outlined).",
       "assessment_criteria": "Correctly classify 80%+ of non-chord tones in short 4-bar melodies."
     },
@@ -339,8 +339,8 @@
       "sort_order": 2,
       "title": "Two-Voice Counterpoint & Voice Independence",
       "difficulty": "Advanced",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "scales-counterpoint",
       "interactive_demo": "2-voice piano roll flagging parallel 5ths/8ves vs contrary motion in real time.",
       "assessment_criteria": "Zero forbidden parallel perfect intervals and >=50% contrary/oblique motion."
     },
@@ -394,8 +394,8 @@
       "sort_order": 2,
       "title": "Quartal & Non-Tertian Harmony",
       "difficulty": "Intermediate",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "harmony-quartal",
       "interactive_demo": "Tertian (1-3-5-7) vs Quartal (1-4-b7-b3-5) voicing comparator over modal vamps.",
       "assessment_criteria": "Construct 4-note and 5-note quartal voicings across Dorian and Aeolian roots (80%+)."
     },
@@ -405,8 +405,8 @@
       "sort_order": 3,
       "title": "Altered Dominants & Upper-Structure Polychords",
       "difficulty": "Advanced",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "harmony-altered-polychords",
       "interactive_demo": "Upper-structure triad overlay (e.g., D/C7 = C13#11, Ab/C7 = C7#9b13) with tension/resolution playback.",
       "assessment_criteria": "Build requested altered dominants and upper-structure polychords with 80%+ pitch accuracy."
     },
@@ -427,8 +427,8 @@
       "sort_order": 2,
       "title": "Minor-Key Diatonic Harmony & Cadences (iiø7-V7-i)",
       "difficulty": "Intermediate",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "harmony-minor-key",
       "interactive_demo": "Interactive minor-key Roman numeral grid toggling natural minor v7 vs harmonic minor V7 -> i.",
       "assessment_criteria": "80%+ accuracy harmonizing minor scales and building iiø7 - V7(b9) - i cadences."
     },
@@ -438,8 +438,8 @@
       "sort_order": 3,
       "title": "Harmonic Sequences & Turnarounds (I-vi-ii-V)",
       "difficulty": "Intermediate",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "harmony-sequences",
       "interactive_demo": "Progression Studio turnaround builder looping I-vi-ii-V and descending-fifths sequences.",
       "assessment_criteria": "Identify and transpose diatonic turnarounds and circle-of-fifths sequences across 3 keys."
     },
@@ -449,8 +449,8 @@
       "sort_order": 4,
       "title": "Secondary Dominants & Tonicization",
       "difficulty": "Intermediate",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "harmony-secondary-dominants",
       "interactive_demo": "Progression Studio loop toggling I - vi - ii - V vs I - V7/ii - ii - V7/V - V.",
       "assessment_criteria": "80%+ accuracy identifying and resolving V7/ii, V7/IV, V7/V, and V7/vi."
     },
@@ -460,8 +460,8 @@
       "sort_order": 5,
       "title": "Modal Interchange & Tritone Substitution",
       "difficulty": "Advanced",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "harmony-interchange-tritone",
       "interactive_demo": "Side-by-side Dm7 - G7 - Cmaj7 vs Dm7 - Db7 - Cmaj7 showing shared B/F tritone keys.",
       "assessment_criteria": "80%+ accuracy computing tritone substitutes and identifying borrowed chords."
     },
@@ -471,8 +471,8 @@
       "sort_order": 6,
       "title": "Modulation & Key Transitions",
       "difficulty": "Advanced",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "harmony-modulation",
       "interactive_demo": "Dual Roman-numeral analyzer showing a pivot chord's dual function in old and new keys.",
       "assessment_criteria": "Correctly identify modulation type and pivot chord in 4/5 musical excerpts."
     },
@@ -482,8 +482,8 @@
       "sort_order": 1,
       "title": "Tonal Center, Solfege & Scale-Degree Hearing",
       "difficulty": "Beginner",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "ear-solfege",
       "interactive_demo": "Drone-backed Practice Room drill playing tonic cadence + mystery degree.",
       "assessment_criteria": "85%+ accuracy across 12 blind degree prompts."
     },
@@ -493,8 +493,8 @@
       "sort_order": 2,
       "title": "Blind Interval & Chord Quality Recognition",
       "difficulty": "Intermediate",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "ear-intervals-chords",
       "interactive_demo": "Practice Room blind ear drills with streak tracking and replayable reference root.",
       "assessment_criteria": "Streak of 8+ or 85%+ accuracy on mixed interval and chord drills."
     },
@@ -504,8 +504,8 @@
       "sort_order": 1,
       "title": "Melodic & Rhythmic Transcription",
       "difficulty": "Intermediate",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "ear-melodic-dictation",
       "interactive_demo": "3-listen dictation player with speed control (0.75x, 1x) and solo-bass filter.",
       "assessment_criteria": "80%+ pitch and rhythm match on 2-bar dictations."
     },
@@ -515,8 +515,8 @@
       "sort_order": 1,
       "title": "Treble, Bass & Grand Staff Fluency (Recommended Early Track)",
       "difficulty": "Beginner",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "notation-clefs",
       "interactive_demo": "Interactive StaffNotation linked bidirectionally to PianoKeyboard across C2-C6.",
       "assessment_criteria": "90%+ accuracy reading grand-staff pitches and identifying key signatures."
     },
@@ -526,8 +526,8 @@
       "sort_order": 2,
       "title": "Lead Sheets, Chord Symbols & Roman Numeral Charts",
       "difficulty": "Intermediate",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "notation-charts",
       "interactive_demo": "Annotated lead-sheet viewer highlighting active bar, chord voicing, and melody simultaneously.",
       "assessment_criteria": "Accurately realize 85%+ of chord symbols and roadmap jumps in a short lead sheet."
     },
@@ -537,8 +537,8 @@
       "sort_order": 1,
       "title": "Motifs, Phrases, Periods & Sentences",
       "difficulty": "Intermediate",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "structure-phrases",
       "interactive_demo": "Phrase-bracket overlay on a piano roll marking cadences and chord-change density.",
       "assessment_criteria": "80%+ accuracy classifying phrase structures and cadential goals."
     },
@@ -548,8 +548,8 @@
       "sort_order": 2,
       "title": "Song Forms & Classical/Contemporary Architectures",
       "difficulty": "Intermediate",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "structure-song-forms",
       "interactive_demo": "Interactive song-timeline map using Harmonica's real-song references to jump between Verse, Chorus, and Bridge.",
       "assessment_criteria": "Accurately map sections and harmonic contrast across 2 real-song case studies."
     },
@@ -559,8 +559,8 @@
       "sort_order": 1,
       "title": "Voice Leading, Texture & Register Separation",
       "difficulty": "Intermediate",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "composition-texture",
       "interactive_demo": "Progression Studio multi-register view showing bass (C2-C3), shell (C3-G4), and melody (C4-C6).",
       "assessment_criteria": "Total voice-leading movement reduced by >=40% with zero muddy low-register 3rds."
     },
@@ -570,8 +570,8 @@
       "sort_order": 2,
       "title": "Practical Improvisation & Chord-Tone Soloing",
       "difficulty": "Intermediate",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "composition-improvisation",
       "interactive_demo": "Live backing-track looper highlighting target 3rds and 7ths on the keyboard as chords change.",
       "assessment_criteria": "Target 3rds/7ths on >=80% of chord downbeats over a 4-bar ii-V-I loop."
     },
@@ -581,8 +581,8 @@
       "sort_order": 3,
       "title": "Reharmonisation & Harmonic Substitution",
       "difficulty": "Advanced",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "composition-reharm",
       "interactive_demo": "Fixed-melody reharmonisation workbench swapping chord blocks underneath a locked top line.",
       "assessment_criteria": "All melody notes remain consonant or properly resolved non-chord tones across 3 contrasting versions."
     },
@@ -592,8 +592,8 @@
       "sort_order": 4,
       "title": "Capstone: Complete Arrangement & Ear-to-DAW Workflow",
       "difficulty": "Advanced",
-      "implementation_status": "proposed",
-      "existing_submodule_id": "",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "composition-capstone",
       "interactive_demo": "Multi-section Progression Studio template (Intro -> A -> A' -> Bridge -> Final A).",
       "assessment_criteria": "Complete structural arc, coherent harmonic rhythm, and verified voice leading across sections."
     }

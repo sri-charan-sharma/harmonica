@@ -9,7 +9,7 @@ import ExerciseRunner from './ExerciseRunner';
 import RealSongsPanel from './RealSongsPanel';
 import { SONG_REFERENCES_BY_LESSON } from '../../data/curriculum/songReferences';
 import { audioEngine } from '../../engine/audioEngine';
-import { midiToPitchClass } from '../../engine/musicTheory';
+import { midiToNoteName, midiToPitchClass } from '../../engine/musicTheory';
 import { getSongsCompletion } from '../../utils/storage';
 
 const CONCEPT_STEP = { id: 'concept', label: 'Concept', Icon: BookOpen };
@@ -20,6 +20,7 @@ const PRACTICE_STEP = { id: 'practice', label: 'Practice & Check', Icon: Dumbbel
 export default function SubmodulePlayer({
   submodule,
   submoduleState,
+  learnerProfile,
   isHydratingProgress = false,
   rootPc = 0,
   preferFlat = false,
@@ -33,8 +34,25 @@ export default function SubmodulePlayer({
 }) {
   const [step, setStep] = useState('concept');
   const [activePresetIdx, setActivePresetIdx] = useState(0);
+  const [inspectedMidi, setInspectedMidi] = useState(60);
   const [assessmentSummary, setAssessmentSummary] = useState(null);
   const [practiceLockMsg, setPracticeLockMsg] = useState('');
+
+  const skillLevel = learnerProfile?.skillLevel || 'beginner';
+  const adaptiveStepMs = skillLevel === 'expert' ? 280 : skillLevel === 'intermediate' ? 360 : 450;
+  const adaptiveModeLabel =
+    skillLevel === 'expert'
+      ? 'Expert Pace • Minimal Hints'
+      : skillLevel === 'intermediate'
+      ? 'Intermediate Path • Balanced'
+      : 'Beginner Guided • Steady Tempo';
+
+  const demoStartMidi = submodule.demo?.startMidi ?? 48;
+  const demoEndMidi = submodule.demo?.endMidi ?? 76;
+  const inspectedFreq = 440 * Math.pow(2, (inspectedMidi - 69) / 12);
+  const sharpName = midiToNoteName(inspectedMidi, false);
+  const flatName = midiToNoteName(inspectedMidi, true);
+  const enharmonicLabel = sharpName === flatName ? sharpName : `${sharpName} / ${flatName}`;
 
   const presets = submodule.demo?.presets || [];
   const activePreset = presets[activePresetIdx] || presets[0];
@@ -74,7 +92,7 @@ export default function SubmodulePlayer({
     onDemoInteract?.(submodule.id);
     const shifted = (preset.notes || []).map((m) => m + rootPc);
     if (submodule.demo?.mode === 'sequence') {
-      audioEngine.playSequence(shifted, { stepMs: 320 });
+      audioEngine.playSequence(shifted, { stepMs: adaptiveStepMs });
     } else if (submodule.demo?.mode === 'progression' && preset.chords) {
       const shiftedChords = preset.chords.map((ch) => ch.map((m) => m + rootPc));
       audioEngine.playProgression(shiftedChords, { stepMs: 850 });
@@ -107,6 +125,7 @@ export default function SubmodulePlayer({
           <p className="submodule-objective">{submodule.objective}</p>
         </div>
         <div className="submodule-status-col">
+          <span className="adaptive-level-pill">{adaptiveModeLabel}</span>
           <MasteryBadge status={submoduleState.status} />
           {submoduleState.bestScore > 0 && (
             <span className="score-pill">Best: {submoduleState.bestScore}%</span>
@@ -173,11 +192,14 @@ export default function SubmodulePlayer({
 
           <div className="concept-preview-col">
             <PianoKeyboard
-              startMidi={48}
-              endMidi={76}
+              startMidi={demoStartMidi}
+              endMidi={demoEndMidi}
               highlightedNotes={highlightedDemo}
               preferFlat={preferFlat}
-              onKeyClick={() => onDemoInteract?.(submodule.id)}
+              onKeyClick={(midi) => {
+                setInspectedMidi(midi);
+                onDemoInteract?.(submodule.id);
+              }}
             />
             <StaffNotation
               mode={submodule.demo?.mode === 'sequence' ? 'sequence' : 'chord'}
@@ -211,12 +233,36 @@ export default function SubmodulePlayer({
           </div>
 
           <PianoKeyboard
-            startMidi={48}
-            endMidi={76}
+            startMidi={demoStartMidi}
+            endMidi={demoEndMidi}
             highlightedNotes={highlightedDemo}
             preferFlat={preferFlat}
-            onKeyClick={() => onDemoInteract?.(submodule.id)}
+            onKeyClick={(midi) => {
+              setInspectedMidi(midi);
+              onDemoInteract?.(submodule.id);
+            }}
           />
+
+          {submodule.demo?.showTelemetry && (
+            <div className="pitch-telemetry-bar" role="status">
+              <div>
+                <span className="telemetry-label">PITCH</span>
+                <strong>{enharmonicLabel}</strong>
+              </div>
+              <div>
+                <span className="telemetry-label">MIDI</span>
+                <strong>{inspectedMidi}</strong>
+              </div>
+              <div>
+                <span className="telemetry-label">FREQUENCY</span>
+                <strong>{inspectedFreq.toFixed(2)} Hz</strong>
+              </div>
+              <div>
+                <span className="telemetry-label">OCTAVE UP (2×)</span>
+                <strong>{(inspectedFreq * 2).toFixed(2)} Hz</strong>
+              </div>
+            </div>
+          )}
 
           <div className="lab-lower-grid">
             <StaffNotation
