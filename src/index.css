@@ -6281,3 +6281,316 @@ input {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   Personalised Learner Onboarding & Preferences
+   ========================================================= */
+.onboarding-shell {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.25rem;
+}
+
+.onboarding-frame {
+  width: 100%;
+  max-width: 920px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.onboarding-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1rem;
+}
+
+.onboarding-brand-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.onboarding-kicker,
+.onboarding-user-tag,
+.onboarding-optional-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.onboarding-user-tag {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.onboarding-skip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+
+.onboarding-skip-btn:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.onboarding-stepper {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.onboarding-step-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.85rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+}
+
+.onboarding-step-pill.is-active {
+  border-color: var(--border-strong);
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.onboarding-step-pill.is-done {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.onboarding-step-num {
+  opacity: 0.75;
+}
+
+.onboarding-body {
+  min-height: 290px;
+}
+
+.onboarding-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.onboarding-heading-block h1 {
+  margin: 0.25rem 0 0.5rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.45rem, 3vw, 2.05rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.onboarding-heading-block p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 62ch;
+  line-height: 1.55;
+}
+
+.onboarding-skill-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.onboarding-skill-card {
+  text-align: left;
+  padding: 1rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.onboarding-skill-card:hover {
+  border-color: var(--border-strong);
+}
+
+.onboarding-skill-card.is-selected {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--border-strong);
+}
+
+.onboarding-skill-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.onboarding-skill-head strong {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.onboarding-skill-chord {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.7rem;
+  opacity: 0.75;
+}
+
+.onboarding-skill-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  opacity: 0.85;
+}
+
+.onboarding-skill-cue {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.onboarding-piano-strip {
+  border: 1px solid var(--border);
+  padding: 0.85rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.onboarding-piano-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.onboarding-chip-grid,
+.prefs-chips-wrap,
+.prefs-skill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.onboarding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.9rem;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.onboarding-chip:hover {
+  border-color: var(--border-strong);
+}
+
+.onboarding-chip.is-selected {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--border-strong);
+}
+
+.onboarding-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+
+.onboarding-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.profile-prefs-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.prefs-save-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.prefs-saved-note {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.prefs-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.prefs-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media (max-width: 720px) {
+  .onboarding-frame {
+    padding: 1.25rem;
+  }
+  .onboarding-skill-grid,
+  .onboarding-stepper {
+    grid-template-columns: 1fr;
+  }
+}

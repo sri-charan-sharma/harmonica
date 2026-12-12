@@ -19,6 +19,7 @@ import {
   Lock,
   LogOut,
   Music2,
+  Sliders,
   Sparkles,
   Target,
   X,
@@ -26,6 +27,13 @@ import {
 import MasteryBadge, { RankBadge } from './learning/MasteryBadge';
 import { ALL_SUBMODULES, SUBMODULE_TITLE_MAP } from '../data/curriculum';
 import { getAchievementsView } from '../services/achievementService';
+import {
+  INSTRUMENT_OPTIONS,
+  LEARNING_GOAL_OPTIONS,
+  SKILL_LEVELS,
+  normalizeLearnerProfile,
+  saveLearnerProfile,
+} from '../services/learnerProfileService';
 import {
   getMusicianRank,
   getSubmoduleState,
@@ -49,9 +57,43 @@ const RANK_LADDER = [
   { tier: 'maestro', name: 'Maestro', req: 'All 9 units mastered' },
 ];
 
-export default function ProfilePage({ user, onBackToModule, onLogout }) {
+export default function ProfilePage({
+  user,
+  learnerProfile,
+  onUpdateLearnerProfile,
+  onBackToModule,
+  onLogout,
+}) {
   const [selectedBadgeId, setSelectedBadgeId] = useState(null);
   const appState = loadAppState();
+  const initialPrefs = normalizeLearnerProfile(learnerProfile || appState.preferences?.learnerProfile);
+  const [prefSkill, setPrefSkill] = useState(initialPrefs.skillLevel || 'beginner');
+  const [prefInstruments, setPrefInstruments] = useState(initialPrefs.instruments || []);
+  const [prefGoals, setPrefGoals] = useState(initialPrefs.learningGoals || []);
+  const [isSavingPrefs, setIsSavingPrefs] = useState(false);
+  const [prefsNotice, setPrefsNotice] = useState('');
+
+  const togglePrefItem = (list, setList, value) => {
+    setPrefsNotice('');
+    setList(list.includes(value) ? list.filter((item) => item !== value) : [...list, value]);
+  };
+
+  const handleSavePreferences = async () => {
+    if (isSavingPrefs) return;
+    setIsSavingPrefs(true);
+    setPrefsNotice('');
+    const result = await saveLearnerProfile(user, {
+      skillLevel: prefSkill,
+      instruments: prefInstruments,
+      learningGoals: prefGoals,
+      onboardingCompleted: true,
+    });
+    setIsSavingPrefs(false);
+    if (result.profile) {
+      onUpdateLearnerProfile?.(result.profile);
+    }
+    setPrefsNotice(result.ok ? 'Preferences saved.' : 'Saved locally (cloud sync pending).');
+  };
   const submodules = appState.submodules || {};
   const rankInfo = getMusicianRank(submodules, ALL_SUBMODULES.length);
   const currentRankIdx = RANK_LADDER.findIndex((r) => r.tier === rankInfo.tier);
@@ -153,9 +195,8 @@ export default function ProfilePage({ user, onBackToModule, onLogout }) {
               <motion.div
                 key={item.tier}
                 variants={REVEAL_VARIANTS}
-                className={`rank-path-node ${isPast ? 'is-past' : ''} ${
-                  isCurrent ? 'is-current' : ''
-                } ${isFuture ? 'is-locked' : ''}`}
+                className={`rank-path-node ${isPast ? 'is-past' : ''} ${isCurrent ? 'is-current' : ''
+                  } ${isFuture ? 'is-locked' : ''}`}
               >
                 {idx > 0 && (
                   <span
@@ -198,9 +239,8 @@ export default function ProfilePage({ user, onBackToModule, onLogout }) {
                 key={ach.id}
                 type="button"
                 variants={REVEAL_VARIANTS}
-                className={`badge-medallion ${ach.earned ? 'is-unlocked' : 'is-locked'} ${
-                  isSelected ? 'is-selected' : ''
-                }`}
+                className={`badge-medallion ${ach.earned ? 'is-unlocked' : 'is-locked'} ${isSelected ? 'is-selected' : ''
+                  }`}
                 onClick={() => setSelectedBadgeId((prev) => (prev === ach.id ? null : ach.id))}
               >
                 <div className="medallion-ring">
@@ -224,38 +264,38 @@ export default function ProfilePage({ user, onBackToModule, onLogout }) {
               className={`badge-detail-panel ${selectedBadge.earned ? 'is-unlocked' : 'is-locked'}`}
               {...FEEDBACK_TRANSITION}
             >
-            <div className="badge-detail-head">
-              <div>
-                <strong>{selectedBadge.title}</strong>
-                <span className="badge-detail-status">
-                  {selectedBadge.earned
-                    ? `Earned ${new Date(selectedBadge.earnedAt).toLocaleDateString()}`
-                    : 'Locked'}
-                </span>
+              <div className="badge-detail-head">
+                <div>
+                  <strong>{selectedBadge.title}</strong>
+                  <span className="badge-detail-status">
+                    {selectedBadge.earned
+                      ? `Earned ${new Date(selectedBadge.earnedAt).toLocaleDateString()}`
+                      : 'Locked'}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  className="drawer-close-btn"
+                  onClick={() => setSelectedBadgeId(null)}
+                  aria-label="Close badge details"
+                >
+                  <X size={14} />
+                </button>
               </div>
-              <button
-                type="button"
-                className="drawer-close-btn"
-                onClick={() => setSelectedBadgeId(null)}
-                aria-label="Close badge details"
-              >
-                <X size={14} />
-              </button>
-            </div>
-            <div className="badge-detail-grid">
-              <div>
-                <span className="group-label">What it represents</span>
-                <p>{selectedBadge.represents}</p>
+              <div className="badge-detail-grid">
+                <div>
+                  <span className="group-label">What it represents</span>
+                  <p>{selectedBadge.represents}</p>
+                </div>
+                <div>
+                  <span className="group-label">How it’s earned</span>
+                  <p>{selectedBadge.earned ? selectedBadge.howEarned : 'Complete the requirement below to earn this badge.'}</p>
+                </div>
+                <div>
+                  <span className="group-label">Unlock requirement</span>
+                  <p>{selectedBadge.requirement}</p>
+                </div>
               </div>
-              <div>
-                <span className="group-label">How it’s earned</span>
-                <p>{selectedBadge.earned ? selectedBadge.howEarned : 'Complete the requirement below to earn this badge.'}</p>
-              </div>
-              <div>
-                <span className="group-label">Unlock requirement</span>
-                <p>{selectedBadge.requirement}</p>
-              </div>
-            </div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -311,6 +351,88 @@ export default function ProfilePage({ user, onBackToModule, onLogout }) {
               <span className="unit-lock-reveal">{unit.lockReason}</span>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="profile-section profile-prefs-section" aria-label="Account Settings & Learning Preferences">
+        <div className="section-head">
+          <div>
+            <h3><Sliders size={16} /> Learning Preferences</h3>
+            <p className="muted">
+              Update your self-reported experience, instruments, and goals anytime. All modules stay unlocked.
+            </p>
+          </div>
+          <div className="prefs-save-actions">
+            {prefsNotice && <span className="prefs-saved-note">{prefsNotice}</span>}
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={handleSavePreferences}
+              disabled={isSavingPrefs}
+            >
+              {isSavingPrefs ? 'Saving...' : 'Save Preferences'}
+            </button>
+          </div>
+        </div>
+
+        <div className="prefs-block">
+          <span className="prefs-label">Musical Experience</span>
+          <div className="prefs-skill-row">
+            {SKILL_LEVELS.map((lvl) => (
+              <button
+                key={lvl.id}
+                type="button"
+                className={`onboarding-chip ${prefSkill === lvl.id ? 'is-selected' : ''}`}
+                onClick={() => {
+                  setPrefsNotice('');
+                  setPrefSkill(lvl.id);
+                }}
+              >
+                {prefSkill === lvl.id && <Check size={13} />}
+                <span>{lvl.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="prefs-block">
+          <span className="prefs-label">Instruments Played (Optional)</span>
+          <div className="prefs-chips-wrap">
+            {INSTRUMENT_OPTIONS.map((inst) => {
+              const selected = prefInstruments.includes(inst);
+              return (
+                <button
+                  key={inst}
+                  type="button"
+                  className={`onboarding-chip ${selected ? 'is-selected' : ''}`}
+                  onClick={() => togglePrefItem(prefInstruments, setPrefInstruments, inst)}
+                >
+                  {selected && <Check size={13} />}
+                  <span>{inst}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="prefs-block">
+          <span className="prefs-label">Learning Goals (Optional)</span>
+          <div className="prefs-chips-wrap">
+            {LEARNING_GOAL_OPTIONS.map((goal) => {
+              const selected = prefGoals.includes(goal);
+              return (
+                <button
+                  key={goal}
+                  type="button"
+                  className={`onboarding-chip ${selected ? 'is-selected' : ''}`}
+                  onClick={() => togglePrefItem(prefGoals, setPrefGoals, goal)}
+                >
+                  {selected && <Check size={13} />}
+                  <span>{goal}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 

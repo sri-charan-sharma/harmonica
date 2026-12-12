@@ -5,10 +5,12 @@ import { MOTION_DURATION, MOTION_EASE, PANEL_TRANSITION } from './utils/motionSy
 import { useScrollDirection } from './hooks/useScrollDirection';
 import LandingPage from './components/LandingPage';
 import AuthModal from './components/AuthModal';
+import OnboardingFlow from './components/OnboardingFlow';
 import WorkspaceLoader from './components/WorkspaceLoader';
 import { FarewellScreen, LogoutConfirmModal } from './components/LogoutFlow';
 import CurriculumDrawer from './components/CurriculumDrawer';
 import { ALL_SUBMODULES, SUBMODULE_TITLE_MAP } from './data/curriculum';
+import { normalizeLearnerProfile } from './services/learnerProfileService';
 
 const ProfilePage = lazy(() => import('./components/ProfilePage'));
 const TheoryLibraryModule = lazy(() => import('./modules/theoryLibrary/TheoryLibraryModule'));
@@ -52,6 +54,9 @@ function AuthenticatedWorkspace({ user, onLogout }) {
   const [rootPc, setRootPc] = useState(() => loadAppState().preferences.rootPc);
   const [keyColors, setKeyColors] = useState(() => loadAppState().preferences.keyColors);
   const [theme, setTheme] = useState(() => loadAppState().preferences.theme || 'dark');
+  const [learnerProfile, setLearnerProfile] = useState(() =>
+    normalizeLearnerProfile(loadAppState().preferences?.learnerProfile)
+  );
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -68,6 +73,9 @@ function AuthenticatedWorkspace({ user, onLogout }) {
         if (merged.preferences?.keyColors) setKeyColors(merged.preferences.keyColors);
         if (merged.preferences?.theme) setTheme(merged.preferences.theme);
         if (typeof merged.preferences?.rootPc === 'number') setRootPc(merged.preferences.rootPc);
+        if (merged.preferences?.learnerProfile) {
+          setLearnerProfile(normalizeLearnerProfile(merged.preferences.learnerProfile));
+        }
       })
       .finally(() => {
         if (active) setHydratedUserId(currentUserKey);
@@ -134,6 +142,20 @@ function AuthenticatedWorkspace({ user, onLogout }) {
     setKeyColors(DEFAULT_KEY_COLORS);
     savePreferences({ keyColors: DEFAULT_KEY_COLORS });
   };
+
+  if (isHydratingProgress && !learnerProfile.onboardingCompleted) {
+    return <WorkspaceLoader operation="progress" userName={user?.name} />;
+  }
+
+  if (!isHydratingProgress && !learnerProfile.onboardingCompleted) {
+    return (
+      <OnboardingFlow
+        user={user}
+        initialProfile={learnerProfile}
+        onComplete={(nextProfile) => setLearnerProfile(normalizeLearnerProfile(nextProfile))}
+      />
+    );
+  }
 
   return (
     <div className="app-shell">
@@ -270,6 +292,10 @@ function AuthenticatedWorkspace({ user, onLogout }) {
             <motion.div {...PANEL_TRANSITION}>
               <ProfilePage
                 user={user}
+                learnerProfile={learnerProfile}
+                onUpdateLearnerProfile={(nextProfile) =>
+                  setLearnerProfile(normalizeLearnerProfile(nextProfile))
+                }
                 onBackToModule={() => setActiveModule(lastModule || 'theory-library')}
                 onLogout={onLogout}
               />

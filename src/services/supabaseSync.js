@@ -67,14 +67,39 @@ async function pushStateToSupabase(userId, state) {
 
   const ops = [];
 
-  // 1. Profile preferences (theme + custom key colors)
+  // 1. Profile preferences (theme + custom key colors + learner onboarding)
   if (state.preferences) {
+    const cleanKeyColors = { ...(state.preferences.keyColors || {}) };
+    delete cleanKeyColors.__learnerProfile;
+    const lp = state.preferences.learnerProfile;
+
     ops.push(
       supabase.from('profiles').update({
         theme: state.preferences.theme || 'dark',
-        key_colors: state.preferences.keyColors || {},
+        key_colors:
+          lp && (lp.onboardingCompleted || lp.skillLevel || lp.instruments?.length || lp.learningGoals?.length)
+            ? { ...cleanKeyColors, __learnerProfile: lp }
+            : cleanKeyColors,
       }).eq('id', userId)
     );
+
+    if (lp && (lp.onboardingCompleted || lp.skillLevel || lp.instruments?.length || lp.learningGoals?.length)) {
+      ops.push(
+        supabase
+          .from('profiles')
+          .update({
+            skill_level: lp.skillLevel || null,
+            instruments: Array.isArray(lp.instruments) ? lp.instruments : [],
+            learning_goals: Array.isArray(lp.learningGoals) ? lp.learningGoals : [],
+            onboarding_completed: Boolean(lp.onboardingCompleted),
+            onboarding_completed_at: lp.onboardingCompletedAt || null,
+            adaptive_profile: lp.adaptiveProfile || {},
+          })
+          .eq('id', userId)
+          .then(() => null)
+          .catch(() => null)
+      );
+    }
   }
 
   // 2. Submodule progress (embed __songInteractions mirror inside exercise_attempts for backwards compatibility)
@@ -343,6 +368,47 @@ export async function hydrateUserFromSupabase(user, localState) {
         }
       : localState.practiceStats;
 
+    const localLearner = localState.preferences?.learnerProfile || {};
+    const rawKeyColors = { ...(profileRes.data?.key_colors || {}) };
+    const mirroredLearner =
+      rawKeyColors.__learnerProfile && typeof rawKeyColors.__learnerProfile === 'object'
+        ? rawKeyColors.__learnerProfile
+        : {};
+    delete rawKeyColors.__learnerProfile;
+
+    const remoteLearner = profileRes.data
+      ? {
+          skillLevel:
+            profileRes.data.skill_level ?? mirroredLearner.skillLevel ?? localLearner.skillLevel ?? null,
+          instruments: Array.isArray(profileRes.data.instruments)
+            ? profileRes.data.instruments
+            : Array.isArray(mirroredLearner.instruments)
+            ? mirroredLearner.instruments
+            : localLearner.instruments || [],
+          learningGoals: Array.isArray(profileRes.data.learning_goals)
+            ? profileRes.data.learning_goals
+            : Array.isArray(mirroredLearner.learningGoals)
+            ? mirroredLearner.learningGoals
+            : localLearner.learningGoals || [],
+          onboardingCompleted: Boolean(
+            profileRes.data.onboarding_completed ||
+              mirroredLearner.onboardingCompleted ||
+              localLearner.onboardingCompleted
+          ),
+          onboardingCompletedAt:
+            profileRes.data.onboarding_completed_at ||
+            mirroredLearner.onboardingCompletedAt ||
+            localLearner.onboardingCompletedAt ||
+            null,
+          adaptiveProfile:
+            profileRes.data.adaptive_profile && Object.keys(profileRes.data.adaptive_profile).length > 0
+              ? profileRes.data.adaptive_profile
+              : mirroredLearner.adaptiveProfile && Object.keys(mirroredLearner.adaptiveProfile).length > 0
+              ? mirroredLearner.adaptiveProfile
+              : localLearner.adaptiveProfile || {},
+        }
+      : localLearner;
+
     const nextPreferences = {
       ...localState.preferences,
       ...(profileRes.data
@@ -350,10 +416,11 @@ export async function hydrateUserFromSupabase(user, localState) {
             theme: profileRes.data.theme || localState.preferences?.theme || 'dark',
             keyColors: {
               ...(localState.preferences?.keyColors || {}),
-              ...(profileRes.data.key_colors || {}),
+              ...rawKeyColors,
             },
           }
         : {}),
+      learnerProfile: remoteLearner,
     };
 
     return {

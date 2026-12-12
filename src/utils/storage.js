@@ -57,6 +57,20 @@ function getDefaultState() {
       preferFlat: false,
       theme: 'dark',
       keyColors: DEFAULT_KEY_COLORS,
+      learnerProfile: {
+        skillLevel: null,
+        instruments: [],
+        learningGoals: [],
+        onboardingCompleted: false,
+        onboardingCompletedAt: null,
+        adaptiveProfile: {
+          selfReportedLevel: null,
+          recommendedTempoBpm: 90,
+          hintPolicy: 'standard',
+          focusAreas: [],
+          accessRestricted: false,
+        },
+      },
     },
   };
 }
