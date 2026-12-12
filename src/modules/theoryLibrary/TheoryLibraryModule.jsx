@@ -113,6 +113,14 @@ export default function TheoryLibraryModule({
           </label>
         </header>
 
+        {dynamicLockCheck && !dynamicLockCheck.unlocked && (
+          <div className="unlock-banner" role="status">
+            <span>
+              Exploring freely — {dynamicLockCheck.reason.replace(' to unlock.', ' for structured progression.')}
+            </span>
+          </div>
+        )}
+
         {isBlueprintLesson ? (
           <LessonBlueprintView
             lesson={dynamicLesson}

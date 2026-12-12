@@ -67,11 +67,12 @@ export default function ProfilePage({
   const [selectedBadgeId, setSelectedBadgeId] = useState(null);
   const appState = loadAppState();
   const initialPrefs = normalizeLearnerProfile(learnerProfile || appState.preferences?.learnerProfile);
-  const [prefSkill, setPrefSkill] = useState(initialPrefs.skillLevel || 'beginner');
   const [prefInstruments, setPrefInstruments] = useState(initialPrefs.instruments || []);
   const [prefGoals, setPrefGoals] = useState(initialPrefs.learningGoals || []);
   const [isSavingPrefs, setIsSavingPrefs] = useState(false);
   const [prefsNotice, setPrefsNotice] = useState('');
+  const calibratedSkill =
+    SKILL_LEVELS.find((lvl) => lvl.id === initialPrefs.skillLevel) || SKILL_LEVELS[0];
 
   const togglePrefItem = (list, setList, value) => {
     setPrefsNotice('');
@@ -83,7 +84,7 @@ export default function ProfilePage({
     setIsSavingPrefs(true);
     setPrefsNotice('');
     const result = await saveLearnerProfile(user, {
-      skillLevel: prefSkill,
+      skillLevel: initialPrefs.skillLevel || 'beginner',
       instruments: prefInstruments,
       learningGoals: prefGoals,
       onboardingCompleted: true,
@@ -359,7 +360,8 @@ export default function ProfilePage({
           <div>
             <h3><Sliders size={16} /> Learning Preferences</h3>
             <p className="muted">
-              Update your self-reported experience, instruments, and goals anytime. All modules stay unlocked.
+              Update your instruments and learning goals anytime. Your onboarding experience level is
+              calibrated automatically from your assessments.
             </p>
           </div>
           <div className="prefs-save-actions">
@@ -376,22 +378,12 @@ export default function ProfilePage({
         </div>
 
         <div className="prefs-block">
-          <span className="prefs-label">Musical Experience</span>
-          <div className="prefs-skill-row">
-            {SKILL_LEVELS.map((lvl) => (
-              <button
-                key={lvl.id}
-                type="button"
-                className={`onboarding-chip ${prefSkill === lvl.id ? 'is-selected' : ''}`}
-                onClick={() => {
-                  setPrefsNotice('');
-                  setPrefSkill(lvl.id);
-                }}
-              >
-                {prefSkill === lvl.id && <Check size={13} />}
-                <span>{lvl.label}</span>
-              </button>
-            ))}
+          <span className="prefs-label">Onboarding Experience Level (Read-Only)</span>
+          <div className="prefs-readonly-skill">
+            <span className="onboarding-chip is-selected">{calibratedSkill.label}</span>
+            <span className="muted">
+              Set during onboarding; your journey adapts from actual assessments &amp; concept mastery.
+            </span>
           </div>
         </div>
 

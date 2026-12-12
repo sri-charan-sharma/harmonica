@@ -1,14 +1,27 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, Lock, Music2, RotateCcw } from 'lucide-react';
-import MasteryBadge, { RankBadge } from './learning/MasteryBadge';
-import { ALL_SUBMODULES } from '../data/curriculum';
+import { AnimatePresence, motion } from 'motion/react';
 import {
-  FALLBACK_CURRICULUM,
-  getDifficultyMatch,
-  getEffectiveLessonState,
-  isCurriculumLessonUnlocked,
-} from '../services/curriculumService';
-import { DEFAULT_KEY_COLORS, getMusicianRank } from '../utils/storage';
+  ArrowLeft,
+  ArrowRight,
+  ChevronDown,
+  ChevronUp,
+  Compass,
+  Info,
+  Layers,
+  Music2,
+  RotateCcw,
+  Sparkles,
+} from 'lucide-react';
+import { RankBadge } from './learning/MasteryBadge';
+import { ALL_SUBMODULES } from '../data/curriculum';
+import { FALLBACK_CURRICULUM } from '../services/curriculumService';
+import {
+  computeJourneyRecommendation,
+  getDomainJourneyMetrics,
+  getLessonJourneyStatus,
+} from '../services/journeyService';
+import { DEFAULT_KEY_COLORS, getMusicianRank, loadAppState } from '../utils/storage';
+import { MOTION_DURATION, MOTION_EASE } from '../utils/motionSystem';
 
 const COLOR_ENTRIES = [
   { role: 'root', label: 'Root' },
@@ -18,6 +31,14 @@ const COLOR_ENTRIES = [
   { role: 'extension', label: '9/11/13' },
   { role: 'bass', label: 'Inv. Bass' },
 ];
+
+const TIER_CLASS = {
+  Mastered: 'tier-mastered',
+  Proficient: 'tier-proficient',
+  Completed: 'tier-completed',
+  Eligible: 'tier-eligible',
+  Available: 'tier-available',
+};
 
 export default function CurriculumPage({
   curriculum = FALLBACK_CURRICULUM,
@@ -33,6 +54,7 @@ export default function CurriculumPage({
   onResetKeyColors,
 }) {
   const rankInfo = getMusicianRank(submodulesProgress, ALL_SUBMODULES.length);
+  const practiceStats = loadAppState().practiceStats || {};
   const domains = curriculum?.domains || [];
   const activeLesson =
     curriculum?.lessonById?.[activeLessonId] ||
@@ -43,7 +65,7 @@ export default function CurriculumPage({
   const [selectedDomainId, setSelectedDomainId] = useState(
     () => activeModule?.domain_id || domains[0]?.id || 'dom-01-foundations'
   );
-  const [pathFilter, setPathFilter] = useState('all');
+  const [expandedLessonIds, setExpandedLessonIds] = useState({});
 
   useEffect(() => {
     const rootStyle = document.documentElement.style;
@@ -55,167 +77,299 @@ export default function CurriculumPage({
   const skillLevel = learnerProfile?.skillLevel || 'beginner';
   const skillLabel =
     skillLevel === 'expert' ? 'Expert' : skillLevel === 'intermediate' ? 'Intermediate' : 'Beginner';
-  const targetDiff =
-    skillLevel === 'expert' ? 'Advanced' : skillLevel === 'intermediate' ? 'Intermediate' : 'Beginner';
 
   const visibleDomain =
     domains.find((d) => d.id === selectedDomainId) ||
     domains.find((d) => d.id === activeModule?.domain_id) ||
     domains[0];
 
+  const recommendation = computeJourneyRecommendation({
+    curriculum,
+    lessonProgress,
+    submodulesProgress,
+    learnerProfile,
+    practiceStats,
+  });
+
   const totalLessons = (curriculum?.lessons || []).length;
-  const completedLessonsCount = (curriculum?.lessons || []).filter((les) => {
-    const st = getEffectiveLessonState(les, lessonProgress, submodulesProgress);
-    return st.status === 'completed' || st.status === 'mastered';
-  }).length;
+  const totalConcepts = (curriculum?.concepts || []).length;
+  const allMetrics = domains.map((dom) => ({
+    domain: dom,
+    metrics: getDomainJourneyMetrics(dom, curriculum, lessonProgress, submodulesProgress),
+  }));
+  const completedLessonsCount = allMetrics.reduce((s, d) => s + d.metrics.completedLessons, 0);
+  const masteredConceptsCount = allMetrics.reduce((s, d) => s + d.metrics.masteredConcepts, 0);
+
+  const toggleExpandLesson = (lessonId) => {
+    setExpandedLessonIds((prev) => ({ ...prev, [lessonId]: !prev[lessonId] }));
+  };
 
   return (
-    <div className="curriculum-page">
+    <div className="curriculum-page journey-page">
       <div className="curriculum-page-topbar">
         <button type="button" className="btn btn-secondary" onClick={onBackToWorkspace}>
           <ArrowLeft size={15} /> Back to Lesson
         </button>
 
         <div className="curriculum-page-summary">
-          <span><Music2 size={15} /> {completedLessonsCount} / {totalLessons} Lessons Completed</span>
+          <span>
+            <Music2 size={15} /> {completedLessonsCount} / {totalLessons} Lessons
+          </span>
           <span className="summary-sep">•</span>
-          <span>{rankInfo.masteredCount} / {ALL_SUBMODULES.length} Core Mastered</span>
+          <span>
+            <Layers size={14} /> {masteredConceptsCount} / {totalConcepts} Concepts Mastered
+          </span>
           <RankBadge rankInfo={rankInfo} />
-        </div>
-
-        <div className="drawer-path-toggle curriculum-page-filter" role="group" aria-label="Learning path filter">
-          <button
-            type="button"
-            className={`drawer-path-btn ${pathFilter === 'all' ? 'is-active' : ''}`}
-            onClick={() => setPathFilter('all')}
-          >
-            All Topics ({totalLessons})
-          </button>
-          <button
-            type="button"
-            className={`drawer-path-btn ${pathFilter === 'preferred' ? 'is-active' : ''}`}
-            onClick={() => setPathFilter('preferred')}
-          >
-            {skillLabel} Path
-          </button>
         </div>
       </div>
 
       <header className="curriculum-page-header">
-        <span className="onboarding-kicker">HARMONICA // FULL CURRICULUM ATLAS</span>
-        <h1>8 Domains. 40 Interactive Lessons.</h1>
+        <span className="onboarding-kicker">HARMONICA // YOUR MUSICAL JOURNEY</span>
+        <h1>Your Musical Journey</h1>
         <p>
-          Choose any domain below. Lessons unlock as you complete their prerequisite concepts—your{' '}
-          <strong>{skillLabel}</strong> preference highlights matching starting points without
-          restricting access.
+          Explore all 8 curriculum domains freely. Calibrated to your{' '}
+          <strong>{skillLabel}</strong> onboarding preference and updated by your real assessment and
+          concept mastery records.
         </p>
       </header>
 
-      <div className="curriculum-domain-grid" role="tablist" aria-label="Curriculum Domains">
-        {domains.map((dom, idx) => {
-          const domLessons = (dom.modules || []).flatMap((m) => m.lessons || []);
-          const domDone = domLessons.filter((les) => {
-            const st = getEffectiveLessonState(les, lessonProgress, submodulesProgress);
-            return st.status === 'completed' || st.status === 'mastered';
-          }).length;
-          const isSelected = visibleDomain?.id === dom.id;
+      {recommendation?.lesson && (
+        <section className="journey-recommendation-banner" aria-label="Recommended Next Step">
+          <div className="journey-rec-content">
+            <div className="journey-rec-badges">
+              <span className="journey-rec-tag">
+                {recommendation.isPersonalised ? <Sparkles size={13} /> : <Compass size={13} />}
+                {recommendation.badge}
+              </span>
+              {recommendation.domain && (
+                <span className="journey-rec-domain">{recommendation.domain.title}</span>
+              )}
+              <span className="journey-rec-diff">{recommendation.lesson.difficulty}</span>
+            </div>
+            <h2>{recommendation.lesson.title}</h2>
+            <p>{recommendation.reason}</p>
+          </div>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => onSelectLesson?.(recommendation.lesson)}
+          >
+            {recommendation.isPersonalised ? 'Continue Journey' : 'Begin Here'}{' '}
+            <ArrowRight size={15} />
+          </button>
+        </section>
+      )}
 
-          return (
-            <button
-              key={dom.id}
-              type="button"
-              role="tab"
-              aria-selected={isSelected}
-              className={`curriculum-domain-card ${isSelected ? 'is-active' : ''}`}
-              onClick={() => setSelectedDomainId(dom.id)}
-            >
-              <div className="domain-card-top">
-                <span className="domain-card-code">0{idx + 1}</span>
-                <span className="domain-card-count">{domDone} / {domLessons.length}</span>
-              </div>
-              <strong>{dom.title}</strong>
-              <p>{dom.description}</p>
-            </button>
-          );
-        })}
-      </div>
+      <section aria-label="Domain Branches">
+        <div className="journey-legend-row">
+          <span className="journey-legend-label">PROGRESSION STATES:</span>
+          <span className="journey-tier-pill tier-available">Available (Explore)</span>
+          <span className="journey-tier-pill tier-eligible">Eligible (Ready)</span>
+          <span className="journey-tier-pill tier-completed">Completed</span>
+          <span className="journey-tier-pill tier-proficient">Proficient (85%+)</span>
+          <span className="journey-tier-pill tier-mastered">Mastered (100%)</span>
+        </div>
+
+        <div className="journey-domain-map" role="tablist" aria-label="Curriculum Domains">
+          {allMetrics.map(({ domain: dom, metrics }, idx) => {
+            const isSelected = visibleDomain?.id === dom.id;
+            return (
+              <button
+                key={dom.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                className={`journey-domain-node ${isSelected ? 'is-active' : ''}`}
+                onClick={() => setSelectedDomainId(dom.id)}
+              >
+                <div className="journey-domain-head">
+                  <span className="journey-domain-num">0{idx + 1}</span>
+                  <span className={`journey-domain-status status-${metrics.statusLabel.toLowerCase().replace(/\s+/g, '-')}`}>
+                    {metrics.statusLabel}
+                  </span>
+                </div>
+
+                <strong>{dom.title}</strong>
+
+                <div className="journey-domain-stats">
+                  <span>{metrics.totalLessons} lessons</span>
+                  <span>
+                    {metrics.masteredConcepts}/{metrics.totalConcepts} concepts
+                  </span>
+                </div>
+
+                <div className="journey-progress-track" aria-hidden="true">
+                  <div
+                    className="journey-progress-fill"
+                    style={{ width: `${metrics.progressPercent}%` }}
+                  />
+                </div>
+
+                <div className="journey-domain-foot">
+                  <span>{metrics.progressPercent}% complete</span>
+                  <span>
+                    {metrics.eligibleLessons} eligible • {metrics.availableOnlyLessons} explore
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
       {visibleDomain && (
-        <section className="curriculum-domain-detail" aria-label={visibleDomain.title}>
+        <section className="curriculum-domain-detail journey-pathway-section" aria-label={visibleDomain.title}>
           <div className="domain-detail-head">
             <div>
+              <span className="onboarding-kicker">DOMAIN PATHWAY</span>
               <h2>{visibleDomain.title}</h2>
               <p>{visibleDomain.description}</p>
             </div>
           </div>
 
           <div className="curriculum-modules-stack">
-            {(visibleDomain.modules || []).map((mod, modIdx) => {
-              const moduleLessons = (mod.lessons || []).filter(
-                (les) => pathFilter === 'all' || les.difficulty === targetDiff
-              );
-              if (!moduleLessons.length) return null;
+            {(visibleDomain.modules || []).map((mod, modIdx) => (
+              <div key={mod.id} className="curriculum-module-section">
+                <div className="curriculum-module-heading">
+                  <span>MODULE {modIdx + 1}</span>
+                  <h3>{mod.title}</h3>
+                </div>
 
-              return (
-                <div key={mod.id} className="curriculum-module-section">
-                  <div className="curriculum-module-heading">
-                    <span>MODULE {modIdx + 1}</span>
-                    <h3>{mod.title}</h3>
-                  </div>
+                <div className="journey-lesson-pathway">
+                  {(mod.lessons || []).map((les, lesIdx) => {
+                    const st = getLessonJourneyStatus(les, curriculum, lessonProgress, submodulesProgress);
+                    const isActive = activeLesson?.id === les.id;
+                    const isRecommended = recommendation?.lesson?.id === les.id;
+                    const isExpanded = Boolean(expandedLessonIds[les.id]);
+                    const totalLesConcepts = (les.concepts || []).length;
+                    const masteredLesConcepts =
+                      st.tier === 'Mastered' || st.tier === 'Proficient' ? totalLesConcepts : 0;
 
-                  <div className="curriculum-lessons-grid">
-                    {moduleLessons.map((les) => {
-                      const lesState = getEffectiveLessonState(les, lessonProgress, submodulesProgress);
-                      const lockCheck = isCurriculumLessonUnlocked(
-                        les,
-                        curriculum,
-                        lessonProgress,
-                        submodulesProgress
-                      );
-                      const diffMatch = getDifficultyMatch(les, learnerProfile);
-                      const isActive = activeLesson?.id === les.id;
+                    return (
+                      <div
+                        key={les.id}
+                        className={`journey-lesson-node ${TIER_CLASS[st.tier]} ${
+                          isActive ? 'is-active' : ''
+                        } ${isRecommended ? 'is-recommended' : ''}`}
+                      >
+                        <div className="journey-node-connector" aria-hidden="true">
+                          <span className="journey-node-dot" />
+                          {lesIdx < (mod.lessons || []).length - 1 && (
+                            <span className="journey-node-line" />
+                          )}
+                        </div>
 
-                      return (
-                        <button
-                          key={les.id}
-                          type="button"
-                          disabled={!lockCheck.unlocked}
-                          className={`curriculum-lesson-card ${isActive ? 'is-active' : ''} ${
-                            !lockCheck.unlocked ? 'is-locked' : ''
-                          }`}
-                          onClick={() => {
-                            if (!lockCheck.unlocked) return;
-                            onSelectLesson?.(les);
-                          }}
-                        >
-                          <div className="lesson-card-top">
-                            <span className="lesson-card-diff">
-                              {les.difficulty}
-                              {diffMatch.isPreferred ? ' • Your Level' : ''}
-                            </span>
-                            {lockCheck.unlocked ? (
-                              <MasteryBadge status={lesState.status} compact />
-                            ) : (
-                              <Lock size={14} className="topic-lock-icon" />
-                            )}
+                        <div className="journey-node-body">
+                          <div className="journey-node-top">
+                            <div className="journey-node-meta">
+                              <span className="journey-node-index">
+                                {modIdx + 1}.{lesIdx + 1}
+                              </span>
+                              <span className="lesson-card-diff">{les.difficulty}</span>
+                              <span className={`journey-tier-pill ${TIER_CLASS[st.tier]}`}>
+                                {st.tier}
+                              </span>
+                              {isRecommended && (
+                                <span className="journey-rec-inline">Recommended Next</span>
+                              )}
+                            </div>
+
+                            <div className="journey-node-concepts">
+                              <span>
+                                {masteredLesConcepts}/{totalLesConcepts} concepts
+                              </span>
+                              {st.eff.bestScore > 0 && (
+                                <span className="journey-score-tag">Best: {st.eff.bestScore}%</span>
+                              )}
+                            </div>
                           </div>
 
-                          <strong>{les.title}</strong>
+                          <div className="journey-node-main">
+                            <div>
+                              <strong>{les.title}</strong>
+                              {st.tier === 'Available' && st.prereqCheck.reason && (
+                                <p className="journey-prereq-notice">
+                                  <Info size={13} />
+                                  <span>
+                                    Open for exploration — {st.prereqCheck.reason.replace(' to unlock.', ' for structured progression.')}
+                                  </span>
+                                </p>
+                              )}
+                            </div>
 
-                          {lockCheck.unlocked ? (
-                            <span className="lesson-card-cta">
-                              {isActive ? 'Currently Active' : 'Open Lesson'} <ArrowRight size={13} />
-                            </span>
-                          ) : (
-                            <span className="drawer-lock-reason">{lockCheck.reason}</span>
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
+                            <div className="journey-node-actions">
+                              <button
+                                type="button"
+                                className="btn btn-secondary journey-expand-btn"
+                                onClick={() => toggleExpandLesson(les.id)}
+                                aria-expanded={isExpanded}
+                              >
+                                Details {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                              </button>
+                              <button
+                                type="button"
+                                className={`btn ${isActive ? 'btn-secondary' : 'btn-primary'}`}
+                                onClick={() => onSelectLesson?.(les)}
+                              >
+                                {isActive ? 'Active Lesson' : st.tier === 'Available' ? 'Explore' : 'Open Lesson'}{' '}
+                                <ArrowRight size={14} />
+                              </button>
+                            </div>
+                          </div>
+
+                          <AnimatePresence initial={false}>
+                            {isExpanded && (
+                              <motion.div
+                                className="journey-node-details"
+                                initial={{ opacity: 0, height: 0 }}
+                                animate={{ opacity: 1, height: 'auto' }}
+                                exit={{ opacity: 0, height: 0 }}
+                                transition={{ duration: MOTION_DURATION.fast, ease: MOTION_EASE }}
+                              >
+                                <div className="journey-details-grid">
+                                  <div>
+                                    <span className="journey-detail-label">CONCEPTS ({totalLesConcepts})</span>
+                                    <ul>
+                                      {(les.concepts || []).map((c) => (
+                                        <li key={c.id}>
+                                          <strong>{c.title}</strong> — {c.summary}
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                  <div>
+                                    <span className="journey-detail-label">PREREQUISITES</span>
+                                    {les.prerequisiteLessonIds?.length ? (
+                                      <ul>
+                                        {les.prerequisiteLessonIds.map((pid) => {
+                                          const pLesson = curriculum.lessonById?.[pid];
+                                          const pDone = !st.prereqCheck.missingLessonIds.includes(pid);
+                                          return (
+                                            <li key={pid}>
+                                              {pDone ? '✓' : '○'} {pLesson?.title || pid}
+                                            </li>
+                                          );
+                                        })}
+                                      </ul>
+                                    ) : (
+                                      <p className="muted">None (entry-point lesson)</p>
+                                    )}
+                                    <span className="journey-detail-label" style={{ marginTop: '0.65rem', display: 'block' }}>
+                                      ASSESSMENT THRESHOLD
+                                    </span>
+                                    <p className="muted">{les.assessment_criteria}</p>
+                                  </div>
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
         </section>
       )}

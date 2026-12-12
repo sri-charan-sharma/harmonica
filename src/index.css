@@ -7091,3 +7091,892 @@ input {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   Your Musical Journey (Personalised Learning Path)
+   ========================================================= */
+.prefs-readonly-skill {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.journey-recommendation-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  padding: 1.25rem 1.4rem;
+  border: 2px solid var(--border-strong);
+  background: var(--surface);
+}
+
+.journey-rec-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-width: 72ch;
+}
+
+.journey-rec-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.journey-rec-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.55rem;
+  background: var(--text);
+  color: var(--bg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.journey-rec-domain,
+.journey-rec-diff {
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--border);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.journey-rec-content h2 {
+  margin: 0.15rem 0 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.28rem;
+  font-weight: 900;
+}
+
+.journey-rec-content p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.journey-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+
+.journey-legend-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-right: 0.25rem;
+}
+
+.journey-tier-pill {
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--border);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.journey-tier-pill.tier-available {
+  color: #a3a3a3;
+  border-color: rgba(163, 163, 163, 0.35);
+}
+
+.journey-tier-pill.tier-eligible {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.journey-tier-pill.tier-completed {
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.journey-tier-pill.tier-proficient {
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.5);
+}
+
+.journey-tier-pill.tier-mastered {
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.55);
+}
+
+.journey-domain-map {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  position: relative;
+}
+
+.journey-domain-node {
+  text-align: left;
+  padding: 1rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+}
+
+.journey-domain-node:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.journey-domain-node.is-active {
+  border: 2px solid var(--border-strong);
+  box-shadow: inset 4px 0 0 var(--text);
+}
+
+.journey-domain-head,
+.journey-domain-stats,
+.journey-domain-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+}
+
+.journey-domain-num {
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.journey-domain-status {
+  padding: 0.14rem 0.42rem;
+  border: 1px solid var(--border);
+  text-transform: uppercase;
+  font-size: 0.62rem;
+}
+
+.journey-domain-status.status-in-progress {
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.journey-domain-status.status-proficient {
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.5);
+}
+
+.journey-domain-status.status-mastered {
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.55);
+}
+
+.journey-domain-node strong {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.journey-domain-stats,
+.journey-domain-foot {
+  color: var(--muted);
+}
+
+.journey-progress-track {
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.journey-progress-fill {
+  height: 100%;
+  background: var(--text);
+  transition: width 0.25s ease;
+}
+
+.journey-lesson-pathway {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.journey-lesson-node {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: stretch;
+}
+
+.journey-node-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 1.15rem;
+}
+
+.journey-node-dot {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--border-strong);
+  background: var(--bg);
+  flex-shrink: 0;
+}
+
+.journey-lesson-node.tier-mastered .journey-node-dot {
+  border-color: #fbbf24;
+  background: #fbbf24;
+}
+
+.journey-lesson-node.tier-proficient .journey-node-dot {
+  border-color: #34d399;
+  background: #34d399;
+}
+
+.journey-lesson-node.tier-completed .journey-node-dot {
+  border-color: #38bdf8;
+  background: #38bdf8;
+}
+
+.journey-lesson-node.tier-eligible .journey-node-dot {
+  background: var(--text);
+}
+
+.journey-node-line {
+  width: 1px;
+  flex: 1;
+  background: var(--border);
+  margin-top: 0.35rem;
+}
+
+.journey-node-body {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.95rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.journey-lesson-node.is-active .journey-node-body {
+  border-color: var(--border-strong);
+  box-shadow: inset 3px 0 0 var(--text);
+}
+
+.journey-lesson-node.is-recommended .journey-node-body {
+  border-color: var(--border-strong);
+}
+
+.journey-node-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.journey-node-meta,
+.journey-node-concepts {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.journey-node-index,
+.journey-node-concepts,
+.journey-score-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.journey-rec-inline {
+  padding: 0.18rem 0.48rem;
+  background: var(--text);
+  color: var(--bg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.journey-node-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.journey-node-main strong {
+  font-size: 1rem;
+}
+
+.journey-prereq-notice {
+  margin: 0.35rem 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.journey-node-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.journey-node-details {
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+}
+
+.journey-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.journey-detail-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.journey-details-grid ul {
+  margin: 0.35rem 0 0;
+  padding-left: 1.1rem;
+}
+
+@media (max-width: 1024px) {
+  .journey-domain-map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .journey-domain-map,
+  .journey-details-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   Learning Tree (Interactive Prerequisite DAG)
+   ========================================================= */
+.learning-tree-page {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.tree-hero-bar {
+  border: 2px solid var(--border-strong);
+  background: var(--surface);
+  padding: 1.15rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.tree-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+
+.tree-rec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.tree-rec-row h2 {
+  margin: 0.35rem 0 0.25rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 900;
+}
+
+.tree-rec-row p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+  max-width: 68ch;
+}
+
+.tree-rec-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.tree-eligible-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.tree-eligible-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.tree-eligible-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tree-branch-chip {
+  padding: 0.32rem 0.6rem;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.tree-branch-chip:hover,
+.tree-branch-chip.is-active {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--border-strong);
+}
+
+.tree-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.tree-domain-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tree-domain-pill {
+  padding: 0.36rem 0.65rem;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+}
+
+.tree-domain-pill:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.tree-domain-pill.is-active {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--border-strong);
+  font-weight: 700;
+}
+
+.tree-zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.tree-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.tree-fit-stage {
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  padding: 1rem 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.tree-horizon-headers {
+  position: relative;
+  height: 1.25rem;
+  width: 100%;
+}
+
+.tree-col-label {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tree-col-label.is-current {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.tree-col-label.is-fading {
+  opacity: 0.45;
+}
+
+.tree-fit-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000 / 440;
+  user-select: none;
+}
+
+.tree-fit-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.tree-fit-nodes-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.tree-fit-node {
+  overflow: hidden;
+}
+
+.tree-fit-node.hop-solid {
+  opacity: 1;
+}
+
+.tree-fit-node.hop-next {
+  opacity: 0.78;
+}
+
+.tree-fit-node.hop-ahead {
+  opacity: 0.42;
+}
+
+.tree-fit-node.hop-horizon {
+  opacity: 0.18;
+  filter: blur(0.35px);
+}
+
+.tree-fit-node:hover {
+  transform: none;
+  opacity: 1 !important;
+  filter: none;
+  border-color: var(--border-strong);
+  z-index: 6;
+}
+
+.tree-node.is-anchor-node {
+  border: 2px solid var(--border-strong);
+  box-shadow: 0 0 0 1px var(--border-strong);
+}
+
+.tree-horizon-fade-mask {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 14%;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, var(--bg));
+}
+
+.tree-svg-edges {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tree-edge {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1.5;
+  transition: stroke 0.16s ease, opacity 0.16s ease, stroke-width 0.16s ease;
+}
+
+.tree-edge.is-dim {
+  opacity: 0.32;
+}
+
+.tree-edge.is-incoming {
+  stroke: #38bdf8;
+  stroke-width: 2.5;
+  opacity: 1;
+  filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.45));
+}
+
+.tree-edge.is-outgoing {
+  stroke: #34d399;
+  stroke-width: 2.5;
+  opacity: 1;
+  filter: drop-shadow(0 0 5px rgba(52, 211, 153, 0.45));
+}
+
+.tree-node {
+  position: absolute;
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.2rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+}
+
+.tree-node:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+  z-index: 4;
+}
+
+.tree-node.is-selected {
+  border: 2px solid var(--border-strong);
+  box-shadow: inset 4px 0 0 var(--text);
+  z-index: 5;
+}
+
+.tree-node.is-upstream {
+  border-color: #38bdf8;
+  z-index: 3;
+}
+
+.tree-node.is-downstream {
+  border-color: #34d399;
+  z-index: 3;
+}
+
+.tree-node.is-rec {
+  box-shadow: inset 0 -2px 0 #fbbf24;
+}
+
+.tree-node.is-dimmed {
+  opacity: 0.28;
+}
+
+.tree-node-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.tree-node-domain,
+.tree-node-sub {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.64rem;
+  color: var(--muted);
+}
+
+.tree-node-title {
+  font-size: 0.78rem;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tree-inspector {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tree-inspector-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.tree-inspector h3 {
+  margin: -0.35rem 0 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.tree-inspector-mod {
+  margin: -0.6rem 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.tree-inspector-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.tree-inspector-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.tree-link-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.tree-link-chip {
+  text-align: left;
+  padding: 0.38rem 0.55rem;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: border-color 0.14s ease;
+}
+
+.tree-link-chip:hover {
+  border-color: var(--border-strong);
+}
+
+.tree-concept-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+}
+
+.tree-inspector-head-right {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tree-sheet-close {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.tree-inspector-desc {
+  margin: -0.35rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.tree-open-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+@media (max-width: 960px) {
+  .tree-workspace {
+    grid-template-columns: 1fr;
+  }
+  .tree-fit-stage {
+    overflow-x: auto;
+    padding: 0.75rem;
+  }
+  .tree-horizon-headers,
+  .tree-fit-canvas {
+    min-width: 680px;
+  }
+  .tree-fit-node {
+    padding: 0.35rem 0.45rem;
+  }
+  .tree-inspector {
+    display: none;
+  }
+  .tree-inspector.is-sheet-open {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 140;
+    max-height: 70vh;
+    overflow-y: auto;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.65);
+  }
+  .tree-sheet-close {
+    display: inline-flex;
+  }
+}

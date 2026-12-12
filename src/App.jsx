@@ -1,6 +1,6 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import { AudioLines, BookOpen, CircleUserRound, Headphones, ListMusic, Lock, Menu, Moon, Sliders, Sun } from 'lucide-react';
+import { AudioLines, BookOpen, CircleUserRound, GitFork, Headphones, ListMusic, Lock, Menu, Moon, Sliders, Sun } from 'lucide-react';
 import { MOTION_DURATION, MOTION_EASE, PANEL_TRANSITION } from './utils/motionSystem';
 import { useScrollDirection } from './hooks/useScrollDirection';
 import LandingPage from './components/LandingPage';
@@ -11,6 +11,7 @@ import { FarewellScreen, LogoutConfirmModal } from './components/LogoutFlow';
 import { ALL_SUBMODULES, SUBMODULE_TITLE_MAP } from './data/curriculum';
 import { normalizeLearnerProfile } from './services/learnerProfileService';
 
+const LearningTreePage = lazy(() => import('./components/LearningTreePage'));
 const CurriculumPage = lazy(() => import('./components/CurriculumPage'));
 const ProfilePage = lazy(() => import('./components/ProfilePage'));
 const TheoryLibraryModule = lazy(() => import('./modules/theoryLibrary/TheoryLibraryModule'));
@@ -41,6 +42,7 @@ import {
 } from './utils/storage';
 
 const MODULES = [
+  { id: 'learning-tree', label: 'Learning Tree', Icon: GitFork, ready: true },
   { id: 'theory-library', label: 'Theory Library', Icon: BookOpen, ready: true },
   { id: 'chord-lab', label: 'Chord Lab', Icon: Sliders, ready: true },
   { id: 'progression-studio', label: 'Progression Studio', Icon: ListMusic, ready: true },
@@ -48,8 +50,8 @@ const MODULES = [
 ];
 
 function AuthenticatedWorkspace({ user, onLogout }) {
-  const [activeModule, setActiveModule] = useState('theory-library');
-  const [lastModule, setLastModule] = useState('theory-library');
+  const [activeModule, setActiveModule] = useState('learning-tree');
+  const [lastModule, setLastModule] = useState('learning-tree');
   const [moduleSwitchingMsg, setModuleSwitchingMsg] = useState(null);
   const { isHidden: isNavHidden, isScrolled } = useScrollDirection();
 
@@ -377,6 +379,18 @@ function AuthenticatedWorkspace({ user, onLogout }) {
           <div className={activeModule === 'practice-room' && !moduleSwitchingMsg ? 'module-pane is-active' : 'module-pane is-hidden'}>
             <PracticeRoomModule />
           </div>
+          {activeModule === 'learning-tree' && !moduleSwitchingMsg && (
+            <motion.div {...PANEL_TRANSITION}>
+              <LearningTreePage
+                curriculum={curriculum}
+                lessonProgress={lessonProgress}
+                submodulesProgress={submodulesProgress}
+                activeLessonId={activeLessonId}
+                learnerProfile={learnerProfile}
+                onSelectLesson={handleSelectCurriculumLesson}
+              />
+            </motion.div>
+          )}
           {activeModule === 'curriculum' && !moduleSwitchingMsg && (
             <motion.div {...PANEL_TRANSITION}>
               <CurriculumPage
