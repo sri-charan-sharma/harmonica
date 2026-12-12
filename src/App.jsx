@@ -21,11 +21,18 @@ import { audioEngine } from './engine/audioEngine';
 import { getSessionUser, initAuthSession, logoutUser } from './utils/auth';
 import { cancelCloudSync, flushCloudSync, hydrateUserFromSupabase } from './services/supabaseSync';
 import {
+  FALLBACK_CURRICULUM,
+  fetchCurriculumFromSupabase,
+  isCurriculumLessonUnlocked,
+  saveLessonProgressToSupabase,
+} from './services/curriculumService';
+import {
   DEFAULT_KEY_COLORS,
   loadAppState,
   saveAppState,
   isSubmoduleUnlocked,
   markSubmoduleDemoInteracted,
+  recordCurriculumLessonProgress,
   recordSongInteraction,
   recordExerciseAttempt,
   finalizeSubmoduleAssessment,
@@ -47,7 +54,9 @@ function AuthenticatedWorkspace({ user, onLogout }) {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const { isHidden: isNavHidden, isScrolled } = useScrollDirection();
 
+  const [curriculum, setCurriculum] = useState(FALLBACK_CURRICULUM);
   const [submodulesProgress, setSubmodulesProgress] = useState(() => loadAppState().submodules);
+  const [lessonProgress, setLessonProgress] = useState(() => loadAppState().lessonProgress || {});
   const [hydratedUserId, setHydratedUserId] = useState(null);
   const currentUserKey = user?.id || 'guest';
   const isHydratingProgress = hydratedUserId !== currentUserKey;
@@ -64,12 +73,23 @@ function AuthenticatedWorkspace({ user, onLogout }) {
 
   useEffect(() => {
     let active = true;
+    fetchCurriculumFromSupabase().then(({ graph }) => {
+      if (active && graph) setCurriculum(graph);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
     const local = loadAppState();
     hydrateUserFromSupabase(user, local)
       .then((merged) => {
         if (!active || !merged) return;
         saveAppState(merged, { skipCloudSync: true });
         setSubmodulesProgress(merged.submodules || {});
+        setLessonProgress(merged.lessonProgress || {});
         if (merged.preferences?.keyColors) setKeyColors(merged.preferences.keyColors);
         if (merged.preferences?.theme) setTheme(merged.preferences.theme);
         if (typeof merged.preferences?.rootPc === 'number') setRootPc(merged.preferences.rootPc);
@@ -96,6 +116,13 @@ function AuthenticatedWorkspace({ user, onLogout }) {
     const found = ALL_SUBMODULES.find((s) => s.id === savedSubId) || ALL_SUBMODULES[0];
     const check = isSubmoduleUnlocked(state.submodules, found, SUBMODULE_TITLE_MAP);
     return check.unlocked ? found.id : ALL_SUBMODULES[0].id;
+  });
+  const [activeLessonId, setActiveLessonId] = useState(() => {
+    const state = loadAppState();
+    const savedCurId = state.currentPosition?.curriculumLessonId;
+    if (savedCurId && FALLBACK_CURRICULUM.lessonById[savedCurId]) return savedCurId;
+    const savedSubId = state.currentPosition?.submoduleId || ALL_SUBMODULES[0].id;
+    return FALLBACK_CURRICULUM.lessonBySubmoduleId[savedSubId]?.id || 'les-foundations-steps';
   });
 
   const handleSwitchModule = (mod) => {
@@ -125,10 +152,57 @@ function AuthenticatedWorkspace({ user, onLogout }) {
   const handleSelectSubmodule = (sub) => {
     audioEngine.stop();
     setActiveSubmoduleId(sub.id);
-    saveCurrentPosition({ lessonId: sub.lessonId, submoduleId: sub.id, step: 'concept' });
+    const mappedLesson = curriculum.lessonBySubmoduleId?.[sub.id];
+    if (mappedLesson) setActiveLessonId(mappedLesson.id);
+    saveCurrentPosition({
+      lessonId: sub.lessonId,
+      submoduleId: sub.id,
+      curriculumLessonId: mappedLesson?.id || activeLessonId,
+      step: 'concept',
+    });
     if (activeModule !== 'theory-library') {
       setActiveModule('theory-library');
       setLastModule('theory-library');
+    }
+  };
+
+  const handleSelectCurriculumLesson = (lesson) => {
+    audioEngine.stop();
+    setActiveLessonId(lesson.id);
+    if (lesson.existing_submodule_id) {
+      setActiveSubmoduleId(lesson.existing_submodule_id);
+      saveCurrentPosition({
+        curriculumLessonId: lesson.id,
+        submoduleId: lesson.existing_submodule_id,
+        step: 'concept',
+      });
+    } else {
+      saveCurrentPosition({ curriculumLessonId: lesson.id });
+    }
+    if (activeModule !== 'theory-library') {
+      setActiveModule('theory-library');
+      setLastModule('theory-library');
+    }
+  };
+
+  const handleCompleteCurriculumLesson = async (lessonId) => {
+    const lesson = curriculum.lessonById?.[lessonId];
+    if (lesson) {
+      const lockCheck = isCurriculumLessonUnlocked(
+        lesson,
+        curriculum,
+        lessonProgress,
+        submodulesProgress
+      );
+      if (!lockCheck.unlocked) return;
+    }
+    const nextProgress = recordCurriculumLessonProgress(lessonId, {
+      status: 'completed',
+      bestScore: 100,
+    });
+    setLessonProgress(nextProgress);
+    if (user?.id && nextProgress[lessonId]) {
+      await saveLessonProgressToSupabase(user.id, lessonId, nextProgress[lessonId]);
     }
   };
 
@@ -234,9 +308,13 @@ function AuthenticatedWorkspace({ user, onLogout }) {
       <CurriculumDrawer
         isOpen={isDrawerOpen}
         onClose={() => setIsDrawerOpen(false)}
+        curriculum={curriculum}
+        lessonProgress={lessonProgress}
         submodulesProgress={submodulesProgress}
+        activeLessonId={activeLessonId}
         activeSubmoduleId={activeSubmoduleId}
-        onSelectSubmodule={handleSelectSubmodule}
+        learnerProfile={learnerProfile}
+        onSelectLesson={handleSelectCurriculumLesson}
         keyColors={keyColors}
         onChangeKeyColor={handleColorChange}
         onResetKeyColors={handleResetColors}
@@ -261,10 +339,15 @@ function AuthenticatedWorkspace({ user, onLogout }) {
         >
           <div className={activeModule === 'theory-library' && !moduleSwitchingMsg ? 'module-pane is-active' : 'module-pane is-hidden'}>
             <TheoryLibraryModule
+              curriculum={curriculum}
+              lessonProgress={lessonProgress}
               submodulesProgress={submodulesProgress}
               isHydratingProgress={isHydratingProgress}
+              activeLessonId={activeLessonId}
               activeSubmoduleId={activeSubmoduleId}
+              learnerProfile={learnerProfile}
               onSelectSubmodule={handleSelectSubmodule}
+              onCompleteCurriculumLesson={handleCompleteCurriculumLesson}
               rootPc={rootPc}
               onChangeRootPc={setRootPc}
               onDemoInteract={(subId) => setSubmodulesProgress(markSubmoduleDemoInteracted(subId))}
@@ -274,9 +357,20 @@ function AuthenticatedWorkspace({ user, onLogout }) {
               onExerciseAttempt={(subId, exId, payload) =>
                 setSubmodulesProgress(recordExerciseAttempt(subId, exId, payload))
               }
-              onCompleteAssessment={(subId, payload) =>
-                setSubmodulesProgress(finalizeSubmoduleAssessment(subId, payload))
-              }
+              onCompleteAssessment={(subId, payload) => {
+                const nextSubmodules = finalizeSubmoduleAssessment(subId, payload);
+                setSubmodulesProgress(nextSubmodules);
+                const mappedLesson = curriculum.lessonBySubmoduleId?.[subId];
+                const subState = nextSubmodules[subId];
+                if (mappedLesson && subState) {
+                  const nextLp = recordCurriculumLessonProgress(mappedLesson.id, {
+                    status: subState.status,
+                    bestScore: subState.bestScore,
+                    attempts: subState.attempts,
+                  });
+                  setLessonProgress(nextLp);
+                }
+              }}
             />
           </div>
           <div className={activeModule === 'chord-lab' && !moduleSwitchingMsg ? 'module-pane is-active' : 'module-pane is-hidden'}>

@@ -41,6 +41,7 @@ function getDefaultState() {
       step: 'concept', // 'concept' | 'demo' | 'practice' | 'check'
     },
     submodules: {},
+    lessonProgress: {},
     earnedAchievements: {},
     practiceStats: {
       totalAnswered: 0,
@@ -331,6 +332,35 @@ export function finalizeSubmoduleAssessment(
 
   saveAppState({ ...state, submodules: nextSubmodules });
   return nextSubmodules;
+}
+
+export function recordCurriculumLessonProgress(lessonId, { status = 'completed', bestScore = 100, attempts } = {}) {
+  const state = loadAppState();
+  const prev = state.lessonProgress?.[lessonId] || {
+    status: 'not_started',
+    bestScore: 0,
+    attempts: 0,
+    completedAt: null,
+  };
+  const rank = { not_started: 0, in_progress: 1, completed: 2, mastered: 3 };
+  const nextStatus = (rank[status] || 0) >= (rank[prev.status] || 0) ? status : prev.status;
+  const now = new Date().toISOString();
+
+  const nextLessonProgress = {
+    ...(state.lessonProgress || {}),
+    [lessonId]: {
+      status: nextStatus,
+      bestScore: Math.max(prev.bestScore || 0, bestScore || 0),
+      attempts: typeof attempts === 'number' ? attempts : (prev.attempts || 0) + 1,
+      completedAt:
+        (nextStatus === 'completed' || nextStatus === 'mastered') && !prev.completedAt
+          ? now
+          : prev.completedAt,
+    },
+  };
+
+  saveAppState({ ...state, lessonProgress: nextLessonProgress });
+  return nextLessonProgress;
 }
 
 export function getMusicianRank(submodulesMap, totalSubmodules) {

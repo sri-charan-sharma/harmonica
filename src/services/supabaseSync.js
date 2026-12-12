@@ -150,6 +150,27 @@ async function pushStateToSupabase(userId, state) {
     );
   }
 
+  // 2c. Comprehensive curriculum lesson_progress (per user_id, lesson_id)
+  const lessonProgEntries = Object.entries(state.lessonProgress || {});
+  if (lessonProgEntries.length > 0) {
+    const lpRows = lessonProgEntries.map(([lessonId, lp]) => ({
+      user_id: userId,
+      lesson_id: lessonId,
+      status: lp.status || 'not_started',
+      best_score: lp.bestScore || 0,
+      attempts: lp.attempts || 0,
+      completed_at: lp.completedAt || null,
+      updated_at: new Date().toISOString(),
+    }));
+    ops.push(
+      supabase
+        .from('lesson_progress')
+        .upsert(lpRows, { onConflict: 'user_id,lesson_id' })
+        .then(() => null)
+        .catch(() => null)
+    );
+  }
+
   // 3. Idempotent achievements
   const achEntries = Object.entries(state.earnedAchievements || {});
   if (achEntries.length > 0) {
@@ -240,7 +261,7 @@ export async function hydrateUserFromSupabase(user, localState) {
   const startEpoch = activeSyncEpoch;
 
   try {
-    const [profileRes, progRes, achRes, chordsRes, progsRes, statsRes, songProgRes] = await Promise.all([
+    const [profileRes, progRes, achRes, chordsRes, progsRes, statsRes, songProgRes, lessonProgRes] = await Promise.all([
       supabase.from('profiles').select('*').eq('id', user.id).maybeSingle(),
       supabase.from('submodule_progress').select('*').eq('user_id', user.id),
       supabase.from('user_achievements').select('*').eq('user_id', user.id),
@@ -248,6 +269,7 @@ export async function hydrateUserFromSupabase(user, localState) {
       supabase.from('saved_progressions').select('*').eq('user_id', user.id).order('created_at', { ascending: false }),
       supabase.from('practice_stats').select('*').eq('user_id', user.id).maybeSingle(),
       supabase.from('song_progress').select('*').eq('user_id', user.id).then((r) => r).catch(() => ({ data: null })),
+      supabase.from('lesson_progress').select('*').eq('user_id', user.id).then((r) => r).catch(() => ({ data: null })),
     ]);
 
     // Guard against account switch / logout while request was in flight
@@ -423,9 +445,24 @@ export async function hydrateUserFromSupabase(user, localState) {
       learnerProfile: remoteLearner,
     };
 
+    const nextLessonProgress = { ...(localState.lessonProgress || {}) };
+    (lessonProgRes?.data || []).forEach((row) => {
+      const prev = nextLessonProgress[row.lesson_id] || {};
+      const rank = { not_started: 0, in_progress: 1, completed: 2, mastered: 3 };
+      const bestStatus =
+        (rank[row.status] || 0) >= (rank[prev.status] || 0) ? row.status : prev.status;
+      nextLessonProgress[row.lesson_id] = {
+        status: bestStatus || 'not_started',
+        bestScore: Math.max(row.best_score || 0, prev.bestScore || 0),
+        attempts: Math.max(row.attempts || 0, prev.attempts || 0),
+        completedAt: row.completed_at || prev.completedAt || null,
+      };
+    });
+
     return {
       ...localState,
       submodules: nextSubmodules,
+      lessonProgress: nextLessonProgress,
       earnedAchievements: nextAchievements,
       savedChords: remoteChords.length > 0 ? remoteChords : localState.savedChords,
       savedProgressions: remoteProgs.length > 0 ? remoteProgs : localState.savedProgressions,

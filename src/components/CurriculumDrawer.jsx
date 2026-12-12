@@ -1,17 +1,17 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Lock, Music2, RotateCcw, X } from 'lucide-react';
 import { MOTION_DURATION, MOTION_EASE } from '../utils/motionSystem';
 import MasteryBadge, { RankBadge } from './learning/MasteryBadge';
+import { ALL_SUBMODULES } from '../data/curriculum';
 import {
-  CURRICULUM_LESSONS,
-  ALL_SUBMODULES,
-  SUBMODULE_TITLE_MAP,
-} from '../data/curriculum';
+  FALLBACK_CURRICULUM,
+  getDifficultyMatch,
+  getEffectiveLessonState,
+  isCurriculumLessonUnlocked,
+} from '../services/curriculumService';
 import {
   DEFAULT_KEY_COLORS,
-  getSubmoduleState,
-  isSubmoduleUnlocked,
   getMusicianRank,
 } from '../utils/storage';
 
@@ -27,14 +27,38 @@ const COLOR_ENTRIES = [
 export default function CurriculumDrawer({
   isOpen,
   onClose,
+  curriculum = FALLBACK_CURRICULUM,
+  lessonProgress = {},
   submodulesProgress,
+  activeLessonId,
   activeSubmoduleId,
-  onSelectSubmodule,
+  learnerProfile,
+  onSelectLesson,
   keyColors,
   onChangeKeyColor,
   onResetKeyColors,
 }) {
   const rankInfo = getMusicianRank(submodulesProgress, ALL_SUBMODULES.length);
+  const domains = curriculum?.domains || [];
+  const activeLesson =
+    curriculum?.lessonById?.[activeLessonId] ||
+    curriculum?.lessonBySubmoduleId?.[activeSubmoduleId] ||
+    curriculum?.lessons?.[0];
+  const activeModule = activeLesson ? curriculum?.moduleById?.[activeLesson.module_id] : null;
+  const [selectedDomainId, setSelectedDomainId] = useState(
+    () => activeModule?.domain_id || domains[0]?.id || 'dom-01-foundations'
+  );
+
+  const visibleDomain =
+    domains.find((d) => d.id === selectedDomainId) ||
+    domains.find((d) => d.id === activeModule?.domain_id) ||
+    domains[0];
+
+  const totalLessons = (curriculum?.lessons || []).length;
+  const completedLessonsCount = (curriculum?.lessons || []).filter((les) => {
+    const st = getEffectiveLessonState(les, lessonProgress, submodulesProgress);
+    return st.status === 'completed' || st.status === 'mastered';
+  }).length;
 
   useEffect(() => {
     const rootStyle = document.documentElement.style;
@@ -79,25 +103,48 @@ export default function CurriculumDrawer({
         </div>
 
         <div className="drawer-progress-summary">
-          <span>{rankInfo.completedCount}/{ALL_SUBMODULES.length} completed</span>
-          <span>{rankInfo.masteredCount}/{ALL_SUBMODULES.length} mastered</span>
+          <span>{completedLessonsCount}/{totalLessons} lessons completed</span>
+          <span>{rankInfo.masteredCount}/{ALL_SUBMODULES.length} core mastered</span>
         </div>
 
-        <nav className="curriculum-drawer-list" aria-label="Module 1 Curriculum">
-          {CURRICULUM_LESSONS.map((lesson, lessonIdx) => (
-            <div key={lesson.id} className="drawer-lesson-group">
+        <div className="drawer-domain-pills" role="tablist" aria-label="Curriculum Domains">
+          {domains.map((dom, idx) => (
+            <button
+              key={dom.id}
+              type="button"
+              role="tab"
+              aria-selected={visibleDomain?.id === dom.id}
+              className={`drawer-domain-pill ${visibleDomain?.id === dom.id ? 'is-active' : ''}`}
+              onClick={() => setSelectedDomainId(dom.id)}
+              title={dom.title}
+            >
+              <span>0{idx + 1}</span>
+              <span>{dom.title}</span>
+            </button>
+          ))}
+        </div>
+
+        <nav className="curriculum-drawer-list" aria-label="Dynamic Music Curriculum">
+          {(visibleDomain?.modules || []).map((mod, modIdx) => (
+            <div key={mod.id} className="drawer-lesson-group">
               <div className="drawer-lesson-heading">
-                <span>{lessonIdx + 1}. {lesson.title}</span>
+                <span>{modIdx + 1}. {mod.title}</span>
               </div>
               <div className="drawer-submodules">
-                {lesson.submodules.map((sub) => {
-                  const subState = getSubmoduleState(submodulesProgress, sub.id);
-                  const lockCheck = isSubmoduleUnlocked(submodulesProgress, sub, SUBMODULE_TITLE_MAP);
-                  const isActive = sub.id === activeSubmoduleId;
+                {(mod.lessons || []).map((les) => {
+                  const lesState = getEffectiveLessonState(les, lessonProgress, submodulesProgress);
+                  const lockCheck = isCurriculumLessonUnlocked(
+                    les,
+                    curriculum,
+                    lessonProgress,
+                    submodulesProgress
+                  );
+                  const diffMatch = getDifficultyMatch(les, learnerProfile);
+                  const isActive = activeLesson?.id === les.id;
 
                   return (
                     <button
-                      key={sub.id}
+                      key={les.id}
                       type="button"
                       disabled={!lockCheck.unlocked}
                       className={`drawer-sub-item ${isActive ? 'is-active' : ''} ${
@@ -105,19 +152,24 @@ export default function CurriculumDrawer({
                       }`}
                       onClick={() => {
                         if (!lockCheck.unlocked) return;
-                        onSelectSubmodule(sub);
+                        onSelectLesson?.(les);
                         onClose();
                       }}
-                      title={lockCheck.unlocked ? sub.objective : lockCheck.reason}
+                      title={lockCheck.unlocked ? les.assessment_criteria : lockCheck.reason}
                     >
                       <div className="drawer-sub-text">
-                        <strong>{sub.title}</strong>
+                        <strong>{les.title}</strong>
+                        <span className="drawer-lesson-meta">
+                          {les.difficulty}
+                          {diffMatch.isPreferred ? ' • Your Level' : ''}
+                          {les.existing_submodule_id ? ' • Interactive' : ''}
+                        </span>
                         {!lockCheck.unlocked && (
                           <span className="drawer-lock-reason">{lockCheck.reason}</span>
                         )}
                       </div>
                       {lockCheck.unlocked ? (
-                        <MasteryBadge status={subState.status} compact />
+                        <MasteryBadge status={lesState.status} compact />
                       ) : (
                         <Lock size={14} className="topic-lock-icon" />
                       )}

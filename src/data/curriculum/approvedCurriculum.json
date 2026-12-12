@@ -1,0 +1,2339 @@
+{
+  "domains": [
+    {
+      "id": "dom-01-foundations",
+      "sort_order": 1,
+      "title": "Musical Foundations",
+      "description": "Pitch, acoustic space, intervals, dynamics, and articulation."
+    },
+    {
+      "id": "dom-02-rhythm",
+      "sort_order": 2,
+      "title": "Rhythm & Time",
+      "description": "Pulse, simple/compound meters, subdivisions, swing, and polyrhythms."
+    },
+    {
+      "id": "dom-03-scales",
+      "sort_order": 3,
+      "title": "Scales & Melody",
+      "description": "Major/minor systems, modes, symmetric scales, melodic craft, and counterpoint."
+    },
+    {
+      "id": "dom-04-harmony",
+      "sort_order": 4,
+      "title": "Harmony & Chords",
+      "description": "Triads, 7ths, inversions, extensions, altered/quartal harmony, substitutions, and modulation."
+    },
+    {
+      "id": "dom-05-ear",
+      "sort_order": 5,
+      "title": "Ear Training",
+      "description": "Tonal anchoring, blind interval/chord recognition, and melodic/bass dictation."
+    },
+    {
+      "id": "dom-06-notation",
+      "sort_order": 6,
+      "title": "Musical Notation & Reading",
+      "description": "Grand staff clefs, key signatures, lead sheets, and rhythmic roadmaps."
+    },
+    {
+      "id": "dom-07-structure",
+      "sort_order": 7,
+      "title": "Musical Structure & Analysis",
+      "description": "Motifs, periods, harmonic rhythm, popular forms, and classical architectures."
+    },
+    {
+      "id": "dom-08-composition",
+      "sort_order": 8,
+      "title": "Composition, Arrangement & Application",
+      "description": "Voice leading, register orchestration, improvisation, reharmonisation, and full-piece composition."
+    }
+  ],
+  "modules": [
+    {
+      "id": "mod-foundations-pitch",
+      "domain_id": "dom-01-foundations",
+      "sort_order": 1,
+      "title": "Pitch, Keyboard & Acoustic Space",
+      "implementation_status": "partial"
+    },
+    {
+      "id": "mod-foundations-expression",
+      "domain_id": "dom-01-foundations",
+      "sort_order": 2,
+      "title": "Dynamics, Articulation & Timbre",
+      "implementation_status": "proposed"
+    },
+    {
+      "id": "mod-rhythm-pulse",
+      "domain_id": "dom-02-rhythm",
+      "sort_order": 1,
+      "title": "Pulse, Meter & Subdivisions",
+      "implementation_status": "proposed"
+    },
+    {
+      "id": "mod-rhythm-advanced",
+      "domain_id": "dom-02-rhythm",
+      "sort_order": 2,
+      "title": "Groove, Syncopation & Complex Time",
+      "implementation_status": "proposed"
+    },
+    {
+      "id": "mod-scales-diatonic",
+      "domain_id": "dom-03-scales",
+      "sort_order": 1,
+      "title": "Diatonic Scales & Key Centers",
+      "implementation_status": "partial"
+    },
+    {
+      "id": "mod-scales-modes",
+      "domain_id": "dom-03-scales",
+      "sort_order": 2,
+      "title": "Modes & Non-Diatonic Scales",
+      "implementation_status": "partial"
+    },
+    {
+      "id": "mod-scales-melody",
+      "domain_id": "dom-03-scales",
+      "sort_order": 3,
+      "title": "Melodic Craft & Counterpoint",
+      "implementation_status": "proposed"
+    },
+    {
+      "id": "mod-harmony-foundations",
+      "domain_id": "dom-04-harmony",
+      "sort_order": 1,
+      "title": "Triads, 7th Chords & Inversions",
+      "implementation_status": "implemented"
+    },
+    {
+      "id": "mod-harmony-extensions",
+      "domain_id": "dom-04-harmony",
+      "sort_order": 2,
+      "title": "Extensions, Alterations & Modern Voicings",
+      "implementation_status": "partial"
+    },
+    {
+      "id": "mod-harmony-progressions",
+      "domain_id": "dom-04-harmony",
+      "sort_order": 3,
+      "title": "Functional Harmony, Substitution & Modulation",
+      "implementation_status": "partial"
+    },
+    {
+      "id": "mod-ear-intervals",
+      "domain_id": "dom-05-ear",
+      "sort_order": 1,
+      "title": "Relative Pitch & Interval Hearing",
+      "implementation_status": "proposed"
+    },
+    {
+      "id": "mod-ear-dictation",
+      "domain_id": "dom-05-ear",
+      "sort_order": 2,
+      "title": "Melodic, Rhythmic & Harmonic Dictation",
+      "implementation_status": "proposed"
+    },
+    {
+      "id": "mod-notation-reading",
+      "domain_id": "dom-06-notation",
+      "sort_order": 1,
+      "title": "Staff, Clefs & Rhythmic Reading",
+      "implementation_status": "proposed"
+    },
+    {
+      "id": "mod-structure-form",
+      "domain_id": "dom-07-structure",
+      "sort_order": 1,
+      "title": "Form, Phrasing & Harmonic Rhythm",
+      "implementation_status": "proposed"
+    },
+    {
+      "id": "mod-composition-application",
+      "domain_id": "dom-08-composition",
+      "sort_order": 1,
+      "title": "Arranging, Reharmonisation & Production",
+      "implementation_status": "proposed"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "les-foundations-pitch-map",
+      "module_id": "mod-foundations-pitch",
+      "sort_order": 1,
+      "title": "Pitch, Frequency & the 12-Tone Chromatic Map",
+      "difficulty": "Beginner",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Interactive 2-octave PianoKeyboard showing live frequency (Hz) and MIDI number on key press.",
+      "assessment_criteria": "85%+ accuracy identifying pitch classes and octave registers across 10 prompts."
+    },
+    {
+      "id": "les-foundations-steps",
+      "module_id": "mod-foundations-pitch",
+      "sort_order": 2,
+      "title": "Half Steps & Whole Steps",
+      "difficulty": "Beginner",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "intervals-1-steps",
+      "interactive_demo": "Keyboard step-distance highlighter + staff interval playback.",
+      "assessment_criteria": "70%+ to complete; 100% with minimal hints to master."
+    },
+    {
+      "id": "les-foundations-intervals",
+      "module_id": "mod-foundations-pitch",
+      "sort_order": 3,
+      "title": "Diatonic Intervals: 3rds, 5ths & the Tritone",
+      "difficulty": "Beginner",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "intervals-2-quality",
+      "interactive_demo": "Interval comparison slider (3, 4, 6, 7 semitones) with live staff & piano highlighting.",
+      "assessment_criteria": "80%+ accuracy on blind interval construction and quality classification."
+    },
+    {
+      "id": "les-foundations-interval-inversion",
+      "module_id": "mod-foundations-pitch",
+      "sort_order": 4,
+      "title": "Compound Intervals & Interval Inversion",
+      "difficulty": "Intermediate",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Octave-folding keyboard showing 2nd <-> 9th, 4th <-> 11th, 6th <-> 13th and Rule-of-9 inversions.",
+      "assessment_criteria": "80%+ accuracy inverting intervals (M<->m, P<->P, A<->d) and mapping compound intervals."
+    },
+    {
+      "id": "les-foundations-expression",
+      "module_id": "mod-foundations-expression",
+      "sort_order": 1,
+      "title": "Dynamics, Articulation & Musical Phrasing",
+      "difficulty": "Beginner",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Side-by-side phrase playback toggling flat velocity vs dynamic/articulated phrasing.",
+      "assessment_criteria": "Correctly distinguish articulated vs legato/accented examples in 4/5 listening trials."
+    },
+    {
+      "id": "les-rhythm-meter",
+      "module_id": "mod-rhythm-pulse",
+      "sort_order": 1,
+      "title": "Beat, Time Signatures & Simple vs Compound Meter",
+      "difficulty": "Beginner",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Visual pendulum/metronome accenting strong vs weak beats in 4/4, 3/4, 3/8, and 6/8 with numerator/denominator readout.",
+      "assessment_criteria": "85%+ meter classification and steady beat-tap within +/-45ms tolerance."
+    },
+    {
+      "id": "les-rhythm-subdivisions",
+      "module_id": "mod-rhythm-pulse",
+      "sort_order": 2,
+      "title": "Subdivisions, Rests, Ties & Anacrusis",
+      "difficulty": "Beginner",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Interactive step-grid (linked to Progression Studio grid subdivisions) playing back subdivisions and pickup bars against a click.",
+      "assessment_criteria": "80%+ rhythmic transcription accuracy across 6 1-bar patterns."
+    },
+    {
+      "id": "les-rhythm-syncopation",
+      "module_id": "mod-rhythm-advanced",
+      "sort_order": 1,
+      "title": "Syncopation, Backbeat & Swing",
+      "difficulty": "Intermediate",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Swing-ratio slider (50% -> 67%) over a live 2-bar hi-hat and chord stab groove.",
+      "assessment_criteria": "Distinguish straight vs swung vs syncopated patterns in 5/6 listening checks."
+    },
+    {
+      "id": "les-rhythm-polyrhythm",
+      "module_id": "mod-rhythm-advanced",
+      "sort_order": 2,
+      "title": "Odd Meters, Polyrhythms & Polymeter",
+      "difficulty": "Advanced",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Dual-track circular/grid polyrhythm visualizer (3 vs 4 pulses) with solo/mute toggles.",
+      "assessment_criteria": "80%+ accuracy identifying 5/8 and 7/8 groupings and constructing 3:2 / 4:3 ratios."
+    },
+    {
+      "id": "les-scales-major-minor",
+      "module_id": "mod-scales-diatonic",
+      "sort_order": 1,
+      "title": "Major & Natural Minor Scales",
+      "difficulty": "Beginner",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "scales-1-major-minor",
+      "interactive_demo": "Live degree-toggle keyboard + staff showing parallel Major vs Natural Minor.",
+      "assessment_criteria": "80%+ accuracy constructing scales and identifying major vs minor by ear."
+    },
+    {
+      "id": "les-scales-circle-of-fifths",
+      "module_id": "mod-scales-diatonic",
+      "sort_order": 2,
+      "title": "The Circle of Fifths & Key Relationships",
+      "difficulty": "Beginner",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Interactive Circle of Fifths wheel highlighting sharp/flat accumulation, relative minors, and adjacent key distance.",
+      "assessment_criteria": "85%+ accuracy ordering keys around the circle and predicting closely related keys."
+    },
+    {
+      "id": "les-scales-minor-variants",
+      "module_id": "mod-scales-diatonic",
+      "sort_order": 3,
+      "title": "Harmonic & Melodic Minor",
+      "difficulty": "Intermediate",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Toggle b7 -> natural 7 and b6 -> natural 6 on A minor while hearing a V -> i cadence.",
+      "assessment_criteria": "80%+ ear and keyboard accuracy across all three minor forms."
+    },
+    {
+      "id": "les-scales-modes",
+      "module_id": "mod-scales-modes",
+      "sort_order": 1,
+      "title": "Church Modes & Characteristic Color Notes",
+      "difficulty": "Intermediate",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "scales-2-modes",
+      "interactive_demo": "Drone-pedal modal switcher comparing Dorian (natural 6), Lydian (#4), Mixolydian (b7), and Phrygian (b2).",
+      "assessment_criteria": "80%+ accuracy identifying modes by characteristic note."
+    },
+    {
+      "id": "les-scales-pentatonic-symmetric",
+      "module_id": "mod-scales-modes",
+      "sort_order": 2,
+      "title": "Pentatonic & Blues Scales",
+      "difficulty": "Beginner",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Keyboard highlight showing tritone-free major/minor pentatonics and the b5 blue note over a I-IV-V loop.",
+      "assessment_criteria": "Build major/minor pentatonic and blues scales from any root (80%+)."
+    },
+    {
+      "id": "les-scales-symmetric",
+      "module_id": "mod-scales-modes",
+      "sort_order": 3,
+      "title": "Symmetric & Synthetic Scales (Whole-Tone & Diminished)",
+      "difficulty": "Advanced",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Symmetry visualizer showing whole-tone (W-W-W-W-W-W) and octatonic (H-W / W-H) root transposition.",
+      "assessment_criteria": "Identify whole-tone vs octatonic scales by ear and map them to V7alt / dim7 chords (80%+)."
+    },
+    {
+      "id": "les-scales-melodic-craft",
+      "module_id": "mod-scales-melody",
+      "sort_order": 1,
+      "title": "Melodic Contour, Motifs & Non-Chord Tones",
+      "difficulty": "Intermediate",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Melody overlay highlighting chord tones (solid) vs passing/neighbor/suspension tones (outlined).",
+      "assessment_criteria": "Correctly classify 80%+ of non-chord tones in short 4-bar melodies."
+    },
+    {
+      "id": "les-scales-counterpoint",
+      "module_id": "mod-scales-melody",
+      "sort_order": 2,
+      "title": "Two-Voice Counterpoint & Voice Independence",
+      "difficulty": "Advanced",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "2-voice piano roll flagging parallel 5ths/8ves vs contrary motion in real time.",
+      "assessment_criteria": "Zero forbidden parallel perfect intervals and >=50% contrary/oblique motion."
+    },
+    {
+      "id": "les-harmony-triads",
+      "module_id": "mod-harmony-foundations",
+      "sort_order": 1,
+      "title": "Major, Minor, Diminished, Augmented & Suspended Triads",
+      "difficulty": "Beginner",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "triads-1-triads",
+      "interactive_demo": "Chord Lab +/-1 semitone voice-morphing keyboard.",
+      "assessment_criteria": "80%+ accuracy on triad construction and ear identification."
+    },
+    {
+      "id": "les-harmony-sevenths",
+      "module_id": "mod-harmony-foundations",
+      "sort_order": 2,
+      "title": "Seventh Chords (maj7, 7, m7, m7b5, dim7)",
+      "difficulty": "Intermediate",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "triads-2-sevenths",
+      "interactive_demo": "Compare Cmaj7 (B) vs C7 (Bb) vs Cm7 (Eb, Bb) with guide-tone highlighting.",
+      "assessment_criteria": "80%+ accuracy constructing and hearing all 5 core 7th-chord qualities."
+    },
+    {
+      "id": "les-harmony-inversions",
+      "module_id": "mod-harmony-foundations",
+      "sort_order": 3,
+      "title": "Chord Inversions & Bass Voice Leading",
+      "difficulty": "Intermediate",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "inversions-1-bass",
+      "interactive_demo": "Bass-rotation toggle keeping upper voices stationary while cycling the lowest note.",
+      "assessment_criteria": "Correctly identify bass inversion and construct requested inversions (80%+)."
+    },
+    {
+      "id": "les-harmony-extensions",
+      "module_id": "mod-harmony-extensions",
+      "sort_order": 1,
+      "title": "Extended Chords (9th, 11th, 13th) & Upper Structures",
+      "difficulty": "Intermediate",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "extended-1-colors",
+      "interactive_demo": "Toggle 9, #11, and 13 extensions on a Cmaj7 shell voicing.",
+      "assessment_criteria": "80%+ accuracy constructing extended chords and distinguishing add9 vs 9."
+    },
+    {
+      "id": "les-harmony-quartal",
+      "module_id": "mod-harmony-extensions",
+      "sort_order": 2,
+      "title": "Quartal & Non-Tertian Harmony",
+      "difficulty": "Intermediate",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Tertian (1-3-5-7) vs Quartal (1-4-b7-b3-5) voicing comparator over modal vamps.",
+      "assessment_criteria": "Construct 4-note and 5-note quartal voicings across Dorian and Aeolian roots (80%+)."
+    },
+    {
+      "id": "les-harmony-altered-quartal",
+      "module_id": "mod-harmony-extensions",
+      "sort_order": 3,
+      "title": "Altered Dominants & Upper-Structure Polychords",
+      "difficulty": "Advanced",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Upper-structure triad overlay (e.g., D/C7 = C13#11, Ab/C7 = C7#9b13) with tension/resolution playback.",
+      "assessment_criteria": "Build requested altered dominants and upper-structure polychords with 80%+ pitch accuracy."
+    },
+    {
+      "id": "les-harmony-cadences",
+      "module_id": "mod-harmony-progressions",
+      "sort_order": 1,
+      "title": "Diatonic Harmony, Functions & Cadences (ii-V-I)",
+      "difficulty": "Intermediate",
+      "implementation_status": "implemented",
+      "existing_submodule_id": "progressions-1-cadences",
+      "interactive_demo": "Synchronized ii7 - V7 - Imaj7 piano roll showing 7th -> 3rd guide-tone resolution.",
+      "assessment_criteria": "80%+ accuracy on cadence classification and guide-tone resolution."
+    },
+    {
+      "id": "les-harmony-minor-key",
+      "module_id": "mod-harmony-progressions",
+      "sort_order": 2,
+      "title": "Minor-Key Diatonic Harmony & Cadences (iiø7-V7-i)",
+      "difficulty": "Intermediate",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Interactive minor-key Roman numeral grid toggling natural minor v7 vs harmonic minor V7 -> i.",
+      "assessment_criteria": "80%+ accuracy harmonizing minor scales and building iiø7 - V7(b9) - i cadences."
+    },
+    {
+      "id": "les-harmony-sequences",
+      "module_id": "mod-harmony-progressions",
+      "sort_order": 3,
+      "title": "Harmonic Sequences & Turnarounds (I-vi-ii-V)",
+      "difficulty": "Intermediate",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Progression Studio turnaround builder looping I-vi-ii-V and descending-fifths sequences.",
+      "assessment_criteria": "Identify and transpose diatonic turnarounds and circle-of-fifths sequences across 3 keys."
+    },
+    {
+      "id": "les-harmony-secondary-dominants",
+      "module_id": "mod-harmony-progressions",
+      "sort_order": 4,
+      "title": "Secondary Dominants & Tonicization",
+      "difficulty": "Intermediate",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Progression Studio loop toggling I - vi - ii - V vs I - V7/ii - ii - V7/V - V.",
+      "assessment_criteria": "80%+ accuracy identifying and resolving V7/ii, V7/IV, V7/V, and V7/vi."
+    },
+    {
+      "id": "les-harmony-interchange-tritone",
+      "module_id": "mod-harmony-progressions",
+      "sort_order": 5,
+      "title": "Modal Interchange & Tritone Substitution",
+      "difficulty": "Advanced",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Side-by-side Dm7 - G7 - Cmaj7 vs Dm7 - Db7 - Cmaj7 showing shared B/F tritone keys.",
+      "assessment_criteria": "80%+ accuracy computing tritone substitutes and identifying borrowed chords."
+    },
+    {
+      "id": "les-harmony-modulation",
+      "module_id": "mod-harmony-progressions",
+      "sort_order": 6,
+      "title": "Modulation & Key Transitions",
+      "difficulty": "Advanced",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Dual Roman-numeral analyzer showing a pivot chord's dual function in old and new keys.",
+      "assessment_criteria": "Correctly identify modulation type and pivot chord in 4/5 musical excerpts."
+    },
+    {
+      "id": "les-ear-solfege",
+      "module_id": "mod-ear-intervals",
+      "sort_order": 1,
+      "title": "Tonal Center, Solfege & Scale-Degree Hearing",
+      "difficulty": "Beginner",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Drone-backed Practice Room drill playing tonic cadence + mystery degree.",
+      "assessment_criteria": "85%+ accuracy across 12 blind degree prompts."
+    },
+    {
+      "id": "les-ear-intervals-chords",
+      "module_id": "mod-ear-intervals",
+      "sort_order": 2,
+      "title": "Blind Interval & Chord Quality Recognition",
+      "difficulty": "Intermediate",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Practice Room blind ear drills with streak tracking and replayable reference root.",
+      "assessment_criteria": "Streak of 8+ or 85%+ accuracy on mixed interval and chord drills."
+    },
+    {
+      "id": "les-ear-melodic-dictation",
+      "module_id": "mod-ear-dictation",
+      "sort_order": 1,
+      "title": "Melodic & Rhythmic Transcription",
+      "difficulty": "Intermediate",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "3-listen dictation player with speed control (0.75x, 1x) and solo-bass filter.",
+      "assessment_criteria": "80%+ pitch and rhythm match on 2-bar dictations."
+    },
+    {
+      "id": "les-notation-clefs",
+      "module_id": "mod-notation-reading",
+      "sort_order": 1,
+      "title": "Treble, Bass & Grand Staff Fluency (Recommended Early Track)",
+      "difficulty": "Beginner",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Interactive StaffNotation linked bidirectionally to PianoKeyboard across C2-C6.",
+      "assessment_criteria": "90%+ accuracy reading grand-staff pitches and identifying key signatures."
+    },
+    {
+      "id": "les-notation-charts",
+      "module_id": "mod-notation-reading",
+      "sort_order": 2,
+      "title": "Lead Sheets, Chord Symbols & Roman Numeral Charts",
+      "difficulty": "Intermediate",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Annotated lead-sheet viewer highlighting active bar, chord voicing, and melody simultaneously.",
+      "assessment_criteria": "Accurately realize 85%+ of chord symbols and roadmap jumps in a short lead sheet."
+    },
+    {
+      "id": "les-structure-phrases",
+      "module_id": "mod-structure-form",
+      "sort_order": 1,
+      "title": "Motifs, Phrases, Periods & Sentences",
+      "difficulty": "Intermediate",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Phrase-bracket overlay on a piano roll marking cadences and chord-change density.",
+      "assessment_criteria": "80%+ accuracy classifying phrase structures and cadential goals."
+    },
+    {
+      "id": "les-structure-song-forms",
+      "module_id": "mod-structure-form",
+      "sort_order": 2,
+      "title": "Song Forms & Classical/Contemporary Architectures",
+      "difficulty": "Intermediate",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Interactive song-timeline map using Harmonica's real-song references to jump between Verse, Chorus, and Bridge.",
+      "assessment_criteria": "Accurately map sections and harmonic contrast across 2 real-song case studies."
+    },
+    {
+      "id": "les-composition-texture",
+      "module_id": "mod-composition-application",
+      "sort_order": 1,
+      "title": "Voice Leading, Texture & Register Separation",
+      "difficulty": "Intermediate",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Progression Studio multi-register view showing bass (C2-C3), shell (C3-G4), and melody (C4-C6).",
+      "assessment_criteria": "Total voice-leading movement reduced by >=40% with zero muddy low-register 3rds."
+    },
+    {
+      "id": "les-composition-improvisation",
+      "module_id": "mod-composition-application",
+      "sort_order": 2,
+      "title": "Practical Improvisation & Chord-Tone Soloing",
+      "difficulty": "Intermediate",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Live backing-track looper highlighting target 3rds and 7ths on the keyboard as chords change.",
+      "assessment_criteria": "Target 3rds/7ths on >=80% of chord downbeats over a 4-bar ii-V-I loop."
+    },
+    {
+      "id": "les-composition-reharm",
+      "module_id": "mod-composition-application",
+      "sort_order": 3,
+      "title": "Reharmonisation & Harmonic Substitution",
+      "difficulty": "Advanced",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Fixed-melody reharmonisation workbench swapping chord blocks underneath a locked top line.",
+      "assessment_criteria": "All melody notes remain consonant or properly resolved non-chord tones across 3 contrasting versions."
+    },
+    {
+      "id": "les-composition-capstone",
+      "module_id": "mod-composition-application",
+      "sort_order": 4,
+      "title": "Capstone: Complete Arrangement & Ear-to-DAW Workflow",
+      "difficulty": "Advanced",
+      "implementation_status": "proposed",
+      "existing_submodule_id": "",
+      "interactive_demo": "Multi-section Progression Studio template (Intro -> A -> A' -> Bridge -> Final A).",
+      "assessment_criteria": "Complete structural arc, coherent harmonic rhythm, and verified voice leading across sections."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "con-pitch-frequency",
+      "lesson_id": "les-foundations-pitch-map",
+      "title": "Pitch & Frequency",
+      "summary": "Pitch as frequency (Hz) and high/low register perception."
+    },
+    {
+      "id": "con-octave-equivalence",
+      "lesson_id": "les-foundations-pitch-map",
+      "title": "Octave Equivalence & Pitch Classes",
+      "summary": "Octave equivalence (2:1 frequency ratio) and pitch-class naming (C-B)."
+    },
+    {
+      "id": "con-enharmonic-spelling",
+      "lesson_id": "les-foundations-pitch-map",
+      "title": "Enharmonic Spelling",
+      "summary": "Enharmonic equivalence (C# vs Db) and context-driven spelling."
+    },
+    {
+      "id": "con-half-step",
+      "lesson_id": "les-foundations-steps",
+      "title": "Half Step (1 Semitone)",
+      "summary": "Half step (1 semitone) as smallest 12-TET distance, including natural E-F and B-C."
+    },
+    {
+      "id": "con-whole-step",
+      "lesson_id": "les-foundations-steps",
+      "title": "Whole Step (2 Semitones)",
+      "summary": "Whole step (2 semitones / 2 half steps)."
+    },
+    {
+      "id": "con-interval-size-quality",
+      "lesson_id": "les-foundations-intervals",
+      "title": "Interval Size & Quality",
+      "summary": "Generic interval number vs specific semitone quality (m3, M3, P4, P5, TT, m6, M6, m7, M7)."
+    },
+    {
+      "id": "con-consonance-dissonance",
+      "lesson_id": "les-foundations-intervals",
+      "title": "Consonance, Dissonance & Tritone Tension",
+      "summary": "Stability (P5, P8), color (M3, m3), and maximum tension (TT = 6 semitones)."
+    },
+    {
+      "id": "con-interval-inversion",
+      "lesson_id": "les-foundations-interval-inversion",
+      "title": "Interval Inversion (Rule of 9)",
+      "summary": "Interval inversion rule (size_a + size_b = 9, M <-> m, P <-> P, A <-> d)."
+    },
+    {
+      "id": "con-compound-intervals",
+      "lesson_id": "les-foundations-interval-inversion",
+      "title": "Compound Intervals (9ths, 11ths, 13ths)",
+      "summary": "Octave-plus interval equivalence (2nd <-> 9th, 4th <-> 11th, 6th <-> 13th) and spacing clarity."
+    },
+    {
+      "id": "con-dynamics-contour",
+      "lesson_id": "les-foundations-expression",
+      "title": "Dynamics & Velocity Contour",
+      "summary": "Dynamic levels (pp-ff), crescendo/diminuendo, and velocity control."
+    },
+    {
+      "id": "con-articulation-types",
+      "lesson_id": "les-foundations-expression",
+      "title": "Articulation & Note Envelope",
+      "summary": "Legato, staccato, accent, tenuto, and sustain/release shaping."
+    },
+    {
+      "id": "con-time-signature-anatomy",
+      "lesson_id": "les-rhythm-meter",
+      "title": "Time Signature Anatomy",
+      "summary": "Numerator (beats/groupings per bar) and denominator (beat note value, e.g., 3/4 vs 3/8 vs 6/8)."
+    },
+    {
+      "id": "con-pulse-tempo",
+      "lesson_id": "les-rhythm-meter",
+      "title": "Pulse & Tempo (BPM)",
+      "summary": "Steady pulse (BPM) vs rhythmic surface activity."
+    },
+    {
+      "id": "con-simple-meter",
+      "lesson_id": "les-rhythm-meter",
+      "title": "Simple Meter (2/4, 3/4, 4/4)",
+      "summary": "Duple, triple, and quadruple simple meters where the beat divides in 2."
+    },
+    {
+      "id": "con-compound-meter",
+      "lesson_id": "les-rhythm-meter",
+      "title": "Compound Meter (6/8, 9/8, 12/8)",
+      "summary": "Compound meters where the dotted-quarter beat divides in 3."
+    },
+    {
+      "id": "con-binary-subdivisions",
+      "lesson_id": "les-rhythm-subdivisions",
+      "title": "Binary Subdivisions (1/4 to 1/16)",
+      "summary": "Whole, half, quarter, eighth, and sixteenth-note subdivisions."
+    },
+    {
+      "id": "con-triplets-tuplet",
+      "lesson_id": "les-rhythm-subdivisions",
+      "title": "Triplets & Tuplets",
+      "summary": "Triplets (3:2) and irregular beat divisions."
+    },
+    {
+      "id": "con-rests-ties",
+      "lesson_id": "les-rhythm-subdivisions",
+      "title": "Rests, Ties, Dotted Durations & Anacrusis",
+      "summary": "Metric silence (rests), duration extension across beats/barlines (ties/dots), and pickup measures (anacrusis)."
+    },
+    {
+      "id": "con-syncopation",
+      "lesson_id": "les-rhythm-syncopation",
+      "title": "Syncopation & Anticipation",
+      "summary": "Anticipations and accents on weak beats or off-beat subdivisions."
+    },
+    {
+      "id": "con-swing-feel",
+      "lesson_id": "les-rhythm-syncopation",
+      "title": "Swing Ratio & Groove Feel",
+      "summary": "Unequal eighth-note subdivision ratios (straight 50/50 vs triplet swing 67/33)."
+    },
+    {
+      "id": "con-odd-additive-meter",
+      "lesson_id": "les-rhythm-polyrhythm",
+      "title": "Odd & Additive Meters (5/4, 7/8)",
+      "summary": "Asymmetric meters (5/4, 7/8 as 2+2+3 vs 3+2+2)."
+    },
+    {
+      "id": "con-polyrhythm",
+      "lesson_id": "les-rhythm-polyrhythm",
+      "title": "Polyrhythms (3:2, 4:3)",
+      "summary": "Superimposing conflicting divisions over the same bar/beat (3:2, 4:3, 5:4)."
+    },
+    {
+      "id": "con-polymeter",
+      "lesson_id": "les-rhythm-polyrhythm",
+      "title": "Polymeter & Phase Alignment",
+      "summary": "Independent meters sharing a common pulse (3/4 over 4/4) that phase and realign."
+    },
+    {
+      "id": "con-major-scale-formula",
+      "lesson_id": "les-scales-major-minor",
+      "title": "Major Scale Formula & Tendency Tones",
+      "summary": "Ionian W-W-H-W-W-W-H formula and scale-degree tendencies (7 -> 1, 4 -> 3)."
+    },
+    {
+      "id": "con-natural-minor-formula",
+      "lesson_id": "les-scales-major-minor",
+      "title": "Natural Minor Formula",
+      "summary": "Aeolian W-H-W-W-H-W-W formula (b3, b6, b7)."
+    },
+    {
+      "id": "con-relative-parallel-keys",
+      "lesson_id": "les-scales-major-minor",
+      "title": "Relative & Parallel Key Relationships",
+      "summary": "Relative (C major / A minor) vs parallel (C major / C minor) relationships."
+    },
+    {
+      "id": "con-circle-of-fifths",
+      "lesson_id": "les-scales-circle-of-fifths",
+      "title": "The Circle of Fifths & Key Distance",
+      "summary": "Fifth/fourth key map governing sharp/flat accumulation, closely related keys, and fifth-based harmonic motion."
+    },
+    {
+      "id": "con-harmonic-minor",
+      "lesson_id": "les-scales-minor-variants",
+      "title": "Harmonic Minor (#7 Leading Tone)",
+      "summary": "Raised 7th (#7) creating a leading tone and an augmented 2nd (b6-#7) in minor keys."
+    },
+    {
+      "id": "con-melodic-minor",
+      "lesson_id": "les-scales-minor-variants",
+      "title": "Melodic Minor (#6, #7)",
+      "summary": "Raised 6th and 7th (#6, #7) smoothing the ascending minor line (and jazz minor)."
+    },
+    {
+      "id": "con-modal-brightness-spectrum",
+      "lesson_id": "les-scales-modes",
+      "title": "Modal Brightness Spectrum",
+      "summary": "Ordering modes from brightest to darkest (Lydian -> Ionian -> Mixolydian -> Dorian -> Aeolian -> Phrygian -> Locrian)."
+    },
+    {
+      "id": "con-characteristic-modal-tones",
+      "lesson_id": "les-scales-modes",
+      "title": "Characteristic Modal Color Tones",
+      "summary": "Defining color degrees (#4 Lydian, b7 Mixolydian, natural 6 Dorian, b2 Phrygian, b5 Locrian)."
+    },
+    {
+      "id": "con-pentatonic-scales",
+      "lesson_id": "les-scales-pentatonic-symmetric",
+      "title": "Major & Minor Pentatonic Scales",
+      "summary": "Major (1-2-3-5-6) and Minor (1-b3-4-5-b7) pentatonics and avoidance of half-step clashes."
+    },
+    {
+      "id": "con-blues-scale",
+      "lesson_id": "les-scales-pentatonic-symmetric",
+      "title": "Blues Scale (b5 Blue Note)",
+      "summary": "Minor pentatonic + #4/b5 blue note."
+    },
+    {
+      "id": "con-symmetric-scales",
+      "lesson_id": "les-scales-symmetric",
+      "title": "Whole-Tone & Diminished Symmetric Scales",
+      "summary": "Whole-tone (W-W-W-W-W-W) and diminished octatonic (H-W / W-H) symmetry."
+    },
+    {
+      "id": "con-melodic-contour",
+      "lesson_id": "les-scales-melodic-craft",
+      "title": "Melodic Contour & Leap Recovery",
+      "summary": "Conjunct (stepwise) vs disjunct (leap) motion, climax placement, and leap recovery."
+    },
+    {
+      "id": "con-non-chord-tones",
+      "lesson_id": "les-scales-melodic-craft",
+      "title": "Non-Chord Tones & Suspensions",
+      "summary": "Passing tones, neighbor tones, suspensions (4-3), appoggiaturas, and anticipations."
+    },
+    {
+      "id": "con-motion-types",
+      "lesson_id": "les-scales-counterpoint",
+      "title": "Contrary, Oblique, Similar & Parallel Motion",
+      "summary": "Contrary, oblique, similar, and parallel motion between two lines."
+    },
+    {
+      "id": "con-species-counterpoint",
+      "lesson_id": "les-scales-counterpoint",
+      "title": "Species Counterpoint & Voice Independence",
+      "summary": "1st species (1:1 consonance, avoiding parallel 5ths/8ves) and 2nd/4th species (passing & suspended dissonance)."
+    },
+    {
+      "id": "con-triad-qualities",
+      "lesson_id": "les-harmony-triads",
+      "title": "Triad Qualities (Maj, Min, Dim, Aug)",
+      "summary": "Stacked-third formulas for Major (4+3), Minor (3+4), Diminished (3+3), and Augmented (4+4)."
+    },
+    {
+      "id": "con-suspended-chords",
+      "lesson_id": "les-harmony-triads",
+      "title": "Suspended Chords (sus2, sus4)",
+      "summary": "sus2 and sus4 replacing the 3rd to remove major/minor polarity."
+    },
+    {
+      "id": "con-seventh-qualities",
+      "lesson_id": "les-harmony-sevenths",
+      "title": "Seventh Chord Qualities",
+      "summary": "Adding major or minor 7ths (maj7, 7, m7, m7b5, dim7)."
+    },
+    {
+      "id": "con-dominant-tritone",
+      "lesson_id": "les-harmony-sevenths",
+      "title": "Dominant 3-7 Tritone Resolution",
+      "summary": "The 3-b7 tritone inside dominant 7th chords driving resolution."
+    },
+    {
+      "id": "con-chord-inversions",
+      "lesson_id": "les-harmony-inversions",
+      "title": "Chord Inversions (1st, 2nd, 3rd)",
+      "summary": "Root position, 1st inversion (6 / /3rd), 2nd inversion (6/4 / /5th), and 3rd inversion (7th in bass)."
+    },
+    {
+      "id": "con-slash-chord-notation",
+      "lesson_id": "les-harmony-inversions",
+      "title": "Inversional Slash Chords & Stepwise Bass Lines",
+      "summary": "Inversional slash chords (C/E, G/B) for stepwise bass lines (distinct from hybrid polychord slash chords like F/G)."
+    },
+    {
+      "id": "con-chord-extensions",
+      "lesson_id": "les-harmony-extensions",
+      "title": "9th, 11th & 13th Extensions",
+      "summary": "Compound intervals (9, 11, 13), add9 vs 9, and shell voicings (3 + 7 + color)."
+    },
+    {
+      "id": "con-avoid-notes",
+      "lesson_id": "les-harmony-extensions",
+      "title": "Avoid Notes & #11 Adjustments",
+      "summary": "Why natural 11 clashes against a M3 (#11 Lydian fix)."
+    },
+    {
+      "id": "con-quartal-harmony",
+      "lesson_id": "les-harmony-quartal",
+      "title": "Quartal Harmony & Voicings",
+      "summary": "Chords stacked in 4ths (C-F-Bb-Eb-G, So What voicing) vs tertian stacks."
+    },
+    {
+      "id": "con-altered-dominants",
+      "lesson_id": "les-harmony-altered-quartal",
+      "title": "Altered Dominants (b9, #9, #11, b13)",
+      "summary": "Altered extensions derived from the altered scale (7th mode of melodic minor)."
+    },
+    {
+      "id": "con-polychords",
+      "lesson_id": "les-harmony-altered-quartal",
+      "title": "Polychords & Upper Structures",
+      "summary": "Superimposing two distinct triads and hybrid slash voicings (e.g., D/C7 = C13#11, F/G = G11sus4)."
+    },
+    {
+      "id": "con-diatonic-chords",
+      "lesson_id": "les-harmony-cadences",
+      "title": "Diatonic Harmonization & Roman Numerals",
+      "summary": "Harmonizing major scales into Roman numerals (I-ii-iii-IV-V-vi-vii°)."
+    },
+    {
+      "id": "con-harmonic-function",
+      "lesson_id": "les-harmony-cadences",
+      "title": "Tonic, Predominant & Dominant Functions",
+      "summary": "Tonic (I, iii, vi), Predominant (ii, IV), and Dominant (V, vii°) roles."
+    },
+    {
+      "id": "con-cadence-types",
+      "lesson_id": "les-harmony-cadences",
+      "title": "Cadences (Authentic, Plagal, Half, Deceptive)",
+      "summary": "Authentic (V-I), Plagal (IV-I), Half (-> V), and Deceptive (V-vi) cadences."
+    },
+    {
+      "id": "con-minor-key-harmony",
+      "lesson_id": "les-harmony-minor-key",
+      "title": "Minor-Key Diatonic Harmony & iiø7-V7-i",
+      "summary": "Harmonizing natural/harmonic minor (i-ii°-III-iv-v/V-VI-VII/vii°) and minor iiø7-V7(b9)-i cadences."
+    },
+    {
+      "id": "con-harmonic-sequences-turnarounds",
+      "lesson_id": "les-harmony-sequences",
+      "title": "Harmonic Sequences & Turnarounds (I-vi-ii-V)",
+      "summary": "Circle-of-fifths sequences, descending-third patterns, and turnaround loops."
+    },
+    {
+      "id": "con-secondary-dominants",
+      "lesson_id": "les-harmony-secondary-dominants",
+      "title": "Secondary Dominants (V7/x)",
+      "summary": "Borrowing V7/x (V7/ii, V7/V, V7/vi) to temporarily tonicize any diatonic chord."
+    },
+    {
+      "id": "con-secondary-ii-v",
+      "lesson_id": "les-harmony-secondary-dominants",
+      "title": "Secondary ii-V Tonicizations",
+      "summary": "Pairing a related ii before a secondary dominant (iiø7-V7/vi)."
+    },
+    {
+      "id": "con-modal-interchange",
+      "lesson_id": "les-harmony-interchange-tritone",
+      "title": "Modal Interchange (Borrowed Chords)",
+      "summary": "Borrowing chords from parallel modes (bVI, bVII, iv, bIIImaj7 from Aeolian; bII Neapolitan from Phrygian)."
+    },
+    {
+      "id": "con-tritone-substitution",
+      "lesson_id": "les-harmony-interchange-tritone",
+      "title": "Tritone Substitution (bII7 for V7)",
+      "summary": "Replacing V7 with bII7 (G7 <-> Db7) because both share the exact same 3-7 tritone (B-F / Cb-F)."
+    },
+    {
+      "id": "con-pivot-chord-modulation",
+      "lesson_id": "les-harmony-modulation",
+      "title": "Pivot-Chord Modulation",
+      "summary": "Diatonic common-chord modulation (C: vi = G: ii -> V7 -> I)."
+    },
+    {
+      "id": "con-chromatic-direct-modulation",
+      "lesson_id": "les-harmony-modulation",
+      "title": "Direct, Common-Tone & Chromatic Modulation",
+      "summary": "Direct/truck-driver shifts, chromatic voice-leading modulation, and common-tone (including dim7) modulation."
+    },
+    {
+      "id": "con-tonal-anchor",
+      "lesson_id": "les-ear-solfege",
+      "title": "Tonal Center Anchoring",
+      "summary": "Establishing tonic drone reference (Do / 1) before judging pitch function."
+    },
+    {
+      "id": "con-movable-do-tendency",
+      "lesson_id": "les-ear-solfege",
+      "title": "Scale-Degree Tendency Hearing",
+      "summary": "Hearing active scale degrees (4 -> 3, 7 -> 1, 6 -> 5) relative to a key center."
+    },
+    {
+      "id": "con-harmonic-vs-melodic-ear",
+      "lesson_id": "les-ear-intervals-chords",
+      "title": "Blind Harmonic vs Melodic Interval Hearing",
+      "summary": "Context-free blind recognition of ascending, descending, and simultaneous intervals."
+    },
+    {
+      "id": "con-chord-color-ear",
+      "lesson_id": "les-ear-intervals-chords",
+      "title": "Blind Mixed Chord Quality Hearing",
+      "summary": "Context-free discrimination of triads, 7ths, and extensions by guide-tone friction alone."
+    },
+    {
+      "id": "con-chunked-dictation",
+      "lesson_id": "les-ear-melodic-dictation",
+      "title": "Melodic & Rhythmic Dictation",
+      "summary": "Capturing rhythm first, contour second, and exact scale degrees third."
+    },
+    {
+      "id": "con-bass-root-hearing",
+      "lesson_id": "les-ear-melodic-dictation",
+      "title": "Polyphonic Bass & Inversion Isolation",
+      "summary": "Extracting the lowest voice in a multi-part texture by ear to transcribe bass lines and inversions."
+    },
+    {
+      "id": "con-staff-clefs",
+      "lesson_id": "les-notation-clefs",
+      "title": "Treble, Bass & Grand Staff",
+      "summary": "Treble (G4), Bass (F3), Middle C (C4) ledger-line bridge, and Grand Staff alignment."
+    },
+    {
+      "id": "con-key-signatures-accidentals",
+      "lesson_id": "les-notation-clefs",
+      "title": "Key Signatures & Accidentals",
+      "summary": "Order of sharps (F C G D A E B) and flats (B E A D G C F), plus barline accidental persistence."
+    },
+    {
+      "id": "con-lead-sheet-conventions",
+      "lesson_id": "les-notation-charts",
+      "title": "Lead Sheets & Chord Symbol Standards",
+      "summary": "Standardizing maj7, m7, m7b5, dim7, extensions, and slash-bass notation."
+    },
+    {
+      "id": "con-rhythmic-notation-reading",
+      "lesson_id": "les-notation-charts",
+      "title": "Beam Groupings & Form Roadmaps",
+      "summary": "Reading beam groupings, dotted rhythms, syncopated ties, and repeat/coda roadmaps (D.S. al Coda)."
+    },
+    {
+      "id": "con-motif-phrase",
+      "lesson_id": "les-structure-phrases",
+      "title": "Motifs, Periods & Sentences",
+      "summary": "Motif, sub-phrase, antecedent/consequent periods (half -> authentic cadence), and sentence structure (1+1+2)."
+    },
+    {
+      "id": "con-harmonic-rhythm",
+      "lesson_id": "les-structure-phrases",
+      "title": "Harmonic Rhythm",
+      "summary": "Rate of chord change and how accelerating harmonic rhythm drives cadences."
+    },
+    {
+      "id": "con-popular-song-forms",
+      "lesson_id": "les-structure-song-forms",
+      "title": "Popular Song Forms (Verse-Chorus, AABA, Blues)",
+      "summary": "Verse-Chorus, Pre-Chorus lift, Bridge contrast, AABA (32-bar), and 12-Bar Blues."
+    },
+    {
+      "id": "con-rondo-sonata-overview",
+      "lesson_id": "les-structure-song-forms",
+      "title": "Binary, Ternary, Rondo & Sonata Forms",
+      "summary": "Contrast & return principles (Binary AB, Ternary ABA, Rondo ABACA, and Exposition-Development-Recapitulation)."
+    },
+    {
+      "id": "con-register-orchestration",
+      "lesson_id": "les-composition-texture",
+      "title": "Register Separation & Low-Interval Limits",
+      "summary": "Low-interval limits (avoiding muddy 3rds below C3), bass/pad/melody frequency separation."
+    },
+    {
+      "id": "con-guide-tone-lines",
+      "lesson_id": "les-composition-texture",
+      "title": "Guide-Tone Voice Leading (3rds & 7ths)",
+      "summary": "Threading 3rds and 7ths smoothly across chord changes in Progression Studio."
+    },
+    {
+      "id": "con-chord-tone-improv",
+      "lesson_id": "les-composition-improvisation",
+      "title": "Chord-Tone Targeting & Voice-Led Soloing",
+      "summary": "Hitting chord 3rds and 7ths on structural beats and connecting them with scale/chromatic passing tones."
+    },
+    {
+      "id": "con-melody-reharmonisation",
+      "lesson_id": "les-composition-reharm",
+      "title": "Melody Reharmonisation Techniques",
+      "summary": "Keeping a fixed melody while swapping underlying chords via common tones, relative subs, secondary dominants, modal interchange, and tritone subs."
+    },
+    {
+      "id": "con-pedal-point-ostinato",
+      "lesson_id": "les-composition-reharm",
+      "title": "Pedal Point & Harmonic Ostinato",
+      "summary": "Using tonic or dominant pedal tones beneath shifting upper harmonies."
+    },
+    {
+      "id": "con-end-to-end-composition",
+      "lesson_id": "les-composition-capstone",
+      "title": "End-to-End Multi-Section Composition",
+      "summary": "Integrating form, rhythmic groove, harmonic arc, modulation/bridge contrast, and counter-melody into a cohesive piece."
+    }
+  ],
+  "prerequisites": [
+    {
+      "concept_id": "con-half-step",
+      "prerequisite_concept_id": "con-octave-equivalence"
+    },
+    {
+      "concept_id": "con-half-step",
+      "prerequisite_concept_id": "con-enharmonic-spelling"
+    },
+    {
+      "concept_id": "con-whole-step",
+      "prerequisite_concept_id": "con-half-step"
+    },
+    {
+      "concept_id": "con-interval-size-quality",
+      "prerequisite_concept_id": "con-half-step"
+    },
+    {
+      "concept_id": "con-interval-size-quality",
+      "prerequisite_concept_id": "con-whole-step"
+    },
+    {
+      "concept_id": "con-consonance-dissonance",
+      "prerequisite_concept_id": "con-interval-size-quality"
+    },
+    {
+      "concept_id": "con-interval-inversion",
+      "prerequisite_concept_id": "con-interval-size-quality"
+    },
+    {
+      "concept_id": "con-compound-intervals",
+      "prerequisite_concept_id": "con-interval-size-quality"
+    },
+    {
+      "concept_id": "con-compound-intervals",
+      "prerequisite_concept_id": "con-octave-equivalence"
+    },
+    {
+      "concept_id": "con-dynamics-contour",
+      "prerequisite_concept_id": "con-pitch-frequency"
+    },
+    {
+      "concept_id": "con-articulation-types",
+      "prerequisite_concept_id": "con-pitch-frequency"
+    },
+    {
+      "concept_id": "con-time-signature-anatomy",
+      "prerequisite_concept_id": "con-pulse-tempo"
+    },
+    {
+      "concept_id": "con-simple-meter",
+      "prerequisite_concept_id": "con-time-signature-anatomy"
+    },
+    {
+      "concept_id": "con-compound-meter",
+      "prerequisite_concept_id": "con-time-signature-anatomy"
+    },
+    {
+      "concept_id": "con-binary-subdivisions",
+      "prerequisite_concept_id": "con-simple-meter"
+    },
+    {
+      "concept_id": "con-triplets-tuplet",
+      "prerequisite_concept_id": "con-simple-meter"
+    },
+    {
+      "concept_id": "con-rests-ties",
+      "prerequisite_concept_id": "con-binary-subdivisions"
+    },
+    {
+      "concept_id": "con-syncopation",
+      "prerequisite_concept_id": "con-binary-subdivisions"
+    },
+    {
+      "concept_id": "con-syncopation",
+      "prerequisite_concept_id": "con-rests-ties"
+    },
+    {
+      "concept_id": "con-swing-feel",
+      "prerequisite_concept_id": "con-triplets-tuplet"
+    },
+    {
+      "concept_id": "con-odd-additive-meter",
+      "prerequisite_concept_id": "con-compound-meter"
+    },
+    {
+      "concept_id": "con-odd-additive-meter",
+      "prerequisite_concept_id": "con-syncopation"
+    },
+    {
+      "concept_id": "con-polyrhythm",
+      "prerequisite_concept_id": "con-triplets-tuplet"
+    },
+    {
+      "concept_id": "con-polyrhythm",
+      "prerequisite_concept_id": "con-binary-subdivisions"
+    },
+    {
+      "concept_id": "con-polymeter",
+      "prerequisite_concept_id": "con-syncopation"
+    },
+    {
+      "concept_id": "con-polymeter",
+      "prerequisite_concept_id": "con-simple-meter"
+    },
+    {
+      "concept_id": "con-polymeter",
+      "prerequisite_concept_id": "con-compound-meter"
+    },
+    {
+      "concept_id": "con-major-scale-formula",
+      "prerequisite_concept_id": "con-whole-step"
+    },
+    {
+      "concept_id": "con-natural-minor-formula",
+      "prerequisite_concept_id": "con-whole-step"
+    },
+    {
+      "concept_id": "con-relative-parallel-keys",
+      "prerequisite_concept_id": "con-major-scale-formula"
+    },
+    {
+      "concept_id": "con-relative-parallel-keys",
+      "prerequisite_concept_id": "con-natural-minor-formula"
+    },
+    {
+      "concept_id": "con-circle-of-fifths",
+      "prerequisite_concept_id": "con-relative-parallel-keys"
+    },
+    {
+      "concept_id": "con-circle-of-fifths",
+      "prerequisite_concept_id": "con-interval-size-quality"
+    },
+    {
+      "concept_id": "con-harmonic-minor",
+      "prerequisite_concept_id": "con-natural-minor-formula"
+    },
+    {
+      "concept_id": "con-melodic-minor",
+      "prerequisite_concept_id": "con-harmonic-minor"
+    },
+    {
+      "concept_id": "con-modal-brightness-spectrum",
+      "prerequisite_concept_id": "con-major-scale-formula"
+    },
+    {
+      "concept_id": "con-characteristic-modal-tones",
+      "prerequisite_concept_id": "con-modal-brightness-spectrum"
+    },
+    {
+      "concept_id": "con-pentatonic-scales",
+      "prerequisite_concept_id": "con-major-scale-formula"
+    },
+    {
+      "concept_id": "con-blues-scale",
+      "prerequisite_concept_id": "con-pentatonic-scales"
+    },
+    {
+      "concept_id": "con-symmetric-scales",
+      "prerequisite_concept_id": "con-interval-size-quality"
+    },
+    {
+      "concept_id": "con-symmetric-scales",
+      "prerequisite_concept_id": "con-dominant-tritone"
+    },
+    {
+      "concept_id": "con-melodic-contour",
+      "prerequisite_concept_id": "con-major-scale-formula"
+    },
+    {
+      "concept_id": "con-non-chord-tones",
+      "prerequisite_concept_id": "con-melodic-contour"
+    },
+    {
+      "concept_id": "con-non-chord-tones",
+      "prerequisite_concept_id": "con-triad-qualities"
+    },
+    {
+      "concept_id": "con-motion-types",
+      "prerequisite_concept_id": "con-melodic-contour"
+    },
+    {
+      "concept_id": "con-motion-types",
+      "prerequisite_concept_id": "con-interval-size-quality"
+    },
+    {
+      "concept_id": "con-species-counterpoint",
+      "prerequisite_concept_id": "con-motion-types"
+    },
+    {
+      "concept_id": "con-species-counterpoint",
+      "prerequisite_concept_id": "con-consonance-dissonance"
+    },
+    {
+      "concept_id": "con-species-counterpoint",
+      "prerequisite_concept_id": "con-non-chord-tones"
+    },
+    {
+      "concept_id": "con-triad-qualities",
+      "prerequisite_concept_id": "con-interval-size-quality"
+    },
+    {
+      "concept_id": "con-suspended-chords",
+      "prerequisite_concept_id": "con-triad-qualities"
+    },
+    {
+      "concept_id": "con-seventh-qualities",
+      "prerequisite_concept_id": "con-triad-qualities"
+    },
+    {
+      "concept_id": "con-dominant-tritone",
+      "prerequisite_concept_id": "con-seventh-qualities"
+    },
+    {
+      "concept_id": "con-dominant-tritone",
+      "prerequisite_concept_id": "con-consonance-dissonance"
+    },
+    {
+      "concept_id": "con-chord-inversions",
+      "prerequisite_concept_id": "con-triad-qualities"
+    },
+    {
+      "concept_id": "con-slash-chord-notation",
+      "prerequisite_concept_id": "con-chord-inversions"
+    },
+    {
+      "concept_id": "con-chord-extensions",
+      "prerequisite_concept_id": "con-seventh-qualities"
+    },
+    {
+      "concept_id": "con-chord-extensions",
+      "prerequisite_concept_id": "con-major-scale-formula"
+    },
+    {
+      "concept_id": "con-chord-extensions",
+      "prerequisite_concept_id": "con-compound-intervals"
+    },
+    {
+      "concept_id": "con-avoid-notes",
+      "prerequisite_concept_id": "con-chord-extensions"
+    },
+    {
+      "concept_id": "con-avoid-notes",
+      "prerequisite_concept_id": "con-half-step"
+    },
+    {
+      "concept_id": "con-avoid-notes",
+      "prerequisite_concept_id": "con-consonance-dissonance"
+    },
+    {
+      "concept_id": "con-quartal-harmony",
+      "prerequisite_concept_id": "con-interval-size-quality"
+    },
+    {
+      "concept_id": "con-quartal-harmony",
+      "prerequisite_concept_id": "con-modal-brightness-spectrum"
+    },
+    {
+      "concept_id": "con-altered-dominants",
+      "prerequisite_concept_id": "con-chord-extensions"
+    },
+    {
+      "concept_id": "con-altered-dominants",
+      "prerequisite_concept_id": "con-melodic-minor"
+    },
+    {
+      "concept_id": "con-polychords",
+      "prerequisite_concept_id": "con-altered-dominants"
+    },
+    {
+      "concept_id": "con-diatonic-chords",
+      "prerequisite_concept_id": "con-major-scale-formula"
+    },
+    {
+      "concept_id": "con-diatonic-chords",
+      "prerequisite_concept_id": "con-seventh-qualities"
+    },
+    {
+      "concept_id": "con-harmonic-function",
+      "prerequisite_concept_id": "con-diatonic-chords"
+    },
+    {
+      "concept_id": "con-cadence-types",
+      "prerequisite_concept_id": "con-harmonic-function"
+    },
+    {
+      "concept_id": "con-minor-key-harmony",
+      "prerequisite_concept_id": "con-harmonic-minor"
+    },
+    {
+      "concept_id": "con-minor-key-harmony",
+      "prerequisite_concept_id": "con-diatonic-chords"
+    },
+    {
+      "concept_id": "con-minor-key-harmony",
+      "prerequisite_concept_id": "con-cadence-types"
+    },
+    {
+      "concept_id": "con-harmonic-sequences-turnarounds",
+      "prerequisite_concept_id": "con-cadence-types"
+    },
+    {
+      "concept_id": "con-harmonic-sequences-turnarounds",
+      "prerequisite_concept_id": "con-circle-of-fifths"
+    },
+    {
+      "concept_id": "con-secondary-dominants",
+      "prerequisite_concept_id": "con-harmonic-function"
+    },
+    {
+      "concept_id": "con-secondary-dominants",
+      "prerequisite_concept_id": "con-dominant-tritone"
+    },
+    {
+      "concept_id": "con-secondary-dominants",
+      "prerequisite_concept_id": "con-harmonic-sequences-turnarounds"
+    },
+    {
+      "concept_id": "con-secondary-ii-v",
+      "prerequisite_concept_id": "con-secondary-dominants"
+    },
+    {
+      "concept_id": "con-modal-interchange",
+      "prerequisite_concept_id": "con-relative-parallel-keys"
+    },
+    {
+      "concept_id": "con-modal-interchange",
+      "prerequisite_concept_id": "con-characteristic-modal-tones"
+    },
+    {
+      "concept_id": "con-tritone-substitution",
+      "prerequisite_concept_id": "con-dominant-tritone"
+    },
+    {
+      "concept_id": "con-tritone-substitution",
+      "prerequisite_concept_id": "con-secondary-dominants"
+    },
+    {
+      "concept_id": "con-pivot-chord-modulation",
+      "prerequisite_concept_id": "con-diatonic-chords"
+    },
+    {
+      "concept_id": "con-pivot-chord-modulation",
+      "prerequisite_concept_id": "con-circle-of-fifths"
+    },
+    {
+      "concept_id": "con-pivot-chord-modulation",
+      "prerequisite_concept_id": "con-secondary-dominants"
+    },
+    {
+      "concept_id": "con-chromatic-direct-modulation",
+      "prerequisite_concept_id": "con-diatonic-chords"
+    },
+    {
+      "concept_id": "con-chromatic-direct-modulation",
+      "prerequisite_concept_id": "con-pivot-chord-modulation"
+    },
+    {
+      "concept_id": "con-chromatic-direct-modulation",
+      "prerequisite_concept_id": "con-modal-interchange"
+    },
+    {
+      "concept_id": "con-tonal-anchor",
+      "prerequisite_concept_id": "con-major-scale-formula"
+    },
+    {
+      "concept_id": "con-movable-do-tendency",
+      "prerequisite_concept_id": "con-tonal-anchor"
+    },
+    {
+      "concept_id": "con-harmonic-vs-melodic-ear",
+      "prerequisite_concept_id": "con-interval-size-quality"
+    },
+    {
+      "concept_id": "con-chord-color-ear",
+      "prerequisite_concept_id": "con-seventh-qualities"
+    },
+    {
+      "concept_id": "con-chunked-dictation",
+      "prerequisite_concept_id": "con-movable-do-tendency"
+    },
+    {
+      "concept_id": "con-chunked-dictation",
+      "prerequisite_concept_id": "con-binary-subdivisions"
+    },
+    {
+      "concept_id": "con-bass-root-hearing",
+      "prerequisite_concept_id": "con-chord-inversions"
+    },
+    {
+      "concept_id": "con-staff-clefs",
+      "prerequisite_concept_id": "con-octave-equivalence"
+    },
+    {
+      "concept_id": "con-key-signatures-accidentals",
+      "prerequisite_concept_id": "con-staff-clefs"
+    },
+    {
+      "concept_id": "con-key-signatures-accidentals",
+      "prerequisite_concept_id": "con-circle-of-fifths"
+    },
+    {
+      "concept_id": "con-lead-sheet-conventions",
+      "prerequisite_concept_id": "con-staff-clefs"
+    },
+    {
+      "concept_id": "con-lead-sheet-conventions",
+      "prerequisite_concept_id": "con-seventh-qualities"
+    },
+    {
+      "concept_id": "con-lead-sheet-conventions",
+      "prerequisite_concept_id": "con-slash-chord-notation"
+    },
+    {
+      "concept_id": "con-lead-sheet-conventions",
+      "prerequisite_concept_id": "con-chord-extensions"
+    },
+    {
+      "concept_id": "con-rhythmic-notation-reading",
+      "prerequisite_concept_id": "con-rests-ties"
+    },
+    {
+      "concept_id": "con-motif-phrase",
+      "prerequisite_concept_id": "con-cadence-types"
+    },
+    {
+      "concept_id": "con-harmonic-rhythm",
+      "prerequisite_concept_id": "con-cadence-types"
+    },
+    {
+      "concept_id": "con-popular-song-forms",
+      "prerequisite_concept_id": "con-motif-phrase"
+    },
+    {
+      "concept_id": "con-rondo-sonata-overview",
+      "prerequisite_concept_id": "con-motif-phrase"
+    },
+    {
+      "concept_id": "con-register-orchestration",
+      "prerequisite_concept_id": "con-octave-equivalence"
+    },
+    {
+      "concept_id": "con-register-orchestration",
+      "prerequisite_concept_id": "con-interval-size-quality"
+    },
+    {
+      "concept_id": "con-register-orchestration",
+      "prerequisite_concept_id": "con-chord-inversions"
+    },
+    {
+      "concept_id": "con-guide-tone-lines",
+      "prerequisite_concept_id": "con-diatonic-chords"
+    },
+    {
+      "concept_id": "con-guide-tone-lines",
+      "prerequisite_concept_id": "con-chord-inversions"
+    },
+    {
+      "concept_id": "con-guide-tone-lines",
+      "prerequisite_concept_id": "con-dominant-tritone"
+    },
+    {
+      "concept_id": "con-chord-tone-improv",
+      "prerequisite_concept_id": "con-guide-tone-lines"
+    },
+    {
+      "concept_id": "con-chord-tone-improv",
+      "prerequisite_concept_id": "con-pentatonic-scales"
+    },
+    {
+      "concept_id": "con-chord-tone-improv",
+      "prerequisite_concept_id": "con-non-chord-tones"
+    },
+    {
+      "concept_id": "con-melody-reharmonisation",
+      "prerequisite_concept_id": "con-modal-interchange"
+    },
+    {
+      "concept_id": "con-melody-reharmonisation",
+      "prerequisite_concept_id": "con-tritone-substitution"
+    },
+    {
+      "concept_id": "con-pedal-point-ostinato",
+      "prerequisite_concept_id": "con-harmonic-function"
+    },
+    {
+      "concept_id": "con-end-to-end-composition",
+      "prerequisite_concept_id": "con-popular-song-forms"
+    },
+    {
+      "concept_id": "con-end-to-end-composition",
+      "prerequisite_concept_id": "con-melody-reharmonisation"
+    },
+    {
+      "concept_id": "con-end-to-end-composition",
+      "prerequisite_concept_id": "con-pivot-chord-modulation"
+    },
+    {
+      "concept_id": "con-end-to-end-composition",
+      "prerequisite_concept_id": "con-syncopation"
+    },
+    {
+      "concept_id": "con-end-to-end-composition",
+      "prerequisite_concept_id": "con-register-orchestration"
+    }
+  ],
+  "learning_objectives": [
+    {
+      "objective_id": "obj-les-foundations-pitch-map-1",
+      "lesson_id": "les-foundations-pitch-map",
+      "objective_order": 1,
+      "learning_objective": "Locate any pitch class across multiple octaves on the keyboard."
+    },
+    {
+      "objective_id": "obj-les-foundations-pitch-map-2",
+      "lesson_id": "les-foundations-pitch-map",
+      "objective_order": 2,
+      "learning_objective": "Distinguish pitch class from specific MIDI octave (C4 vs C5)."
+    },
+    {
+      "objective_id": "obj-les-foundations-steps-1",
+      "lesson_id": "les-foundations-steps",
+      "objective_order": 1,
+      "learning_objective": "Distinguish 1-semitone vs 2-semitone steps by sight and ear."
+    },
+    {
+      "objective_id": "obj-les-foundations-intervals-1",
+      "lesson_id": "les-foundations-intervals",
+      "objective_order": 1,
+      "learning_objective": "Hear and build major/minor 3rds, perfect 5ths, and tritones."
+    },
+    {
+      "objective_id": "obj-les-foundations-intervals-2",
+      "lesson_id": "les-foundations-intervals",
+      "objective_order": 2,
+      "learning_objective": "Classify consonance vs tritone tension."
+    },
+    {
+      "objective_id": "obj-les-foundations-interval-inversion-1",
+      "lesson_id": "les-foundations-interval-inversion",
+      "objective_order": 1,
+      "learning_objective": "Invert any simple interval within an octave using the Rule of 9."
+    },
+    {
+      "objective_id": "obj-les-foundations-interval-inversion-2",
+      "lesson_id": "les-foundations-interval-inversion",
+      "objective_order": 2,
+      "learning_objective": "Map compound intervals (9ths, 11ths, 13ths) back to simple equivalents."
+    },
+    {
+      "objective_id": "obj-les-foundations-expression-1",
+      "lesson_id": "les-foundations-expression",
+      "objective_order": 1,
+      "learning_objective": "Hear and apply velocity and note-length contrast to transform a flat line into a musical phrase."
+    },
+    {
+      "objective_id": "obj-les-rhythm-meter-1",
+      "lesson_id": "les-rhythm-meter",
+      "objective_order": 1,
+      "learning_objective": "Decode time signature numerators and denominators (3/4 vs 3/8 vs 6/8)."
+    },
+    {
+      "objective_id": "obj-les-rhythm-meter-2",
+      "lesson_id": "les-rhythm-meter",
+      "objective_order": 2,
+      "learning_objective": "Feel and distinguish simple vs compound meters and maintain steady tempo."
+    },
+    {
+      "objective_id": "obj-les-rhythm-subdivisions-1",
+      "lesson_id": "les-rhythm-subdivisions",
+      "objective_order": 1,
+      "learning_objective": "Read, hear, and place quantized notes, rests, ties, and pickup measures (anacrusis) in a grid."
+    },
+    {
+      "objective_id": "obj-les-rhythm-syncopation-1",
+      "lesson_id": "les-rhythm-syncopation",
+      "objective_order": 1,
+      "learning_objective": "Identify and program off-beat anticipations."
+    },
+    {
+      "objective_id": "obj-les-rhythm-syncopation-2",
+      "lesson_id": "les-rhythm-syncopation",
+      "objective_order": 2,
+      "learning_objective": "Adjust swing percentage by ear."
+    },
+    {
+      "objective_id": "obj-les-rhythm-polyrhythm-1",
+      "lesson_id": "les-rhythm-polyrhythm",
+      "objective_order": 1,
+      "learning_objective": "Separate 2+2+3 vs 3+2+2 groupings in 7/8."
+    },
+    {
+      "objective_id": "obj-les-rhythm-polyrhythm-2",
+      "lesson_id": "les-rhythm-polyrhythm",
+      "objective_order": 2,
+      "learning_objective": "Hear and construct 3:2 and 4:3 polyrhythms and polymetric phasing."
+    },
+    {
+      "objective_id": "obj-les-scales-major-minor-1",
+      "lesson_id": "les-scales-major-minor",
+      "objective_order": 1,
+      "learning_objective": "Construct any major or natural minor scale."
+    },
+    {
+      "objective_id": "obj-les-scales-major-minor-2",
+      "lesson_id": "les-scales-major-minor",
+      "objective_order": 2,
+      "learning_objective": "Hear the emotional shift of b3, b6, b7."
+    },
+    {
+      "objective_id": "obj-les-scales-circle-of-fifths-1",
+      "lesson_id": "les-scales-circle-of-fifths",
+      "objective_order": 1,
+      "learning_objective": "Navigate key signatures clockwise (5ths/sharps) and counter-clockwise (4ths/flats)."
+    },
+    {
+      "objective_id": "obj-les-scales-circle-of-fifths-2",
+      "lesson_id": "les-scales-circle-of-fifths",
+      "objective_order": 2,
+      "learning_objective": "Determine key distance for modulation and fifth-based chord motion."
+    },
+    {
+      "objective_id": "obj-les-scales-minor-variants-1",
+      "lesson_id": "les-scales-minor-variants",
+      "objective_order": 1,
+      "learning_objective": "Explain why minor keys raise the 7th for cadence pull and the 6th for melodic smoothness."
+    },
+    {
+      "objective_id": "obj-les-scales-modes-1",
+      "lesson_id": "les-scales-modes",
+      "objective_order": 1,
+      "learning_objective": "Hear and build modes over a pedal root by altering one characteristic degree at a time."
+    },
+    {
+      "objective_id": "obj-les-scales-pentatonic-symmetric-1",
+      "lesson_id": "les-scales-pentatonic-symmetric",
+      "objective_order": 1,
+      "learning_objective": "Construct major and minor pentatonic scales and locate the blues b5 passing tone."
+    },
+    {
+      "objective_id": "obj-les-scales-symmetric-1",
+      "lesson_id": "les-scales-symmetric",
+      "objective_order": 1,
+      "learning_objective": "Recognize symmetric interval repetition and how it suspends a single tonal center."
+    },
+    {
+      "objective_id": "obj-les-scales-symmetric-2",
+      "lesson_id": "les-scales-symmetric",
+      "objective_order": 2,
+      "learning_objective": "Map half-whole diminished and whole-tone scales to dominant 7th alterations."
+    },
+    {
+      "objective_id": "obj-les-scales-melodic-craft-1",
+      "lesson_id": "les-scales-melodic-craft",
+      "objective_order": 1,
+      "learning_objective": "Label chord tones vs non-chord tones in a melody."
+    },
+    {
+      "objective_id": "obj-les-scales-melodic-craft-2",
+      "lesson_id": "les-scales-melodic-craft",
+      "objective_order": 2,
+      "learning_objective": "Balance melodic leaps with stepwise resolution."
+    },
+    {
+      "objective_id": "obj-les-scales-counterpoint-1",
+      "lesson_id": "les-scales-counterpoint",
+      "objective_order": 1,
+      "learning_objective": "Write a singable counter-melody that maintains rhythmic and directional independence without parallel fifths/octaves."
+    },
+    {
+      "objective_id": "obj-les-harmony-triads-1",
+      "lesson_id": "les-harmony-triads",
+      "objective_order": 1,
+      "learning_objective": "Construct and morph triads by shifting a single voice by 1 semitone."
+    },
+    {
+      "objective_id": "obj-les-harmony-triads-2",
+      "lesson_id": "les-harmony-triads",
+      "objective_order": 2,
+      "learning_objective": "Hear sus4 -> maj resolution."
+    },
+    {
+      "objective_id": "obj-les-harmony-sevenths-1",
+      "lesson_id": "les-harmony-sevenths",
+      "objective_order": 1,
+      "learning_objective": "Distinguish maj7 stability from 7 dominant tension and m7b5 half-diminished color."
+    },
+    {
+      "objective_id": "obj-les-harmony-inversions-1",
+      "lesson_id": "les-harmony-inversions",
+      "objective_order": 1,
+      "learning_objective": "Re-voice progressions using triad and 7th inversions to eliminate large bass leaps and preserve common tones."
+    },
+    {
+      "objective_id": "obj-les-harmony-extensions-1",
+      "lesson_id": "les-harmony-extensions",
+      "objective_order": 1,
+      "learning_objective": "Voice rich 9th, #11, and 13th chords without muddy low-register clusters."
+    },
+    {
+      "objective_id": "obj-les-harmony-quartal-1",
+      "lesson_id": "les-harmony-quartal",
+      "objective_order": 1,
+      "learning_objective": "Stack perfect and augmented 4ths to create open, ambiguous modal voicings."
+    },
+    {
+      "objective_id": "obj-les-harmony-altered-quartal-1",
+      "lesson_id": "les-harmony-altered-quartal",
+      "objective_order": 1,
+      "learning_objective": "Build altered dominant tensions (b9, #9, #11, b13) for minor/major resolutions."
+    },
+    {
+      "objective_id": "obj-les-harmony-altered-quartal-2",
+      "lesson_id": "les-harmony-altered-quartal",
+      "objective_order": 2,
+      "learning_objective": "Interpret hybrid slash chords and upper-structure polychords."
+    },
+    {
+      "objective_id": "obj-les-harmony-cadences-1",
+      "lesson_id": "les-harmony-cadences",
+      "objective_order": 1,
+      "learning_objective": "Analyze major-key progressions with Roman numerals."
+    },
+    {
+      "objective_id": "obj-les-harmony-cadences-2",
+      "lesson_id": "les-harmony-cadences",
+      "objective_order": 2,
+      "learning_objective": "Hear ii-V-I tension-and-release voice leading."
+    },
+    {
+      "objective_id": "obj-les-harmony-minor-key-1",
+      "lesson_id": "les-harmony-minor-key",
+      "objective_order": 1,
+      "learning_objective": "Harmonize natural and harmonic minor scales into Roman numerals (i-ii°-III-iv-v/V-VI-VII/vii°)."
+    },
+    {
+      "objective_id": "obj-les-harmony-minor-key-2",
+      "lesson_id": "les-harmony-minor-key",
+      "objective_order": 2,
+      "learning_objective": "Execute half-diminished to dominant-7th resolution in minor keys."
+    },
+    {
+      "objective_id": "obj-les-harmony-sequences-1",
+      "lesson_id": "les-harmony-sequences",
+      "objective_order": 1,
+      "learning_objective": "Recognize repeating root-motion patterns (descending 5ths, descending 3rds) and turnaround loops."
+    },
+    {
+      "objective_id": "obj-les-harmony-secondary-dominants-1",
+      "lesson_id": "les-harmony-secondary-dominants",
+      "objective_order": 1,
+      "learning_objective": "Hear and insert chromatic V7/x chords to intensify movement toward non-tonic targets."
+    },
+    {
+      "objective_id": "obj-les-harmony-interchange-tritone-1",
+      "lesson_id": "les-harmony-interchange-tritone",
+      "objective_order": 1,
+      "learning_objective": "Use parallel-minor borrowed chords for bittersweet color."
+    },
+    {
+      "objective_id": "obj-les-harmony-interchange-tritone-2",
+      "lesson_id": "les-harmony-interchange-tritone",
+      "objective_order": 2,
+      "learning_objective": "Apply bII7 for chromatic b2 -> 1 bass motion."
+    },
+    {
+      "objective_id": "obj-les-harmony-modulation-1",
+      "lesson_id": "les-harmony-modulation",
+      "objective_order": 1,
+      "learning_objective": "Distinguish brief tonicization from true modulation."
+    },
+    {
+      "objective_id": "obj-les-harmony-modulation-2",
+      "lesson_id": "les-harmony-modulation",
+      "objective_order": 2,
+      "learning_objective": "Execute smooth pivot-chord, common-tone, and chromatic transitions."
+    },
+    {
+      "objective_id": "obj-les-ear-solfege-1",
+      "lesson_id": "les-ear-solfege",
+      "objective_order": 1,
+      "learning_objective": "Identify any diatonic scale degree played over a tonic drone without seeing the keyboard."
+    },
+    {
+      "objective_id": "obj-les-ear-intervals-chords-1",
+      "lesson_id": "les-ear-intervals-chords",
+      "objective_order": 1,
+      "learning_objective": "Recognize all 12 chromatic intervals and core triad/7th/9th qualities in blind, non-visual contexts."
+    },
+    {
+      "objective_id": "obj-les-ear-melodic-dictation-1",
+      "lesson_id": "les-ear-melodic-dictation",
+      "objective_order": 1,
+      "learning_objective": "Transcribe 2-4 bar melodies and bass lines onto the piano roll or staff."
+    },
+    {
+      "objective_id": "obj-les-notation-clefs-1",
+      "lesson_id": "les-notation-clefs",
+      "objective_order": 1,
+      "learning_objective": "Read and place notes fluently across treble and bass clefs."
+    },
+    {
+      "objective_id": "obj-les-notation-clefs-2",
+      "lesson_id": "les-notation-clefs",
+      "objective_order": 2,
+      "learning_objective": "Decode any key signature."
+    },
+    {
+      "objective_id": "obj-les-notation-charts-1",
+      "lesson_id": "les-notation-charts",
+      "objective_order": 1,
+      "learning_objective": "Read a 16-bar lead sheet (melody + chord symbols + roadmaps) and realize chords on the keyboard."
+    },
+    {
+      "objective_id": "obj-les-structure-phrases-1",
+      "lesson_id": "les-structure-phrases",
+      "objective_order": 1,
+      "learning_objective": "Segment a melody into 4-bar/8-bar phrases."
+    },
+    {
+      "objective_id": "obj-les-structure-phrases-2",
+      "lesson_id": "les-structure-phrases",
+      "objective_order": 2,
+      "learning_objective": "Identify period vs sentence construction."
+    },
+    {
+      "objective_id": "obj-les-structure-song-forms-1",
+      "lesson_id": "les-structure-song-forms",
+      "objective_order": 1,
+      "learning_objective": "Map full-song timelines into labeled structural sections."
+    },
+    {
+      "objective_id": "obj-les-structure-song-forms-2",
+      "lesson_id": "les-structure-song-forms",
+      "objective_order": 2,
+      "learning_objective": "Explain how contrast (key, register, density) creates lift."
+    },
+    {
+      "objective_id": "obj-les-composition-texture-1",
+      "lesson_id": "les-composition-texture",
+      "objective_order": 1,
+      "learning_objective": "Arrange a 4-bar progression across bass, inner harmony, and melody without register crowding."
+    },
+    {
+      "objective_id": "obj-les-composition-improvisation-1",
+      "lesson_id": "les-composition-improvisation",
+      "objective_order": 1,
+      "learning_objective": "Connect scales to moving chord changes by targeting guide tones on strong beats and decorating with passing tones."
+    },
+    {
+      "objective_id": "obj-les-composition-reharm-1",
+      "lesson_id": "les-composition-reharm",
+      "objective_order": 1,
+      "learning_objective": "Produce 3 distinct reharmonisations (diatonic, chromatic/jazz, modal) of the same 4-bar melody."
+    },
+    {
+      "objective_id": "obj-les-composition-capstone-1",
+      "lesson_id": "les-composition-capstone",
+      "objective_order": 1,
+      "learning_objective": "Compose and export/play a complete multi-section piece in Progression Studio demonstrating deliberate tension, contrast, and resolution."
+    }
+  ],
+  "exercises": [
+    {
+      "exercise_id": "ex-les-foundations-pitch-map-1",
+      "lesson_id": "les-foundations-pitch-map",
+      "exercise_order": 1,
+      "exercise_idea": "Locate target pitch classes across octaves.",
+      "interactive_demo": "Interactive 2-octave PianoKeyboard showing live frequency (Hz) and MIDI number on key press."
+    },
+    {
+      "exercise_id": "ex-les-foundations-pitch-map-2",
+      "lesson_id": "les-foundations-pitch-map",
+      "exercise_order": 2,
+      "exercise_idea": "Spell black-key pitches upward (#) vs downward (b).",
+      "interactive_demo": "Interactive 2-octave PianoKeyboard showing live frequency (Hz) and MIDI number on key press."
+    },
+    {
+      "exercise_id": "ex-les-foundations-steps-1",
+      "lesson_id": "les-foundations-steps",
+      "exercise_order": 1,
+      "exercise_idea": "Identify half vs whole steps by ear.",
+      "interactive_demo": "Keyboard step-distance highlighter + staff interval playback."
+    },
+    {
+      "exercise_id": "ex-les-foundations-steps-2",
+      "lesson_id": "les-foundations-steps",
+      "exercise_order": 2,
+      "exercise_idea": "Construct half/whole steps above a given root on the piano.",
+      "interactive_demo": "Keyboard step-distance highlighter + staff interval playback."
+    },
+    {
+      "exercise_id": "ex-les-foundations-intervals-1",
+      "lesson_id": "les-foundations-intervals",
+      "exercise_order": 1,
+      "exercise_idea": "Build target intervals from changing roots.",
+      "interactive_demo": "Interval comparison slider (3, 4, 6, 7 semitones) with live staff & piano highlighting."
+    },
+    {
+      "exercise_id": "ex-les-foundations-intervals-2",
+      "lesson_id": "les-foundations-intervals",
+      "exercise_order": 2,
+      "exercise_idea": "Classify consonance vs tritone tension by ear.",
+      "interactive_demo": "Interval comparison slider (3, 4, 6, 7 semitones) with live staff & piano highlighting."
+    },
+    {
+      "exercise_id": "ex-les-foundations-interval-inversion-1",
+      "lesson_id": "les-foundations-interval-inversion",
+      "exercise_order": 1,
+      "exercise_idea": "Invert 6ths/7ths/tritones on the keyboard.",
+      "interactive_demo": "Octave-folding keyboard showing 2nd <-> 9th, 4th <-> 11th, 6th <-> 13th and Rule-of-9 inversions."
+    },
+    {
+      "exercise_id": "ex-les-foundations-interval-inversion-2",
+      "lesson_id": "les-foundations-interval-inversion",
+      "exercise_order": 2,
+      "exercise_idea": "Distinguish close 2nd clusters from open 9th spacing by ear.",
+      "interactive_demo": "Octave-folding keyboard showing 2nd <-> 9th, 4th <-> 11th, 6th <-> 13th and Rule-of-9 inversions."
+    },
+    {
+      "exercise_id": "ex-les-foundations-expression-1",
+      "lesson_id": "les-foundations-expression",
+      "exercise_order": 1,
+      "exercise_idea": "Adjust note durations/velocities in a short 4-bar motif to match a target expression contour.",
+      "interactive_demo": "Side-by-side phrase playback toggling flat velocity vs dynamic/articulated phrasing."
+    },
+    {
+      "exercise_id": "ex-les-rhythm-meter-1",
+      "lesson_id": "les-rhythm-meter",
+      "exercise_order": 1,
+      "exercise_idea": "Tap/click on beat 1 of shifting meters.",
+      "interactive_demo": "Visual pendulum/metronome accenting strong vs weak beats in 4/4, 3/4, 3/8, and 6/8 with numerator/denominator readout."
+    },
+    {
+      "exercise_id": "ex-les-rhythm-meter-2",
+      "lesson_id": "les-rhythm-meter",
+      "exercise_order": 2,
+      "exercise_idea": "Classify played grooves as simple or compound.",
+      "interactive_demo": "Visual pendulum/metronome accenting strong vs weak beats in 4/4, 3/4, 3/8, and 6/8 with numerator/denominator readout."
+    },
+    {
+      "exercise_id": "ex-les-rhythm-subdivisions-1",
+      "lesson_id": "les-rhythm-subdivisions",
+      "exercise_order": 1,
+      "exercise_idea": "Transcribe 1-bar rhythmic patterns and 1-beat pickups onto a 16th-note grid.",
+      "interactive_demo": "Interactive step-grid (linked to Progression Studio grid subdivisions) playing back subdivisions and pickup bars against a click."
+    },
+    {
+      "exercise_id": "ex-les-rhythm-syncopation-1",
+      "lesson_id": "les-rhythm-syncopation",
+      "exercise_order": 1,
+      "exercise_idea": "Shift a straight chord riff onto off-beat anticipations.",
+      "interactive_demo": "Swing-ratio slider (50% -> 67%) over a live 2-bar hi-hat and chord stab groove."
+    },
+    {
+      "exercise_id": "ex-les-rhythm-syncopation-2",
+      "lesson_id": "les-rhythm-syncopation",
+      "exercise_order": 2,
+      "exercise_idea": "Match a target swing feel.",
+      "interactive_demo": "Swing-ratio slider (50% -> 67%) over a live 2-bar hi-hat and chord stab groove."
+    },
+    {
+      "exercise_id": "ex-les-rhythm-polyrhythm-1",
+      "lesson_id": "les-rhythm-polyrhythm",
+      "exercise_order": 1,
+      "exercise_idea": "Build a 3:2 or 4:3 pattern on the grid.",
+      "interactive_demo": "Dual-track circular/grid polyrhythm visualizer (3 vs 4 pulses) with solo/mute toggles."
+    },
+    {
+      "exercise_id": "ex-les-rhythm-polyrhythm-2",
+      "lesson_id": "les-rhythm-polyrhythm",
+      "exercise_order": 2,
+      "exercise_idea": "Identify odd-meter subdivisions by ear.",
+      "interactive_demo": "Dual-track circular/grid polyrhythm visualizer (3 vs 4 pulses) with solo/mute toggles."
+    },
+    {
+      "exercise_id": "ex-les-scales-major-minor-1",
+      "lesson_id": "les-scales-major-minor",
+      "exercise_order": 1,
+      "exercise_idea": "Build major/minor scales from arbitrary roots.",
+      "interactive_demo": "Live degree-toggle keyboard + staff showing parallel Major vs Natural Minor."
+    },
+    {
+      "exercise_id": "ex-les-scales-major-minor-2",
+      "lesson_id": "les-scales-major-minor",
+      "exercise_order": 2,
+      "exercise_idea": "Convert a major melody to parallel minor.",
+      "interactive_demo": "Live degree-toggle keyboard + staff showing parallel Major vs Natural Minor."
+    },
+    {
+      "exercise_id": "ex-les-scales-circle-of-fifths-1",
+      "lesson_id": "les-scales-circle-of-fifths",
+      "exercise_order": 1,
+      "exercise_idea": "Trace I -> IV -> vii -> iii -> vi -> ii -> V -> I around the circle.",
+      "interactive_demo": "Interactive Circle of Fifths wheel highlighting sharp/flat accumulation, relative minors, and adjacent key distance."
+    },
+    {
+      "exercise_id": "ex-les-scales-circle-of-fifths-2",
+      "lesson_id": "les-scales-circle-of-fifths",
+      "exercise_order": 2,
+      "exercise_idea": "Identify the 3 closely related keys around any given major/minor center.",
+      "interactive_demo": "Interactive Circle of Fifths wheel highlighting sharp/flat accumulation, relative minors, and adjacent key distance."
+    },
+    {
+      "exercise_id": "ex-les-scales-minor-variants-1",
+      "lesson_id": "les-scales-minor-variants",
+      "exercise_order": 1,
+      "exercise_idea": "Identify natural vs harmonic vs melodic minor by ear.",
+      "interactive_demo": "Toggle b7 -> natural 7 and b6 -> natural 6 on A minor while hearing a V -> i cadence."
+    },
+    {
+      "exercise_id": "ex-les-scales-minor-variants-2",
+      "lesson_id": "les-scales-minor-variants",
+      "exercise_order": 2,
+      "exercise_idea": "Build each minor form on the keyboard.",
+      "interactive_demo": "Toggle b7 -> natural 7 and b6 -> natural 6 on A minor while hearing a V -> i cadence."
+    },
+    {
+      "exercise_id": "ex-les-scales-modes-1",
+      "lesson_id": "les-scales-modes",
+      "exercise_order": 1,
+      "exercise_idea": "Transform a C natural minor scale into C Dorian or C Phrygian by moving one key.",
+      "interactive_demo": "Drone-pedal modal switcher comparing Dorian (natural 6), Lydian (#4), Mixolydian (b7), and Phrygian (b2)."
+    },
+    {
+      "exercise_id": "ex-les-scales-pentatonic-symmetric-1",
+      "lesson_id": "les-scales-pentatonic-symmetric",
+      "exercise_order": 1,
+      "exercise_idea": "Improvise/place a 2-bar pentatonic melody over a I-IV-V loop.",
+      "interactive_demo": "Keyboard highlight showing tritone-free major/minor pentatonics and the b5 blue note over a I-IV-V loop."
+    },
+    {
+      "exercise_id": "ex-les-scales-symmetric-1",
+      "lesson_id": "les-scales-symmetric",
+      "exercise_order": 1,
+      "exercise_idea": "Build H-W diminished over G7 and hear its b9/#9/#11/13 tensions.",
+      "interactive_demo": "Symmetry visualizer showing whole-tone (W-W-W-W-W-W) and octatonic (H-W / W-H) root transposition."
+    },
+    {
+      "exercise_id": "ex-les-scales-melodic-craft-1",
+      "lesson_id": "les-scales-melodic-craft",
+      "exercise_order": 1,
+      "exercise_idea": "Embellish a 4-note triad skeleton using passing tones and a 4-3 suspension.",
+      "interactive_demo": "Melody overlay highlighting chord tones (solid) vs passing/neighbor/suspension tones (outlined)."
+    },
+    {
+      "exercise_id": "ex-les-scales-counterpoint-1",
+      "lesson_id": "les-scales-counterpoint",
+      "exercise_order": 1,
+      "exercise_idea": "Compose a 4-bar 1st-species or 4th-species counter-line above a cantus firmus.",
+      "interactive_demo": "2-voice piano roll flagging parallel 5ths/8ves vs contrary motion in real time."
+    },
+    {
+      "exercise_id": "ex-les-harmony-triads-1",
+      "lesson_id": "les-harmony-triads",
+      "exercise_order": 1,
+      "exercise_idea": "Build requested triads/sus chords on the piano.",
+      "interactive_demo": "Chord Lab +/-1 semitone voice-morphing keyboard."
+    },
+    {
+      "exercise_id": "ex-les-harmony-triads-2",
+      "lesson_id": "les-harmony-triads",
+      "exercise_order": 2,
+      "exercise_idea": "Identify triad quality by ear.",
+      "interactive_demo": "Chord Lab +/-1 semitone voice-morphing keyboard."
+    },
+    {
+      "exercise_id": "ex-les-harmony-sevenths-1",
+      "lesson_id": "les-harmony-sevenths",
+      "exercise_order": 1,
+      "exercise_idea": "Construct 7th chords on the keyboard.",
+      "interactive_demo": "Compare Cmaj7 (B) vs C7 (Bb) vs Cm7 (Eb, Bb) with guide-tone highlighting."
+    },
+    {
+      "exercise_id": "ex-les-harmony-sevenths-2",
+      "lesson_id": "les-harmony-sevenths",
+      "exercise_order": 2,
+      "exercise_idea": "Resolve the 3-b7 tritone inward/outward.",
+      "interactive_demo": "Compare Cmaj7 (B) vs C7 (Bb) vs Cm7 (Eb, Bb) with guide-tone highlighting."
+    },
+    {
+      "exercise_id": "ex-les-harmony-inversions-1",
+      "lesson_id": "les-harmony-inversions",
+      "exercise_order": 1,
+      "exercise_idea": "Build a C - G/B - Am stepwise bass line on the keyboard.",
+      "interactive_demo": "Bass-rotation toggle keeping upper voices stationary while cycling the lowest note."
+    },
+    {
+      "exercise_id": "ex-les-harmony-extensions-1",
+      "lesson_id": "les-harmony-extensions",
+      "exercise_order": 1,
+      "exercise_idea": "Build Dm9, G13, and Cmaj9#11 voicings on the piano.",
+      "interactive_demo": "Toggle 9, #11, and 13 extensions on a Cmaj7 shell voicing."
+    },
+    {
+      "exercise_id": "ex-les-harmony-quartal-1",
+      "lesson_id": "les-harmony-quartal",
+      "exercise_order": 1,
+      "exercise_idea": "Construct a So What quartal voicing on D and voice-lead it up by step in D Dorian.",
+      "interactive_demo": "Tertian (1-3-5-7) vs Quartal (1-4-b7-b3-5) voicing comparator over modal vamps."
+    },
+    {
+      "exercise_id": "ex-les-harmony-altered-quartal-1",
+      "lesson_id": "les-harmony-altered-quartal",
+      "exercise_order": 1,
+      "exercise_idea": "Voice a G7alt -> Cmaj9 cadence and a D/C7 upper-structure voicing.",
+      "interactive_demo": "Upper-structure triad overlay (e.g., D/C7 = C13#11, Ab/C7 = C7#9b13) with tension/resolution playback."
+    },
+    {
+      "exercise_id": "ex-les-harmony-cadences-1",
+      "lesson_id": "les-harmony-cadences",
+      "exercise_order": 1,
+      "exercise_idea": "Classify cadence types by ear.",
+      "interactive_demo": "Synchronized ii7 - V7 - Imaj7 piano roll showing 7th -> 3rd guide-tone resolution."
+    },
+    {
+      "exercise_id": "ex-les-harmony-cadences-2",
+      "lesson_id": "les-harmony-cadences",
+      "exercise_order": 2,
+      "exercise_idea": "Assemble a ii-V-I in multiple keys.",
+      "interactive_demo": "Synchronized ii7 - V7 - Imaj7 piano roll showing 7th -> 3rd guide-tone resolution."
+    },
+    {
+      "exercise_id": "ex-les-harmony-minor-key-1",
+      "lesson_id": "les-harmony-minor-key",
+      "exercise_order": 1,
+      "exercise_idea": "Build a Dm7b5 - G7b9 - Cm7 cadence in Progression Studio.",
+      "interactive_demo": "Interactive minor-key Roman numeral grid toggling natural minor v7 vs harmonic minor V7 -> i."
+    },
+    {
+      "exercise_id": "ex-les-harmony-sequences-1",
+      "lesson_id": "les-harmony-sequences",
+      "exercise_order": 1,
+      "exercise_idea": "Assemble a 4-bar I-vi-ii-V turnaround with smooth guide tones.",
+      "interactive_demo": "Progression Studio turnaround builder looping I-vi-ii-V and descending-fifths sequences."
+    },
+    {
+      "exercise_id": "ex-les-harmony-secondary-dominants-1",
+      "lesson_id": "les-harmony-secondary-dominants",
+      "exercise_order": 1,
+      "exercise_idea": "Identify the chromatic pitch creating a secondary dominant.",
+      "interactive_demo": "Progression Studio loop toggling I - vi - ii - V vs I - V7/ii - ii - V7/V - V."
+    },
+    {
+      "exercise_id": "ex-les-harmony-secondary-dominants-2",
+      "lesson_id": "les-harmony-secondary-dominants",
+      "exercise_order": 2,
+      "exercise_idea": "Resolve A7 -> Dm7 in C major.",
+      "interactive_demo": "Progression Studio loop toggling I - vi - ii - V vs I - V7/ii - ii - V7/V - V."
+    },
+    {
+      "exercise_id": "ex-les-harmony-interchange-tritone-1",
+      "lesson_id": "les-harmony-interchange-tritone",
+      "exercise_order": 1,
+      "exercise_idea": "Reharmonize a V7 cadence using its tritone sub.",
+      "interactive_demo": "Side-by-side Dm7 - G7 - Cmaj7 vs Dm7 - Db7 - Cmaj7 showing shared B/F tritone keys."
+    },
+    {
+      "exercise_id": "ex-les-harmony-interchange-tritone-2",
+      "lesson_id": "les-harmony-interchange-tritone",
+      "exercise_order": 2,
+      "exercise_idea": "Spot borrowed iv / bVI chords in real songs.",
+      "interactive_demo": "Side-by-side Dm7 - G7 - Cmaj7 vs Dm7 - Db7 - Cmaj7 showing shared B/F tritone keys."
+    },
+    {
+      "exercise_id": "ex-les-harmony-modulation-1",
+      "lesson_id": "les-harmony-modulation",
+      "exercise_order": 1,
+      "exercise_idea": "Connect C major to A minor, G major, and Eb major using pivot or common-tone bridges.",
+      "interactive_demo": "Dual Roman-numeral analyzer showing a pivot chord's dual function in old and new keys."
+    },
+    {
+      "exercise_id": "ex-les-ear-solfege-1",
+      "lesson_id": "les-ear-solfege",
+      "exercise_order": 1,
+      "exercise_idea": "Blind scale-degree recognition (1-7) in major and natural minor.",
+      "interactive_demo": "Drone-backed Practice Room drill playing tonic cadence + mystery degree."
+    },
+    {
+      "exercise_id": "ex-les-ear-intervals-chords-1",
+      "lesson_id": "les-ear-intervals-chords",
+      "exercise_order": 1,
+      "exercise_idea": "Non-repeating blind ear drills for intervals, chord qualities, and scale modes.",
+      "interactive_demo": "Practice Room blind ear drills with streak tracking and replayable reference root."
+    },
+    {
+      "exercise_id": "ex-les-ear-melodic-dictation-1",
+      "lesson_id": "les-ear-melodic-dictation",
+      "exercise_order": 1,
+      "exercise_idea": "Transcribe 2-bar melodies and bass-line progressions from audio.",
+      "interactive_demo": "3-listen dictation player with speed control (0.75x, 1x) and solo-bass filter."
+    },
+    {
+      "exercise_id": "ex-les-notation-clefs-1",
+      "lesson_id": "les-notation-clefs",
+      "exercise_order": 1,
+      "exercise_idea": "Sight-identify notes on grand staff.",
+      "interactive_demo": "Interactive StaffNotation linked bidirectionally to PianoKeyboard across C2-C6."
+    },
+    {
+      "exercise_id": "ex-les-notation-clefs-2",
+      "lesson_id": "les-notation-clefs",
+      "exercise_order": 2,
+      "exercise_idea": "Map key signatures to major/minor keys.",
+      "interactive_demo": "Interactive StaffNotation linked bidirectionally to PianoKeyboard across C2-C6."
+    },
+    {
+      "exercise_id": "ex-les-notation-charts-1",
+      "lesson_id": "les-notation-charts",
+      "exercise_order": 1,
+      "exercise_idea": "Convert between staff notation, chord symbols, and Roman numerals.",
+      "interactive_demo": "Annotated lead-sheet viewer highlighting active bar, chord voicing, and melody simultaneously."
+    },
+    {
+      "exercise_id": "ex-les-structure-phrases-1",
+      "lesson_id": "les-structure-phrases",
+      "exercise_order": 1,
+      "exercise_idea": "Label antecedent vs consequent phrases and spot harmonic rhythm acceleration.",
+      "interactive_demo": "Phrase-bracket overlay on a piano roll marking cadences and chord-change density."
+    },
+    {
+      "exercise_id": "ex-les-structure-song-forms-1",
+      "lesson_id": "les-structure-song-forms",
+      "exercise_order": 1,
+      "exercise_idea": "Annotate the form and harmonic contrast of a 3-minute track.",
+      "interactive_demo": "Interactive song-timeline map using Harmonica's real-song references to jump between Verse, Chorus, and Bridge."
+    },
+    {
+      "exercise_id": "ex-les-composition-texture-1",
+      "lesson_id": "les-composition-texture",
+      "exercise_order": 1,
+      "exercise_idea": "Re-voice a blocky root-position progression into smooth inner-voice guide tones.",
+      "interactive_demo": "Progression Studio multi-register view showing bass (C2-C3), shell (C3-G4), and melody (C4-C6)."
+    },
+    {
+      "exercise_id": "ex-les-composition-improvisation-1",
+      "lesson_id": "les-composition-improvisation",
+      "exercise_order": 1,
+      "exercise_idea": "Record or sequence a 4-bar solo line over Dm7 - G7 - Cmaj7 hitting 3rds/7ths on beat 1.",
+      "interactive_demo": "Live backing-track looper highlighting target 3rds and 7ths on the keyboard as chords change."
+    },
+    {
+      "exercise_id": "ex-les-composition-reharm-1",
+      "lesson_id": "les-composition-reharm",
+      "exercise_order": 1,
+      "exercise_idea": "Reharmonize a 4-bar diatonic melody using modal interchange and a tritone substitution.",
+      "interactive_demo": "Fixed-melody reharmonisation workbench swapping chord blocks underneath a locked top line."
+    },
+    {
+      "exercise_id": "ex-les-composition-capstone-1",
+      "lesson_id": "les-composition-capstone",
+      "exercise_order": 1,
+      "exercise_idea": "Build a 16-32 bar original piece with at least one inversion/bass line, one borrowed/secondary chord, and rhythmic variation.",
+      "interactive_demo": "Multi-section Progression Studio template (Intro -> A -> A' -> Bridge -> Final A)."
+    }
+  ]
+}
