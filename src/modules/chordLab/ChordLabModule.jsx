@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion } from 'motion/react';
 import { FEEDBACK_TRANSITION } from '../../utils/motionSystem';
 import {
@@ -13,6 +13,8 @@ import {
 } from 'lucide-react';
 import PianoKeyboard from '../../components/PianoKeyboard';
 import StaffNotation from '../../components/StaffNotation';
+import AudioChordAnalyzer from '../../components/AudioChordAnalyzer';
+import YouTubeSongSearch from '../../components/YouTubeSongSearch';
 import {
   ROOT_OPTIONS,
   applyInversion,
@@ -74,6 +76,11 @@ export default function ChordLabModule() {
   const [activeExts, setActiveExts] = useState([]);
   const [inversion, setInversion] = useState(0);
   const [voicingStyle, setVoicingStyle] = useState('close');
+  const [selectedVideo, setSelectedVideo] = useState(null);
+  const [trackAudioByVideoId, setTrackAudioByVideoId] = useState({});
+  const [previewUnavailableIds, setPreviewUnavailableIds] = useState({});
+  const [isAnalyzingTrack, setIsAnalyzingTrack] = useState(false);
+  const analyzerRef = useRef(null);
 
   const [midiNotes, setMidiNotes] = useState(() =>
     buildNotesFromControls(0, 'maj7', [], 0, 'close')
@@ -107,6 +114,7 @@ export default function ChordLabModule() {
     nextExts = activeExts,
     nextInv = inversion,
     nextStyle = voicingStyle,
+    autoPlay = true,
   }) => {
     const opt = ROOT_OPTIONS.find((r) => r.pc === nextRootPc) || ROOT_OPTIONS[0];
     const nextMidis = buildNotesFromControls(
@@ -121,7 +129,7 @@ export default function ChordLabModule() {
     setActiveExts(nextExts);
     setInversion(nextInv);
     setVoicingStyle(nextStyle);
-    commitNotes(nextMidis, nextRootPc, opt.preferFlat, true);
+    commitNotes(nextMidis, nextRootPc, opt.preferFlat, autoPlay);
   };
 
   const toggleExtension = (extId) => {
@@ -283,6 +291,45 @@ export default function ChordLabModule() {
           ))}
         </div>
       </div>
+
+      {/* Audio-to-Chords AI Analyzer (Local SheetSage2 FastAPI Backend) */}
+      <AudioChordAnalyzer
+        ref={analyzerRef}
+        onAnalyzingChange={setIsAnalyzingTrack}
+        onPreviewNotFound={(video) => {
+          if (video?.id) {
+            setPreviewUnavailableIds((prev) => ({ ...prev, [video.id]: true }));
+          }
+        }}
+        onSelectChord={({ rootPc: nextRootPc, qualityId: nextQuality, extIds: nextExts, playAudio = true }) =>
+          handleRebuild({
+            nextRootPc,
+            nextQuality,
+            nextExts,
+            nextInv: 0,
+            nextStyle: 'close',
+            autoPlay: playAudio,
+          })
+        }
+      />
+
+      {/* YouTube Song Reference Search */}
+      <YouTubeSongSearch
+        selectedVideo={selectedVideo}
+        linkedAudioFile={selectedVideo ? trackAudioByVideoId[selectedVideo.id] || null : null}
+        isAnalyzing={isAnalyzingTrack}
+        previewUnavailable={Boolean(selectedVideo && previewUnavailableIds[selectedVideo.id])}
+        onSelectVideo={setSelectedVideo}
+        onClearVideo={() => setSelectedVideo(null)}
+        onAttachAudio={(videoId, file) =>
+          setTrackAudioByVideoId((prev) => ({ ...prev, [videoId]: file }))
+        }
+        onAnalyseTrack={(video, file) =>
+          file
+            ? analyzerRef.current?.analyzeForVideo(file, video)
+            : analyzerRef.current?.analyzeTrackAutomatically(video)
+        }
+      />
 
       {/* Lower Split: Staff + Voicing on Left, Root/Quality/Extensions on Right */}
       <div className="lab-lower-grid">

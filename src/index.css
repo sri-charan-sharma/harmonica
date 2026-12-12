@@ -7980,3 +7980,625 @@ input {
     display: inline-flex;
   }
 }
+
+/* ── Audio -> Chords AI Analyzer (Chord Lab) ─────────────────────────────── */
+.audio-ai-panel {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0;
+}
+
+.audio-ai-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  background: transparent;
+  color: var(--text);
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.audio-ai-title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.audio-ai-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--border-strong);
+  color: var(--muted);
+}
+
+.audio-ai-toggle-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.audio-ai-status {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.audio-ai-status.is-online {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.audio-ai-body {
+  border-top: 1px solid var(--border);
+  padding: 1rem 1.1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.audio-ai-file-input {
+  display: none;
+}
+
+.audio-ai-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.audio-ai-duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.audio-ai-error {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border-strong);
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.audio-ai-results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.audio-ai-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.audio-ai-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.audio-ai-meta-item strong {
+  color: var(--text);
+}
+
+.audio-ai-chords-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.audio-ai-empty {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.audio-ai-abc-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.audio-ai-abc-pre {
+  width: 100%;
+  margin: 0;
+  padding: 0.75rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.74rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+.spin-icon {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ── YouTube Song Reference Search (Chord Lab) ───────────────────────────── */
+.yt-search-panel {
+  margin: 0 0 1.25rem;
+  padding: 0;
+}
+
+.yt-search-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  background: transparent;
+  color: var(--text);
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.yt-search-title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.yt-search-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--border-strong);
+  color: var(--muted);
+}
+
+.yt-search-toggle-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.yt-selected-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.yt-selected-banner {
+  border-top: 1px solid var(--border);
+  padding: 0.85rem 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.yt-selected-thumb {
+  width: 96px;
+  height: 54px;
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+.yt-selected-info {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.yt-selected-eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.yt-selected-title {
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+.yt-selected-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.yt-duration-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+}
+
+.yt-selected-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.yt-search-body {
+  border-top: 1px solid var(--border);
+  padding: 1rem 1.1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.yt-search-form {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.yt-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  align-items: center;
+}
+
+.yt-input-icon {
+  position: absolute;
+  left: 0.75rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.yt-search-input {
+  width: 100%;
+  padding: 0.6rem 2.1rem 0.6rem 2.2rem;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  font-size: 0.86rem;
+}
+
+.yt-search-input:focus {
+  outline: 1px solid var(--text);
+}
+
+.yt-clear-input-btn {
+  position: absolute;
+  right: 0.5rem;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  display: inline-flex;
+  padding: 0.2rem;
+}
+
+.yt-clear-input-btn:hover {
+  color: var(--text);
+}
+
+.yt-state-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.yt-empty-state {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.yt-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.75rem;
+}
+
+.yt-result-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0;
+  cursor: pointer;
+  transition: border-color 0.14s ease;
+}
+
+.yt-result-card:hover {
+  border-color: var(--border-strong);
+}
+
+.yt-result-card.is-selected {
+  border: 2px solid var(--text);
+  box-shadow: inset 0 0 0 1px var(--text);
+  background: var(--surface);
+}
+
+.yt-thumb-selected-badge {
+  position: absolute;
+  left: 0.4rem;
+  top: 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.14rem 0.42rem;
+  background: var(--text);
+  color: var(--bg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.yt-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--surface);
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.yt-result-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.yt-thumb-duration {
+  position: absolute;
+  right: 0.4rem;
+  bottom: 0.4rem;
+  padding: 0.12rem 0.38rem;
+  background: rgba(0, 0, 0, 0.85);
+  color: #ffffff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.yt-result-meta {
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.yt-result-title {
+  font-size: 0.82rem;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.yt-result-channel {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.yt-attribution {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.yt-linked-file-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.yt-audio-prompt {
+  border-top: 1px solid var(--border);
+  padding: 0.75rem 1.1rem;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.yt-audio-prompt strong {
+  color: var(--text);
+}
+
+.audio-ai-linked-banner {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.audio-ai-linked-banner strong {
+  color: var(--text);
+}
+
+/* ── Hooktheory-style Chord Timeline ─────────────────────────────────────── */
+.chord-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.chord-timeline-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.chord-timeline-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.chord-timeline-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.chord-timeline-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  padding: 0.55rem 0.65rem 0.7rem;
+}
+
+.chord-timeline-track-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.chord-timeline-ruler {
+  position: relative;
+  height: 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.chord-timeline-tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.64rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.chord-timeline-tick:first-child {
+  transform: none;
+}
+
+.chord-timeline-tick:last-child {
+  transform: translateX(-100%);
+}
+
+.chord-timeline-lane {
+  position: relative;
+  height: 68px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.chord-timeline-block {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--surface);
+  color: var(--text);
+  border: none;
+  border-right: 1px solid var(--border-strong);
+  border-left: 1px solid var(--border);
+  padding: 0.35rem 0.45rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.chord-timeline-block:hover {
+  background: rgba(255, 255, 255, 0.08);
+  z-index: 2;
+}
+
+.chord-timeline-block.is-selected,
+.chord-timeline-block.is-playing {
+  background: var(--text);
+  color: var(--bg);
+  z-index: 3;
+}
+
+.chord-timeline-label {
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.chord-timeline-range {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.62rem;
+  opacity: 0.72;
+  white-space: nowrap;
+}
+
+.chord-timeline-playhead {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  background: var(--text);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+  z-index: 5;
+}
